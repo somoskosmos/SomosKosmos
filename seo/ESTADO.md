@@ -12,18 +12,18 @@ Claude Code (modo ejecución de kosmos-web) retoma desde el primer ⬜.
 | 3 | Home ES `/` | ✅ | kw_coverage 100 % · copy_lint 99/100 |
 | 4 | Home EN `/en/` | ✅ | kw_coverage 100 % · copy_lint 100/100 |
 | 5 | `/brief/` + `/privacidad/` | ✅ | |
-| 6 | QA técnico (PLAN §10) | ⬜ | |
-| 7 | Verificación visual contra el diseño de Coti | ⬜ | |
+| 6 | QA técnico (PLAN §10) | ✅ | `seo/paginas/home/qa.md` |
+| 7 | Verificación visual contra el diseño de Coti | ✅ | 3 rondas · `seo/capturas/home-v4/` |
 | 8 | PR | ⬜ | |
 
 ## Páginas (PLAN §5)
 | Orden | URL | Acción | Contenido | Implementada | QA | Hechos OK |
 |---|---|---|---|---|---|---|
-| 1 | `/` | reescribir | ✅ | ✅ | 🟡 | ⬜ |
-| 2 | `/en/` | reescribir | ✅ | ✅ | 🟡 | ⬜ |
-| 3 | `/brief/` | ajustar | ✅ | ✅ | 🟡 | — |
-| 4 | `/privacidad/` | ajustar | ✅ | ✅ | 🟡 | — |
-| — | resto (`/services/*`, `/project/*`, `/en/services/*`) | solo estilos | — | ⬜ | ⬜ | — |
+| 1 | `/` | reescribir | ✅ | ✅ | ✅ | ⬜ |
+| 2 | `/en/` | reescribir | ✅ | ✅ | ✅ | ⬜ |
+| 3 | `/brief/` | ajustar | ✅ | ✅ | ✅ | — |
+| 4 | `/privacidad/` | ajustar | ✅ | ✅ | ✅ | — |
+| — | resto (`/services/*`, `/project/*`, `/en/services/*`) | solo estilos | — | ✅ | ✅ | — |
 
 Estados: ⬜ pendiente · 🟡 en curso · ✅ hecho · ⛔ bloqueado
 
@@ -86,7 +86,37 @@ No hay diseño mobile en la v4. Lo que propuse (< 768 px):
   Keywords EN de `keywords.md`: 4/4 exactas = 100 %, principal en title/H1 ✅. `copy_lint --lang en`: 100/100,
   Flesch 75 ✅. Señal: "amazing" (equivalente de "increíble" de Coti).
 
+## Verificación visual (PLAN §10)
+Diseño servido en :4401 y build en :4400, Playwright en `/tmp/kosmos-qa`, 1440×900, 15 posiciones de scroll
+(hero, manifiesto al empezar y a mitad, las 4 tarjetas de planes, extras al principio/mitad/final, casos,
+lista de casos, proceso, FAQ, contacto, footer, empalme del loop). Capturas en `seo/capturas/home-v4/`.
+- **Ronda 1**: coinciden hero, emojis, header, planes, casos, FAQ, footer y loop. Diferencias corregidas:
+  (a) el manifiesto cortaba distinto las líneas (palabras sin `inline-block`); (b) "Automatizaciones" no entraba
+  en su tarjeta y empujaba la animación encima de la tarjeta (4); (c) los pasos del proceso medían 240 px en vez de
+  296 (la v4 usa `content-box` y `line-height: normal`), lo que adelantaba su animación `rise`.
+- **Ronda 2**: (a), (b) y (c) coinciden con el diseño. Mobile: "¿Hablamos?" desbordaba a 360 px → 13vw.
+- **Ronda 3** (final, la que está en el repo): sin diferencias fuera de las aceptadas.
+- **WebKit (Safari)**: las 15 posiciones del build en WebKit son iguales a Chromium (planes apilados, track
+  horizontal, manifiesto que se pinta, `rise`/`up`/`zoom`, wordmark, loop). `webkit/*.webp`.
+- **Mobile**: tiras 390×844 (Chromium) y 360×740 (WebKit) en `mobile/`.
+- **Páginas** (PLAN §4.6): `/`, `/en/`, `/services/websites/`, `/project/mareboats/`, `/brief/`, `/privacidad/` a 360×740 y 1280×800 en `paginas/`.
+- **Contraste** de las internas: Lighthouse accesibilidad 100 y `color-contrast` OK en `/services/*` (4), `/en/services/websites/`, `/project/mareboats/`, `/project/calmo/`, `/brief/`, `/privacidad/`.
+
 ## Diferencias con el diseño de Coti que quedan
+| Dónde | Diferencia | Motivo |
+|---|---|---|
+| Hero | La etiqueta de abajo a la izquierda dice "Diseño web y SEO para pymes" (es parte del H1) en vez de "diseño web + SEO/GEO" | Keyword en el H1 (PLAN §5) |
+| Manifiesto | Pilar (3) con una línea más | Keyword `posicionamiento en google y en ia` |
+| Planes | Precios, "de 4 a 5 páginas", "2 a 3 rondas de ajustes", sin semanas; capturas reales en el marco | PLAN §5.4 |
+| Extras | Automatizaciones en vez de Drone; sin la etiqueta "placeholder animado" | PLAN §5.5 |
+| Casos | La burbuja muestra el rubro, no una métrica | Sin métricas confirmadas |
+| Proceso | Sin "[X días]" | `[CONFIRMAR]` |
+| Testimonios | La sección no está | Sin testimonios confirmados |
+| FAQ | "¿Trabajan con negocios de otros países?"; respuestas completas | PLAN §5.9 |
+| Contacto | Sin "Te respondemos en [X horas]"; campo "Contanos un poco" y microcopy bajo el botón (el formulario es ~150 px más alto) | PLAN §5.10 |
+| Footer | Enlaces a servicios, casos, privacidad y email debajo de la línea (~80 px más) | PLAN §5.11 |
+| Loop | La copia del hero no tiene H1 (es un `<p>` con el mismo estilo); 👱🏻‍♂️ y 🐕 sin píldora | PLAN §5.11 / sin URLs |
+| Header | La franja transparente del header no bloquea clics (en la v4 sí) | Bug de la v4: tapaba enlaces debajo |
 
 ## [CONFIRMAR] abiertos
 Ver PLAN §9.

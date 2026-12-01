@@ -168,7 +168,7 @@
 .h4 .mani-chip { position: absolute; left: calc(30 * var(--m)); top: max(calc(65 * var(--m)), 80px); }
 .h4 .mani-pre {
   position: absolute; left: 50%; top: max(calc(65 * var(--m)), 80px); transform: translateX(-50%); width: calc(300 * var(--m));
-  min-width: 220px; margin: 0; text-align: center; font-weight: 700; line-height: 1.15; color: #8A8A8A;
+  min-width: 220px; margin: 0; text-align: center; font-family: var(--font-body), 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.15; letter-spacing: 0; color: #8A8A8A;
 }
 .h4 .mani-pre strong { color: var(--cream); font-weight: 700; }
 .h4 #mtext {
@@ -416,7 +416,8 @@
 @media (max-width: 767px) {
   .h4 .contact { padding: 0 12px 12px; }
   .h4 .contact-in { padding: 44px 20px 28px; border-radius: 28px; gap: 36px; }
-  .h4 .contact-l, .h4 .contact-r { flex-basis: 100%; }
+  .h4 .contact-l, .h4 .contact-r { flex-basis: 100%; min-width: 0; }
+  .h4 .contact h2 { font-size: 13vw; }
 }
 
 /* ---------- loop: copia decorativa del hero, solo con movimiento ---------- */

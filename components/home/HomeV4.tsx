@@ -18,6 +18,9 @@ import { ScrollLoop } from './motion/ScrollLoop';
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
+// srcSet con la versión de 640 px (public/projects/<caso>/*-640.webp) y la original.
+const srcSet = (src: string, w: number) => `${src.replace(/\.(webp|png|jpg)$/, '-640.webp')} 640w, ${src} ${w}w`;
+
 // Posiciones de los 8 emojis: escritorio = las de la v4 (x relativo al centro, y desde arriba);
 // mobile = dos filas arriba del titular (decisión de mobile, ver seo/ESTADO.md).
 const EMOJI_POS: { x: number; y: number; mx: number; my: number }[] = [
@@ -206,13 +209,13 @@ export function HomeV4({ c }: { c: HomeContent }) {
 
           <Marquee c={c} />
 
-          <section id={c.ids.about} className="mani" aria-label={c.manifesto.chip}>
+          <section id={c.ids.about} className="mani" aria-labelledby="mani-h2">
             <p className="chip mani-chip">{c.manifesto.chip}</p>
-            <p className="lbl mani-pre">
+            <h2 id="mani-h2" className="lbl mani-pre">
               {c.manifesto.pre}
               <br />
               <strong>{c.manifesto.strong}</strong>
-            </p>
+            </h2>
             <ManifestoPaint>
               <Words text={c.manifesto.text} highlight={c.manifesto.highlight} />
             </ManifestoPaint>
@@ -248,7 +251,7 @@ export function HomeV4({ c }: { c: HomeContent }) {
                 <div className="pc-m">
                   <div className="pc-bar" aria-hidden="true"><i /><i /><i /></div>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.shot.src} alt={p.shot.alt} width={1280} height={800} loading="lazy" decoding="async" />
+                  <img src={p.shot.src} srcSet={srcSet(p.shot.src, 1280)} sizes="(min-width: 768px) 32vw, 90vw" alt={p.shot.alt} width={1280} height={800} loading="lazy" decoding="async" />
                 </div>
               </article>
             ))}
@@ -311,7 +314,7 @@ export function HomeV4({ c }: { c: HomeContent }) {
                       <span style={{ background: '#EF7652' }} /><span style={{ background: '#95E84B' }} /><span style={{ background: '#6BAAF8' }} />
                     </div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={f.image} alt={f.alt} width={1280} height={800} loading="lazy" decoding="async" />
+                    <img src={f.image} srcSet={srcSet(f.image, f.image.endsWith('.webp') ? 1280 : 1440)} sizes="(min-width: 768px) 40vw, 90vw" alt={f.alt} width={1280} height={800} loading="lazy" decoding="async" />
                   </div>
                   <div className="fbubble pop" style={i ? { left: 32, animationDelay: '-3s' } : { right: 32 }}>
                     <span className="k" aria-hidden="true">K</span>
@@ -330,7 +333,7 @@ export function HomeV4({ c }: { c: HomeContent }) {
                 <a key={t.slug} href={`/project/${t.slug}/`} className="tile" data-fx="up" style={{ rotate: ['-2deg', '1.5deg', '-1deg', '2deg'][i] }}>
                   <div className="tb fl" style={{ background: t.color, animationDelay: ['0s', '-1.5s', '-3s', '-2s'][i] }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.image} alt={t.alt} width={1440} height={810} loading="lazy" decoding="async" />
+                    <img src={t.image} srcSet={srcSet(t.image, 1440)} sizes="(min-width: 768px) 24vw, 90vw" alt={t.alt} width={1440} height={810} loading="lazy" decoding="async" />
                   </div>
                   <p className="tn"><span className="n">{t.name}</span><span className="lbl">{t.kind}</span></p>
                 </a>

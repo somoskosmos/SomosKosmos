@@ -62,7 +62,9 @@
 
   .section { @apply py-section; }
 
-  /* Header v4 */
+  /* Header v4: la franja transparente no bloquea clics; solo las píldoras. */
+  .site-header { pointer-events: none; }
+  .site-header a, .site-header nav { pointer-events: auto; }
   .hnav { color: var(--color-bg); text-decoration: none; padding: 8px 16px; border-radius: 999px; font-weight: 500; font-size: 14px; line-height: 1.5; transition: background .2s; }
   .hnav:hover { background: rgba(247, 246, 243, 0.12); }
 
