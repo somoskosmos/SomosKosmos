@@ -10,7 +10,7 @@ Claude Code (modo ejecución de kosmos-web) retoma desde el primer ⬜.
 | 1 | Preparación + build de referencia | ✅ | ver Baseline |
 | 2 | Sistema visual v4 (tokens, fuentes, header, footer, páginas internas) | ✅ | b5741c6 |
 | 3 | Home ES `/` | ✅ | kw_coverage 100 % · copy_lint 99/100 |
-| 4 | Home EN `/en/` | ⬜ | |
+| 4 | Home EN `/en/` | ✅ | kw_coverage 100 % · copy_lint 100/100 |
 | 5 | `/brief/` + `/privacidad/` | ⬜ | |
 | 6 | QA técnico (PLAN §10) | ⬜ | |
 | 7 | Verificación visual contra el diseño de Coti | ⬜ | |
@@ -20,7 +20,7 @@ Claude Code (modo ejecución de kosmos-web) retoma desde el primer ⬜.
 | Orden | URL | Acción | Contenido | Implementada | QA | Hechos OK |
 |---|---|---|---|---|---|---|
 | 1 | `/` | reescribir | ✅ | ✅ | 🟡 | ⬜ |
-| 2 | `/en/` | reescribir | ⬜ | ⬜ | ⬜ | ⬜ |
+| 2 | `/en/` | reescribir | ✅ | ✅ | 🟡 | ⬜ |
 | 3 | `/brief/` | ajustar | ⬜ | ⬜ | ⬜ | — |
 | 4 | `/privacidad/` | ajustar | ⬜ | ⬜ | ⬜ | — |
 | — | resto (`/services/*`, `/project/*`, `/en/services/*`) | solo estilos | — | ⬜ | ⬜ | — |
@@ -79,6 +79,10 @@ No hay diseño mobile en la v4. Lo que propuse (< 768 px):
   principal en title, H1 y primeras 100 palabras; 0 inserciones forzadas. ✅
 - **Home ES — copy** (`copy_lint.py --lang es`): 99/100, INFLESZ 75.9. Señales que quedan: "increíble" y
   "perfecta" (copy de Coti, se conserva) y la lista de detalles del plan mensual. ✅
+- **Home EN — copy escrito en inglés** (no traducción): titular "Websites that bring in customers." (la versión
+  larga "We build websites…" ocupaba 3 líneas y se montaba con los emojis); mismos precios en euros (`From €650`).
+  Keywords EN de `keywords.md`: 4/4 exactas = 100 %, principal en title/H1 ✅. `copy_lint --lang en`: 100/100,
+  Flesch 75 ✅. Señal: "amazing" (equivalente de "increíble" de Coti).
 
 ## Diferencias con el diseño de Coti que quedan
 
