@@ -11,7 +11,7 @@ Claude Code (modo ejecución de kosmos-web) retoma desde el primer ⬜.
 | 2 | Sistema visual v4 (tokens, fuentes, header, footer, páginas internas) | ✅ | b5741c6 |
 | 3 | Home ES `/` | ✅ | kw_coverage 100 % · copy_lint 99/100 |
 | 4 | Home EN `/en/` | ✅ | kw_coverage 100 % · copy_lint 100/100 |
-| 5 | `/brief/` + `/privacidad/` | ⬜ | |
+| 5 | `/brief/` + `/privacidad/` | ✅ | |
 | 6 | QA técnico (PLAN §10) | ⬜ | |
 | 7 | Verificación visual contra el diseño de Coti | ⬜ | |
 | 8 | PR | ⬜ | |
@@ -21,8 +21,8 @@ Claude Code (modo ejecución de kosmos-web) retoma desde el primer ⬜.
 |---|---|---|---|---|---|---|
 | 1 | `/` | reescribir | ✅ | ✅ | 🟡 | ⬜ |
 | 2 | `/en/` | reescribir | ✅ | ✅ | 🟡 | ⬜ |
-| 3 | `/brief/` | ajustar | ⬜ | ⬜ | ⬜ | — |
-| 4 | `/privacidad/` | ajustar | ⬜ | ⬜ | ⬜ | — |
+| 3 | `/brief/` | ajustar | ✅ | ✅ | 🟡 | — |
+| 4 | `/privacidad/` | ajustar | ✅ | ✅ | 🟡 | — |
 | — | resto (`/services/*`, `/project/*`, `/en/services/*`) | solo estilos | — | ⬜ | ⬜ | — |
 
 Estados: ⬜ pendiente · 🟡 en curso · ✅ hecho · ⛔ bloqueado
@@ -53,6 +53,8 @@ Estados: ⬜ pendiente · 🟡 en curso · ✅ hecho · ⛔ bloqueado
 | Manifiesto: el HTML trae palabras enteras y el navegador las parte en letras para pintarlas | Con un span por letra, extractores simples (y el linter) leen "T e n e r w e b"; así buscadores e IA leen el texto limpio y el efecto es el mismo |
 | Sin JS o con `prefers-reduced-motion`: el hero no es sticky, los emojis quedan quietos en el hero, planes en columna con `position: sticky`, extras con scroll horizontal nativo, sin loop (la copia del hero no se muestra) | PLAN §6 (contenido completo y quieto) |
 | Formulario sin JS: `action="mailto:"` con `enctype="text/plain"` | Último recurso para que el brief salga igual |
+| `/brief/`: el formulario reemplaza a los botones de Calendly/email (que quedan como enlace de email y como paso siguiente en la respuesta). Se sacaron las tarjetas "Cómo te podemos escuchar" y el bloque final; queda la lista "Qué conviene traer" | El canal de conversión es el brief (Fede 01/12) |
+| `/privacidad/`: suma el formulario (n8n Cloud + Notion, finalidad: responder la consulta) y la caída a email; quita "esta web no tiene formularios" | PLAN §5 / 00-contexto |
 | Wordmark del footer en mobile: 12.5vw (la v4 tiene mínimo 80 px y a 360 px se corta) | Que "kosmos." entre entero a 360 px |
 
 ## Decisiones de mobile (para que Coti las revise)

@@ -1,5 +1,6 @@
 'use client';
 
+import './brief-form.css';
 import { useEffect, useRef, useState } from 'react';
 import { SITE, type Locale } from '@/lib/site';
 import { getPlanOptions } from '@/content/plans';

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { CtaRow } from '@/components/CtaRow';
+import { BriefForm } from '@/components/BriefForm';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/schema';
 import { absoluteUrl, pathFor, hreflangFor } from '@/lib/urls';
@@ -14,14 +14,14 @@ const CANONICAL = pathFor(LOCALE, PATH);
 export const metadata: Metadata = {
   title: 'Iniciar un proyecto',
   description:
-    'Agendá una llamada de 20 minutos o escribinos a hello@somoskosmos.com. Cotizamos cada proyecto por alcance y te pasamos el número en la primera llamada.',
+    'Mandanos tu brief: nombre, email y qué necesitás. Te escribimos y te pasamos el link para una llamada de 20 minutos. Planes de diseño web desde 650 €.',
   alternates: {
     canonical: CANONICAL,
     languages: hreflangFor(PATH, false),
   },
   openGraph: {
     title: 'Iniciar un proyecto — Somos Kosmos',
-    description: 'Una llamada de 20 minutos o un email. Vos elegís.',
+    description: 'Contanos qué necesitás y te escribimos con el link para una llamada de 20 minutos.',
     url: absoluteUrl(CANONICAL),
     locale: SITE.ogLocale.es,
     type: 'website',
@@ -36,17 +36,6 @@ const QUESTIONS = [
   '¿Rango de presupuesto estimado? (nos ayuda a proponerte el alcance correcto)',
 ];
 
-const CHANNELS = [
-  {
-    title: 'Agendá una llamada',
-    detail: '20 minutos por Google Meet, de lunes a jueves de 9 a 18 (hora Argentina). Elegís el horario en Calendly.',
-  },
-  {
-    title: 'Email',
-    detail: 'Si preferís mandarlo escrito con links y archivos, escribinos a hello@somoskosmos.com.',
-  },
-];
-
 export default function BriefPage() {
   return (
     <>
@@ -58,39 +47,25 @@ export default function BriefPage() {
       />
       <Header locale={LOCALE} />
       <main>
-        <section className="relative overflow-hidden border-b border-line" data-hero>
-          <div className="container relative py-16 md:py-24">
-            <div className="flex flex-col gap-6 max-w-3xl">
+        <section className="relative" data-hero>
+          <div className="container grid gap-10 py-12 md:grid-cols-[1fr_1.1fr] md:items-start md:py-20">
+            <div className="flex flex-col gap-6">
               <span className="eyebrow">Iniciar un proyecto</span>
               <h1 className="font-display text-5xl md:text-7xl leading-[0.95]">
                 Contanos qué estás necesitando.
               </h1>
-              <p className="text-fg-muted text-lg md:text-xl max-w-2xl">
-                Agendá una llamada de 20 minutos o escribinos. Si ya tenés las respuestas de abajo,
-                mejor: vamos directo al alcance y a los próximos pasos.
+              <p className="text-fg-muted text-lg md:text-xl max-w-xl">
+                Con tu nombre, tu email y qué plan te interesa alcanza. Te escribimos y te mandamos el link
+                para una llamada de 20 minutos.
               </p>
-              <div className="mt-2">
-                <CtaRow
-                  locale={LOCALE}
-                />
-              </div>
+              <p className="text-sm text-fg-muted">
+                ¿Preferís escribir directo?{' '}
+                <a href={`mailto:${SITE.email}`} className="link" data-event="email_click">{SITE.email}</a>
+              </p>
             </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="container">
-            <h2 className="text-3xl md:text-5xl mb-10">Cómo te podemos escuchar.</h2>
-            <ul className="grid gap-5 md:grid-cols-2">
-              {CHANNELS.map((c) => (
-                <li key={c.title} className="card">
-                  <div>
-                    <h3 className="text-xl mb-2">{c.title}</h3>
-                    <p className="text-fg-muted text-sm">{c.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <div className="rounded-2xl bg-accent p-6 md:p-10">
+              <BriefForm locale={LOCALE} idPrefix="brief" />
+            </div>
           </div>
         </section>
 
@@ -101,7 +76,7 @@ export default function BriefPage() {
               <h2 className="text-3xl md:text-5xl">Nos ayuda arrancar con esto resuelto.</h2>
               <p className="text-fg-muted mt-4">
                 No es obligatorio. Si no tenés las respuestas, lo resolvemos juntos en la llamada.
-                Pero cuanto más claro llegues, más preciso te vamos a cotizar.
+                Si ya las tenés, sumalas en &quot;Contanos un poco&quot; y vamos directo al alcance.
               </p>
             </div>
             <ol className="space-y-4">
@@ -115,21 +90,6 @@ export default function BriefPage() {
           </div>
         </section>
 
-        <section className="section">
-          <div className="container">
-            <div className="rounded-lg border border-line bg-surface p-8 md:p-12 flex flex-col gap-5">
-              <h2 className="text-3xl md:text-4xl">Del caos al Kosmos.</h2>
-              <p className="text-fg-muted">
-                Si tenés un proyecto en mente, no esperes a tener todo resuelto. Mandanos lo que sepas,
-                lo ordenamos juntos.
-              </p>
-              <CtaRow
-                locale={LOCALE}
-                note="Preferimos un hola corto que un formulario largo."
-              />
-            </div>
-          </div>
-        </section>
       </main>
       <Footer locale={LOCALE} />
     </>
