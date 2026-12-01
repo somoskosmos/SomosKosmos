@@ -14,7 +14,7 @@ Claude Code (modo ejecución de kosmos-web) retoma desde el primer ⬜.
 | 5 | `/brief/` + `/privacidad/` | ✅ | |
 | 6 | QA técnico (PLAN §10) | ✅ | `seo/paginas/home/qa.md` |
 | 7 | Verificación visual contra el diseño de Coti | ✅ | 3 rondas · `seo/capturas/home-v4/` |
-| 8 | PR | ⬜ | |
+| 8 | PR | ✅ | #2 contra `main` (reemplaza al #1). Nada mergeado. |
 
 ## Páginas (PLAN §5)
 | Orden | URL | Acción | Contenido | Implementada | QA | Hechos OK |
