@@ -5,7 +5,7 @@ import { Hero } from '@/components/sections/Hero';
 import { Includes } from '@/components/sections/Includes';
 import { FeaturedWork } from '@/components/sections/FeaturedWork';
 import { Process } from '@/components/sections/Process';
-import { Pricing } from '@/components/sections/Pricing';
+import { PlanPricing } from '@/components/sections/PlanPricing';
 import { Faq } from '@/components/sections/Faq';
 import { ClosingCta } from '@/components/sections/ClosingCta';
 import { JsonLd } from '@/components/JsonLd';
@@ -13,11 +13,14 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
 import { absoluteUrl, pathFor, hreflangFor } from '@/lib/urls';
 import { SITE } from '@/lib/site';
 import { getService } from '@/content/services';
+import { priceSummary, lowestPrice } from '@/content/plans';
 
 const LOCALE = 'es' as const;
 const PATH = ['services', 'websites'];
 const CANONICAL = pathFor(LOCALE, PATH);
 const SERVICE = getService('websites');
+// Precios: los mismos de la home (content/plans.ts). Con showPrices = false vuelve el "cotizamos por alcance".
+const FROM = lowestPrice(LOCALE);
 
 export const metadata: Metadata = {
   title: 'Diseño de páginas web para pymes',
@@ -30,7 +33,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Diseño de páginas web para pymes — Somos Kosmos',
     description:
-      'Sitios en código, sin templates. Diseño UX/UI a medida, SEO base, formularios, CMS y QA. Cotizamos cada proyecto por alcance.',
+      `Sitios en código, sin templates. Diseño UX/UI a medida, SEO base, formularios, CMS y QA. ${
+        FROM ? `Planes ${FROM.toLowerCase()}.` : 'Cotizamos cada proyecto por alcance.'
+      }`,
     url: absoluteUrl(CANONICAL),
     locale: SITE.ogLocale.es,
     type: 'website',
@@ -52,7 +57,7 @@ const FAQ = [
   },
   {
     q: '¿Cuánto cuesta una página web?',
-    a: 'Cotizamos cada proyecto por alcance. Te pasamos el número en la primera llamada.',
+    a: priceSummary(LOCALE) ?? 'Cotizamos cada proyecto por alcance. Te pasamos el número en la primera llamada.',
   },
   {
     q: '¿Cómo es el pago?',
@@ -91,7 +96,7 @@ export default function Page() {
           eyebrow="Servicio · Websites"
           h1="Diseño de páginas web para pymes: sitios que explican lo que hacés y ayudan a que te elijan."
           lead="Diseño web a medida, en código propio, sin plantillas ni constructores. Landings y sitios con UX/UI, SEO base, formularios y CMS si hace falta. Entregamos en 1–4 semanas con 2–3 rondas de feedback."
-          note="Cotizamos por alcance: te pasamos el número en la primera llamada."
+          note={FROM ? `Planes ${FROM.toLowerCase()}. Abajo, qué incluye cada uno.` : 'Cotizamos por alcance: te pasamos el número en la primera llamada.'}
         />
         <Includes
           locale={LOCALE}
@@ -127,7 +132,7 @@ export default function Page() {
           ]}
           closing="Menos drama. Más progreso."
         />
-        <Pricing
+        <PlanPricing
           locale={LOCALE}
           h2="Cuánto cuesta."
         />

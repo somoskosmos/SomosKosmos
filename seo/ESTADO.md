@@ -118,5 +118,13 @@ lista de casos, proceso, FAQ, contacto, footer, empalme del loop). Capturas en `
 | Loop | La copia del hero no tiene H1 (es un `<p>` con el mismo estilo); 👱🏻‍♂️ y 🐕 sin píldora | PLAN §5.11 / sin URLs |
 | Header | La franja transparente del header no bloquea clics (en la v4 sí) | Bug de la v4: tapaba enlaces debajo |
 
+## Corrección antes del merge (01/12/2026, pedido de Fede)
+- `/services/websites/` y `/en/services/websites/`: el bloque "Inversión" muestra los 4 planes con precio "desde" de la home (`components/sections/PlanPricing.tsx`, datos de `content/plans.ts`, respeta `showPrices`). Cada tarjeta lleva a `/brief/?plan=<id>` (el formulario preselecciona el plan). Se mantiene "Pago en transferencia: 50% al comenzar, 50% al entregar".
+- FAQ "¿Cuánto cuesta una página web?" / "How much does it cost?": la respuesta se arma con los mismos precios (`priceSummary`), también en el JSON-LD. Nota del hero y descripción OG: "Planes desde 650 €" en vez de "cotizamos por alcance". Con `showPrices = false` vuelve el texto anterior.
+- Todas las internas (ES y EN): el botón principal de `CtaRow` es "Iniciar un proyecto" / "Start a project" → `/brief/` (no hay `/en/brief/`); la llamada de 20 min pasa a botón secundario y el email queda como enlace debajo. Evento nuevo `brief_click`.
+- Branding, contenido y automatizaciones siguen con "Cotizamos cada proyecto por alcance" (`<Pricing>` sin cambios).
+- Scripts sobre el HTML construido: websites ES `kw_coverage.py --geo Argentina` 86 % ✅ (igual que antes; falta `página web para mi negocio`), `copy_lint.py` 98/100 ✅. Websites EN: `copy_lint.py` 100/100 ✅; `kw_coverage.py` no tiene lista EN en el plan; con una lista armada desde el title EN da 33 % ⛔ (el H1 EN no usa "website design for small businesses"), sin cambio de textos fuera de precios y CTA.
+- 0 apariciones de "Cotizamos cada proyecto por alcance" en `out/services/websites/` y `out/en/services/websites/`. Sin scroll horizontal a 1440, 390 y 360.
+
 ## [CONFIRMAR] abiertos
 Ver PLAN §9.

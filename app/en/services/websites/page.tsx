@@ -5,7 +5,7 @@ import { Hero } from '@/components/sections/Hero';
 import { Includes } from '@/components/sections/Includes';
 import { FeaturedWork } from '@/components/sections/FeaturedWork';
 import { Process } from '@/components/sections/Process';
-import { Pricing } from '@/components/sections/Pricing';
+import { PlanPricing } from '@/components/sections/PlanPricing';
 import { Faq } from '@/components/sections/Faq';
 import { ClosingCta } from '@/components/sections/ClosingCta';
 import { JsonLd } from '@/components/JsonLd';
@@ -13,11 +13,14 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
 import { absoluteUrl, pathFor, hreflangFor } from '@/lib/urls';
 import { SITE } from '@/lib/site';
 import { getService } from '@/content/services';
+import { priceSummary, lowestPrice } from '@/content/plans';
 
 const LOCALE = 'en' as const;
 const PATH = ['services', 'websites'];
 const CANONICAL = pathFor(LOCALE, PATH);
 const SERVICE = getService('websites');
+// Prices: same as the home (content/plans.ts). With showPrices = false the "quote by scope" copy comes back.
+const FROM = lowestPrice(LOCALE);
 
 export const metadata: Metadata = {
   title: 'Website design for small businesses',
@@ -30,7 +33,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Website design for small businesses — Somos Kosmos',
     description:
-      'Hand-coded sites, no templates. Custom UX/UI, baseline SEO, forms, CMS and QA. We quote every project by scope.',
+      `Hand-coded sites, no templates. Custom UX/UI, baseline SEO, forms, CMS and QA. ${
+        FROM ? `Plans ${FROM.toLowerCase()}.` : 'We quote every project by scope.'
+      }`,
     url: absoluteUrl(CANONICAL),
     locale: SITE.ogLocale.en,
     type: 'website',
@@ -52,7 +57,7 @@ const FAQ = [
   },
   {
     q: 'How much does it cost?',
-    a: "We quote every project by scope. We'll give you the number on the first call.",
+    a: priceSummary(LOCALE) ?? "We quote every project by scope. We'll give you the number on the first call.",
   },
   {
     q: 'How does payment work?',
@@ -91,7 +96,7 @@ export default function Page() {
           eyebrow="Service · Websites"
           h1="We build websites that explain what you do, organize your info and help people choose you."
           lead="Hand-coded landings and custom websites, no templates or builders. UX/UI design, baseline SEO, forms and CMS if needed. We deliver in 1–4 weeks with 2–3 rounds of feedback."
-          note="We quote by scope: you'll get the number on the first call."
+          note={FROM ? `Plans ${FROM.toLowerCase()}. What each one includes is below.` : "We quote by scope: you'll get the number on the first call."}
         />
         <Includes
           locale={LOCALE}
@@ -127,7 +132,7 @@ export default function Page() {
           ]}
           closing="Less drama. More progress."
         />
-        <Pricing
+        <PlanPricing
           locale={LOCALE}
           h2="How much it costs."
         />

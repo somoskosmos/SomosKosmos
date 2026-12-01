@@ -108,3 +108,17 @@ export function getPlanOptions(locale: Locale): { value: string; label: string }
         { value: 'no-se', label: 'No sé todavía' },
       ];
 }
+
+/** Respuesta a "¿Cuánto cuesta?" armada con los mismos precios de las tarjetas (null si showPrices = false). */
+export function priceSummary(locale: Locale): string | null {
+  if (!showPrices) return null;
+  const list = getPlans(locale).map((p) => `${p.name}, ${p.price.charAt(0).toLowerCase()}${p.price.slice(1)}`).join('; ');
+  return locale === 'en'
+    ? `${list}. These are starting prices: the final number depends on scope.`
+    : `${list}. Son precios desde: el número final depende del alcance.`;
+}
+
+/** Precio del plan más chico ("Desde 650 €"), para notas cortas. null si showPrices = false. */
+export function lowestPrice(locale: Locale): string | null {
+  return showPrices ? getPlans(locale)[0]!.price : null;
+}
