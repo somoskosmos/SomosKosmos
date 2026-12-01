@@ -156,3 +156,63 @@ proyectos USD 800–3.000 en 2–6 semanas (descripción del proyecto Kosmos en 
 - [ ] Links reales de Instagram, LinkedIn y Behance/Dribbble
 - [ ] SVG de stickers (ojitos, smiley, estrellas) y logo, si no están en el repo
 - [ ] Propiedad de GA4 de somoskosmos.com
+
+## Actualización 01/12/2026 — home v4 (manda sobre lo anterior cuando choca)
+
+Fuentes nuevas: (maestro) = documento maestro del proyecto Kosmos en claude.ai, 30/11/2026 ·
+(lista v1) = lista de precios versión 1 decidida por Fede el 30/11/2026 · (Fede 01/12) = respuestas
+del intake de la home v4 · (v4) = diseño de Coti `design/coti-v4/Home-v4.dc.html`.
+
+### Posicionamiento
+- La home se presenta como **diseño web + SEO/GEO** (v4): "Hacemos webs que traen clientes."
+  Branding, kit de redes y automatizaciones pasan a ser extras que se suman a un plan (v4; Fede 01/12
+  cambió el extra "Drone" por "Automatizaciones").
+- Público: pymes en general; español e inglés igual de completos (Fede 01/12). El foco comercial
+  del invierno es turismo en Europa (maestro), pero la home no habla de un rubro.
+- Mercados y moneda: precios en euros (lista v1). La lista en pesos está en pausa (maestro): no se
+  publican precios en ARS.
+
+### Precios publicables (lista v1; publicar "desde" lo decidió Fede el 01/12)
+| Plan en la web | Equivale en la lista v1 | Desde |
+|---|---|---|
+| Esencial (1 página) | Landing | 650 € |
+| Completo (4 a 5 páginas) | Web chica (4–5 páginas) | 1.100 € |
+| A medida (tienda, reservas, funciones; 6 páginas o más) | Web completa (6–10 páginas) | 1.900 € |
+| Plan mensual | Servicio Base | 300 €/mes |
+
+- Plan mensual (Base): ficha de Google, mantenimiento web hasta 1 h por mes, 6 artículos al año,
+  directorios, chequeo de visibilidad en IA cada 3 meses, informe mensual automático. Compromiso
+  mínimo de 6 meses. Existe un Plus de 550 €/mes (suma Google Ads, 12 artículos, enlaces de socios
+  locales, hasta 2 h/mes de web y una llamada trimestral): se puede mencionar como "hay una versión
+  ampliada" sin precio, o no mencionarlo. (lista v1)
+- Rondas de ajustes: 2 a 3 (lista v1). Pago: 50% al empezar y 50% al entregar (lista v1).
+- Proyectos de 2 a 6 semanas en general (maestro). Semanas por plan: [CONFIRMAR].
+
+### Respuestas con fuente para la FAQ
+- ¿Cuánto tarda? → proyectos de 2 a 6 semanas según el plan (maestro). Por plan: [CONFIRMAR].
+- ¿Qué es GEO? → que la web pueda ser leída y citada por asistentes de IA (ChatGPT, Gemini,
+  Perplexity): HTML que se lee sin JavaScript, datos estructurados, acceso para los rastreadores.
+  No prometer que una IA te va a citar (maestro, regla de la skill).
+- ¿Incluye dominio y hosting? → el dominio y las cuentas de Google quedan a nombre del cliente; el
+  código se transfiere cuando termina de pagar (maestro). Hosting estándar: Cloudflare Pages
+  (maestro). Si el costo de hosting está incluido: [CONFIRMAR].
+- ¿Puedo editar la web yo? → [CONFIRMAR]. Hecho disponible: las webs se hacen en código, sin
+  constructores (maestro); el plan mensual incluye hasta 1 h/mes de cambios (lista v1).
+- ¿Trabajan con negocios de otros países? → sí; MareBoats Hvar (Croacia) es cliente (maestro).
+  Base publicable: [CONFIRMAR].
+- ¿Cómo se paga? → 50% al empezar y 50% al entregar, en euros (lista v1).
+- ¿Qué pasa después del lanzamiento? → se mide (analítica) y se puede sumar el plan mensual (v4,
+  lista v1).
+
+### Canal de conversión (Fede 01/12; reemplaza Calendly como CTA principal)
+- Formulario de brief → webhook de n8n → CRM de Notion. La respuesta ofrece la llamada de 20 min de
+  Calendly. Email visible: hello@somoskosmos.com. Sigue sin WhatsApp.
+- Privacidad: los datos del formulario se procesan con n8n (n8n Cloud) y se guardan en Notion;
+  se usan solo para responder la consulta.
+
+### Casos y marcas que muestra la v4
+- Marquee: Security Alliance, The Red Guild, Nude, MareBoats, Calmo, Órbita, ETHperience, Pancito.
+- Casos: MareBoats (web + SEO/GEO), Nude (rebranding + web), The Red Guild (branding + web),
+  Calmo (branding + web; proyecto propio de Fede y Coti), Security Alliance (branding), Órbita
+  (branding). Métricas: [CONFIRMAR]. Testimonios: ninguno confirmado todavía.
+- Fundadores: "Coti & Fede, founders" (v4).

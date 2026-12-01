@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kosmos — Casos de éxito</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#212121;font-family:'Space Grotesk',sans-serif;overflow:hidden}a{color:inherit}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#95E84B;color:#212121;font-size:14px;font-weight:700;line-height:1;padding:9px 16px 9px 12px;border-radius:999px}.chip::before{content:"";width:8px;height:8px;border-radius:999px;background:#212121}
+#world{position:fixed;inset:0;perspective:2200px;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+#world.drag{cursor:grabbing}
+.tile{position:absolute;left:0;top:0;width:440px;height:310px;border-radius:18px;transform-origin:50% 50%;overflow:hidden;will-change:transform;backface-visibility:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:filter .3s}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tile .nm{position:absolute;left:18px;bottom:14px;font-family:Syne,sans-serif;font-weight:700;font-size:48px;line-height:.9;letter-spacing:-.03em;color:#212121}
+.tile .em2{position:absolute;right:18px;top:14px;font-size:60px}
+.tile .bd{position:absolute;left:16px;top:16px;font-size:13px!important;background:#95E84B;color:#212121;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px}
+#world.dim .tile{filter:brightness(.45) saturate(.7)}#world.dim .tile.hov{filter:none}
+#cap{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:20;display:flex;gap:10px;align-items:center;background:#F7F6F3;color:#212121;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;translate:0 12px;transition:opacity .25s,translate .25s;pointer-events:none;white-space:nowrap}
+#cap.on{opacity:1;translate:0 0}#cap i{font-style:normal;font-weight:500;opacity:.65}
+.hint{position:fixed;bottom:30px;z-index:20;color:rgba(247,246,243,.7);font-size:14px}
+.vig{position:fixed;inset:0;z-index:10;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(20,20,20,.85) 100%)}
+#sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(20,20,20,.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+#sheet.on{opacity:1;pointer-events:auto}
+#sheet .card{width:min(1040px,90vw);background:#F7F6F3;border-radius:28px;overflow:hidden;display:flex;flex-wrap:wrap;transform:scale(.94) rotate(-1.5deg);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#sheet.on .card{transform:none}
+#sheet .med{flex:1 1 520px;min-height:420px;background:#212121 center/cover no-repeat}
+#sheet .inf{flex:1 1 320px;padding:36px;display:flex;flex-direction:column;gap:18px;color:#212121}
+#sheet h2{margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:64px;line-height:.9;letter-spacing:-.04em}
+#sheet .x{position:absolute;top:24px;right:24px;width:48px;height:48px;border-radius:999px;border:0;background:#F7F6F3;font-size:22px;cursor:pointer}
+.ph{background:#FFE8D6;color:#9A3412;padding:0 6px;border-radius:6px;font-weight:700}
+.go{align-self:flex-start;background:#212121;color:#F7F6F3;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:700}
+</style>
+</helmet>
+<div style="color:#212121;font-size:16px;line-height:1.5">
+<header style="position:fixed;left:0;right:0;top:0;z-index:50;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<div style="flex:1 1 0"><a href="Home-v4.dc.html" style="display:inline-block;background:#FFFFFF;padding:6px 16px;border-radius:999px;font-family:Syne,sans-serif;font-weight:800;font-size:20px;text-decoration:none">kosmos<span style="color:#95E84B">●</span></a></div>
+<nav style="display:flex;gap:2px;background:#212121;border-radius:999px;padding:4px;box-shadow:0 0 0 1px rgba(247,246,243,.18)">
+<a href="#" style="color:#F7F6F3;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:500;font-size:14px">Servicios</a>
+<a href="#" style="color:#F7F6F3;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:500;font-size:14px">Planes</a>
+<a href="#" style="background:#95E84B;color:#212121;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:500;font-size:14px">Casos de éxito</a>
+</nav>
+<div style="flex:1 1 0;display:flex;justify-content:flex-end;gap:8px">
+<a href="#" style="background:#FFFFFF;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;font-size:14px">EN</a>
+<a href="#" style="background:#95E84B;color:#212121;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px">Iniciar un proyecto</a>
+</div>
+</header>
+<div id="world" aria-label="Proyectos de Kosmos, arrastrá para explorar"></div>
+<div class="vig" aria-hidden="true"></div>
+<p class="hint" style="left:24px;margin:0">arrastrá o scrolleá para explorar</p>
+<p class="hint" style="right:24px;margin:0">2 casos de éxito · 6 proyectos</p>
+<div id="cap"><span id="capn"></span><i id="capk"></i></div>
+<div id="sheet" role="dialog" aria-modal="true"><button class="x" aria-label="Cerrar">✕</button><div class="card"><div class="med" id="smed"></div><div class="inf"><span class="chip" id="skind">caso de éxito</span><h2 id="sname"></h2><p style="margin:0">Qué hicimos: <span class="ph">[servicios]</span></p><p style="margin:0">Resultado: <span class="ph">[métrica]</span></p><a class="go" href="#">Ver caso completo →</a></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+componentDidMount() {
+if (typeof window === 'undefined') return;
+const W=document.getElementById('world'), cap=document.getElementById('cap'), capn=document.getElementById('capn'), capk=document.getElementById('capk'), sheet=document.getElementById('sheet');
+const P=[
+{n:'MareBoats',k:'caso de éxito',img:'./assets/ad9ae0dba28ff56f82028aac325c1604.jpg',c:'#6BAAF8'},
+{n:'Calmo',k:'proyecto',img:'./assets/10104190e26f61a6bf0bfa2d44d23a02.jpg',c:'#95E84B'},
+{n:'ETHperience',k:'proyecto',c:'#ED7BF5',e:'🎟️'},
+{n:'Nude',k:'caso de éxito',img:'./assets/ff679e67ffaabea344397e4b378512c5.jpg',c:'#ED7BF5'},
+{n:'Orbita',k:'proyecto',img:'./assets/26455c290b577976c67ef80d39053599.jpg',c:'#EF7652'},
+{n:'Pancito',k:'proyecto',c:'#EF7652',e:'🥖'},
+{n:'Red Guild',k:'proyecto',img:'./assets/239cb7c2b6fa5cc1472680cc276154f5.jpg',c:'#EF7652'},
+{n:'Security Alliance',k:'proyecto',img:'./assets/ee6e1735e0041dddec458a3bcd4dbf82.jpg',c:'#6BAAF8'},
+{n:'MareBoats',k:'caso de éxito',c:'#6BAAF8',e:'⛵',solid:1},
+{n:'Nude',k:'caso de éxito',c:'#95E84B',e:'🌿',solid:1}];
+const TW=440, TH=310, CW=446, CH=316, COLS=11, ROWS=9;
+const pool=[];
+for(let r=0;ROWS>r;r++){for(let c=0;COLS>c;c++){const el=document.createElement('div'); el.className='tile'; W.appendChild(el); pool.push({el,c,r,key:''});}}
+const fill=(t,p)=>{t.el.textContent=''; t.el.style.background=p.c; if(p.img&&!p.solid){const im=document.createElement('img'); im.src=p.img; im.alt=p.n; im.draggable=false; t.el.appendChild(im);} else {const nm=document.createElement('span'); nm.className='nm'; nm.textContent=p.n; t.el.appendChild(nm); if(p.e){const em=document.createElement('span'); em.className='em2'; em.textContent=p.e; t.el.appendChild(em);}} if(p.k==='caso de éxito'){const b=document.createElement('span'); b.className='bd'; b.textContent='caso de éxito'; t.el.appendChild(b);} t.p=p;};
+const pick=(i,j)=>{const m=(((i*3+j*4)%P.length)+P.length)%P.length; return P[m];};
+let ox=0, oy=0, vx=.35, vy=.18, drag=false, lx=0, ly=0, moved=0, hov=null, mx=-1, my=-1;
+this.onDown=e=>{drag=true; moved=0; lx=e.clientX; ly=e.clientY; W.classList.add('drag');};
+this.onMove=e=>{mx=e.clientX; my=e.clientY; if(!drag)return; const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; moved+=Math.abs(dx)+Math.abs(dy); vx=-dx; vy=-dy; ox+=vx*1.1; oy+=vy*1.1;};
+this.onUp=()=>{if(drag&&8>moved&&hov){openS(hov.p);} drag=false; W.classList.remove('drag');};
+this.onWheel=e=>{if(sheet.classList.contains('on'))return; e.preventDefault(); vx+=e.deltaX*.08; vy+=e.deltaY*.08;};
+W.addEventListener('pointerdown',this.onDown); window.addEventListener('pointermove',this.onMove); window.addEventListener('pointerup',this.onUp); W.addEventListener('wheel',this.onWheel,{passive:false});
+const openS=p=>{document.getElementById('sname').textContent=p.n; document.getElementById('skind').textContent=p.k; const md=document.getElementById('smed'); md.style.backgroundColor=p.c; md.style.backgroundImage=p.img?'url('+p.img+')':'none'; sheet.classList.add('on');};
+sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.classList.contains('x'))sheet.classList.remove('on');});
+let last=performance.now();
+const tick=t=>{try{
+const dt=Math.min((t-last)/16.67,3); last=t;
+if(!drag){ox+=vx*dt; oy+=vy*dt; vx+=(.35-vx)*.04*dt; vy+=(.18-vy)*.04*dt;}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)); const w=innerWidth, h=innerHeight, R=Math.max(w,h)*.62, bc=Math.floor(ox/CW), br=Math.floor(oy/CH);
+let best=null, bd=1e9;
+for(const tl of pool){
+const col=bc+tl.c-5, row=br+tl.r-4, key=col+'_'+row;
+if(tl.key!==key){tl.key=key; fill(tl,pick(col,row));}
+const cx0=col*CW-ox, cy0=row*CH-oy;
+const u=cx0/R, v=cy0/R, d=Math.hypot(u,v);
+const X=R*Math.sin(u), Y=R*Math.sin(v)*Math.cos(u*.35);
+const s=Math.max(.2,.42+.58*Math.cos(Math.min(d,1.5)));
+tl.el.style.transform='translate3d('+(w/2+X-TW/2).toFixed(1)+'px,'+(h/2+Y-TH/2).toFixed(1)+'px,0) rotateY('+(u*38).toFixed(2)+'deg) rotateX('+(-v*38).toFixed(2)+'deg) scale('+s.toFixed(3)+')';
+tl.el.style.zIndex=String(Math.round(100-d*40));
+if(mx>=0&&!drag){const hx=w/2+X, hy=h/2+Y, hd=Math.hypot(mx-hx,my-hy); if(TW*s*.55>hd&&bd>hd){bd=hd; best=tl;}}
+}
+if(best!==hov){if(hov)hov.el.classList.remove('hov'); hov=best; if(hov){hov.el.classList.add('hov'); capn.textContent=hov.p.n; capk.textContent=hov.p.k;}}
+cap.classList.toggle('on',!!hov); W.classList.toggle('dim',!!hov);
+}catch(err){console.warn('kosmos casos',err);}
+this.raf=requestAnimationFrame(tick);};
+this.raf=requestAnimationFrame(tick);
+}
+componentWillUnmount() {
+cancelAnimationFrame(this.raf);
+window.removeEventListener('pointermove',this.onMove); window.removeEventListener('pointerup',this.onUp);
+}
+}
+</script>
+</body>
+</html>
