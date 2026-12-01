@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { CtaRow } from '@/components/CtaRow';
-import { KStar } from '@/components/KStar';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/schema';
 import { absoluteUrl, pathFor, hreflangFor } from '@/lib/urls';
@@ -62,7 +61,7 @@ export default function BriefPage() {
         <section className="relative overflow-hidden border-b border-line" data-hero>
           <div className="container relative py-16 md:py-24">
             <div className="flex flex-col gap-6 max-w-3xl">
-              <span className="eyebrow"><KStar className="w-3 h-3" /> Iniciar un proyecto</span>
+              <span className="eyebrow">Iniciar un proyecto</span>
               <h1 className="font-display text-5xl md:text-7xl leading-[0.95]">
                 Contanos qué estás necesitando.
               </h1>
@@ -108,7 +107,7 @@ export default function BriefPage() {
             <ol className="space-y-4">
               {QUESTIONS.map((q, i) => (
                 <li key={q} className="flex items-start gap-4 border-t border-line pt-4">
-                  <span className="font-display text-accent text-sm tracking-widest">0{i + 1}</span>
+                  <span className="font-body font-bold text-fg-muted text-sm tracking-widest">0{i + 1}</span>
                   <span className="text-lg leading-snug">{q}</span>
                 </li>
               ))}

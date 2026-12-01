@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 function Mail() {
   return (
-    <a href={`mailto:${SITE.email}`} className="text-accent hover:underline">
+    <a href={`mailto:${SITE.email}`} className="link">
       {SITE.email}
     </a>
   );

@@ -21,7 +21,7 @@ export function Faq({
             <details key={it.q} className="group">
               <summary className="flex cursor-pointer items-start justify-between gap-4 py-5 text-left font-display text-lg">
                 {it.q}
-                <span className="text-accent transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                <span className="text-ink text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
               <p className="pb-5 text-fg-muted leading-relaxed">{it.a}</p>
             </details>

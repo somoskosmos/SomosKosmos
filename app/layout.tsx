@@ -20,18 +20,18 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#222222',
-  colorScheme: 'dark',
+  themeColor: '#F7F6F3',
+  colorScheme: 'light',
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: 'Branding y diseño web para pymes — Somos Kosmos',
+    default: 'Diseño web y SEO para pymes — Somos Kosmos',
     template: '%s — Somos Kosmos',
   },
   description:
-    'Estudio creativo que convierte tu marca en un sistema que funciona: branding, sitios en código, contenido y automatizaciones. Del caos al Kosmos.',
+    'Hacemos webs que traen clientes: diseño web en código, SEO técnico y GEO para aparecer en Google y en las IAs. Branding, redes y automatizaciones como extras.',
   applicationName: 'Somos Kosmos',
   authors: [{ name: 'Somos Kosmos' }],
   creator: 'Somos Kosmos',
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
         url: SITE.ogImage,
         width: 1200,
         height: 630,
-        alt: 'Somos Kosmos — Branding, diseño web, contenido y automatizaciones.',
+        alt: 'Somos Kosmos — Diseño web y SEO para pymes.',
       },
     ],
   },
@@ -68,9 +68,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-AR" translate="no" className={`${syne.variable} ${spaceGrotesk.variable}`}>
+    <html lang="es-AR" translate="no" className={`${syne.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <head>
         <meta name="google" content="notranslate" />
+        {/* Marca html.js (hay JS) y html.motion (hay JS y no se pidió reducir movimiento) antes de pintar.
+            Sin JS la página se ve completa y quieta; las animaciones solo se activan con .motion. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(d){var c=d.documentElement.classList;c.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion')}catch(e){}})(document)",
+          }}
+        />
         <JsonLd data={organizationSchema()} />
         <JsonLd data={professionalServiceSchema()} />
         <JsonLd data={websiteSchema()} />

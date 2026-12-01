@@ -25,7 +25,7 @@ export function Process({
           {steps.map((s, i) => (
             <li key={s.title} className="card">
               <div>
-                <span className="font-display text-accent text-xs tracking-widest">0{i + 1}</span>
+                <span className="font-body font-bold text-fg-muted text-sm tracking-widest">0{i + 1}</span>
                 <h3 className="text-lg mt-2 mb-2">{s.title}</h3>
                 <p className="text-fg-muted text-sm">{s.text}</p>
               </div>

@@ -25,7 +25,7 @@ export function Includes({
         <ul className="grid gap-x-8 gap-y-3 md:grid-cols-2">
           {items.map((item) => (
             <li key={item} className="flex items-start gap-3 border-t border-line py-3 text-fg">
-              <KStar className="w-4 h-4 mt-1 text-accent flex-shrink-0" />
+              <KStar className="w-4 h-4 mt-1 text-ink flex-shrink-0" />
               <span>{item}</span>
             </li>
           ))}

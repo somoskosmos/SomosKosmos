@@ -11,10 +11,10 @@ export function NextProject({ locale, next }: { locale: Locale; next: ProjectCas
       <div className="container">
         <Link
           href={pathFor(locale, ['project', next.slug])}
-          className="flex flex-col gap-3 border border-line rounded-lg p-8 bg-surface hover:border-accent transition-colors"
+          className="flex flex-col gap-3 border border-line rounded-lg p-8 bg-surface hover:border-ink transition-colors"
         >
           <span className="eyebrow">{label}</span>
-          <h2 className="text-3xl md:text-5xl group-hover:text-accent">{name} →</h2>
+          <h2 className="text-3xl md:text-5xl group-hover:underline">{name} →</h2>
         </Link>
       </div>
     </section>

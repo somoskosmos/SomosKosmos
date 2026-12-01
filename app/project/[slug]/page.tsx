@@ -86,7 +86,7 @@ export default function ProjectCasePage({ params }: { params: { slug: string } }
                     <li key={s}>
                       <Link
                         href={pathFor(LOCALE, ['services', s])}
-                        className="rounded-full border border-line px-3 py-1 hover:border-accent hover:text-accent"
+                        className="rounded-full border border-line px-3 py-1 hover:border-ink"
                       >
                         {s}
                       </Link>
@@ -101,7 +101,7 @@ export default function ProjectCasePage({ params }: { params: { slug: string } }
                     href={project.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-accent break-all underline-offset-4 hover:underline"
+                    className="link break-all"
                   >
                     {project.externalUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
                   </a>

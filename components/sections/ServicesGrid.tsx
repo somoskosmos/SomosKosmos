@@ -28,7 +28,7 @@ export function ServicesGrid({
                 className="card group"
               >
                 <div>
-                  <h3 className="text-xl mb-2 group-hover:text-accent transition-colors">
+                  <h3 className="text-xl mb-2 group-hover:underline">
                     {locale === 'es' ? s.shortTitle : s.shortTitleEN}
                   </h3>
                   <p className="text-fg-muted text-sm">
@@ -36,7 +36,7 @@ export function ServicesGrid({
                   </p>
                 </div>
                 <div className="mt-5 flex items-center justify-end text-xs font-display uppercase tracking-wide">
-                  <span className="text-accent group-hover:translate-x-1 transition-transform">
+                  <span className="text-ink group-hover:translate-x-1 transition-transform">
                     {locale === 'es' ? 'Ver →' : 'View →'}
                   </span>
                 </div>

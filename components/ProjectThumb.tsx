@@ -22,7 +22,7 @@ export function ProjectThumb({ project }: { project: ProjectCase }) {
         className="absolute inset-0 grid-lines opacity-60"
       />
       {/* Placeholder de marca, sin texto visible (casos sin imagen ni sitio online). */}
-      <KStar className="relative w-10 h-10 text-accent" />
+      <KStar className="relative w-10 h-10 text-ink" />
       <span className="sr-only">{project.name}</span>
     </div>
   );

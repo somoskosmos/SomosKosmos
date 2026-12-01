@@ -1,87 +1,94 @@
 import Link from 'next/link';
-import { Logo } from './Logo';
 import { SITE, type Locale } from '@/lib/site';
 import { pathFor } from '@/lib/urls';
 
+// Footer de la v4: wordmark gigante sobre fondo de puntos + una línea. Debajo, los enlaces
+// (servicios, casos, privacidad, email) que en la home quedan antes del loop.
+// Las letras del wordmark llevan los rangos de la animación `.lt` de la v4 (entrada/salida);
+// solo se animan donde está montado el motor de scroll (la home).
 const COPY = {
   es: {
-    services: 'Servicios',
-    websites: 'Websites',
-    branding: 'Branding',
-    content: 'Contenido & Motion',
-    systems: 'Sistemas & Automatizaciones',
-    links: 'Enlaces',
-    brief: 'Iniciar un proyecto',
+    line: 'Diseño web + SEO/GEO para negocios que quieren vender online.',
+    nav: 'Enlaces del pie',
+    links: [
+      { label: 'Diseño web', path: ['services', 'websites'] },
+      { label: 'Branding', path: ['services', 'branding'] },
+      { label: 'Contenido para redes', path: ['services', 'content-motion'] },
+      { label: 'Automatizaciones', path: ['services', 'systems-automation'] },
+    ],
+    cases: 'Casos',
+    casesId: 'casos',
     privacy: 'Privacidad',
-    legal: 'Hecho con cuidado desde Argentina.',
-    contact: 'Contacto',
-    rights: '© 2026 Somos Kosmos.',
   },
   en: {
-    services: 'Services',
-    websites: 'Websites',
-    branding: 'Branding',
-    content: 'Content & Motion',
-    systems: 'Systems & Automation',
-    links: 'Links',
-    brief: 'Start a project',
+    line: 'Web design + SEO/GEO for businesses that want to sell online.',
+    nav: 'Footer links',
+    links: [
+      { label: 'Web design', path: ['services', 'websites'] },
+      { label: 'Branding', path: ['services', 'branding'] },
+      { label: 'Social content', path: ['services', 'content-motion'] },
+      { label: 'Automation', path: ['services', 'systems-automation'] },
+    ],
+    cases: 'Work',
+    casesId: 'work',
     privacy: 'Privacy',
-    legal: 'Made with care from Argentina.',
-    contact: 'Contact',
-    rights: '© 2026 Somos Kosmos.',
   },
 } as const;
 
-export function Footer({ locale }: { locale: Locale }) {
+// Rangos de la v4 (entrada, salida) por letra de "kosmos.".
+const LT_RANGES: [string, string][] = [
+  ['entry 5% cover 28%', 'exit 0% exit 45%'],
+  ['entry 10% cover 32%', 'exit 6% exit 52%'],
+  ['entry 15% cover 36%', 'exit 12% exit 59%'],
+  ['entry 20% cover 40%', 'exit 18% exit 66%'],
+  ['entry 25% cover 44%', 'exit 24% exit 73%'],
+  ['entry 30% cover 48%', 'exit 30% exit 80%'],
+  ['entry 35% cover 52%', 'exit 36% exit 87%'],
+];
+
+export function Footer({ locale, home = false }: { locale: Locale; home?: boolean }) {
   const c = COPY[locale];
-  const prefix = locale === 'es' ? [] : [locale];
-  const svcPath = (slug: string) => pathFor(locale, [...prefix.slice(0, 0), 'services', slug]);
+  const letters = ['k', 'o', 's', 'm', 'o', 's', '.'];
   return (
-    <footer className="border-t border-line mt-16">
-      <div className="container py-12 grid gap-10 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
-        <div>
-          <div className="mb-4">
-            <Logo height={32} />
-          </div>
-          <p className="text-fg-muted text-sm max-w-xs">{c.legal}</p>
-          <p className="text-fg-muted text-sm mt-4">
-            <a href={`mailto:${SITE.email}`} data-event="email_click" className="hover:text-accent transition-colors">
-              {SITE.email}
-            </a>
-          </p>
-        </div>
-        <div>
-          <h3 className="eyebrow mb-3">{c.services}</h3>
-          <ul className="space-y-2 text-sm">
-            <li><Link href={pathFor(locale, ['services', 'websites'])} className="hover:text-accent">{c.websites}</Link></li>
-            <li><Link href={pathFor(locale, ['services', 'branding'])} className="hover:text-accent">{c.branding}</Link></li>
-            <li><Link href={pathFor(locale, ['services', 'content-motion'])} className="hover:text-accent">{c.content}</Link></li>
-            <li><Link href={pathFor(locale, ['services', 'systems-automation'])} className="hover:text-accent">{c.systems}</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h3 className="eyebrow mb-3">{c.links}</h3>
-          <ul className="space-y-2 text-sm">
-            <li><Link href={pathFor(locale, ['brief'])} className="hover:text-accent">{c.brief}</Link></li>
-            <li><Link href={pathFor('es', ['privacidad'])} className="hover:text-accent">{c.privacy}</Link></li>
-            <li><a href={SITE.calendlyUrl} target="_blank" rel="noopener noreferrer" data-event="calendly_click" className="hover:text-accent">{locale === 'es' ? 'Agendá una llamada' : 'Book a call'}</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 className="eyebrow mb-3">{c.contact}</h3>
-          <p className="text-fg-muted text-sm">
-            Argentina
-            <br />
-            {locale === 'es' ? 'Lun–Jue · 9–18 ART' : 'Mon–Thu · 9am–6pm ART'}
-          </p>
-        </div>
-      </div>
-      <div className="border-t border-line">
-        <div className="container py-4 text-xs text-fg-muted flex flex-wrap items-center justify-between gap-2">
-          <span>{c.rights}</span>
-          <span>Del caos al Kosmos.</span>
-        </div>
-      </div>
+    <footer
+      id={home ? 'pie' : undefined}
+      className="dots relative z-[3] px-6 pb-10 pt-[110px] text-center text-ink"
+    >
+      <p className="wm">
+        <span className="sr-only">Somos Kosmos</span>
+        <span aria-hidden="true">
+          {letters.map((l, i) => (
+            <span
+              key={i}
+              className="lt"
+              data-fx={home ? 'lt' : undefined}
+              data-range={LT_RANGES[i]?.[0]}
+              data-range2={LT_RANGES[i]?.[1]}
+            >
+              {l === '.' ? <span className="text-accent">.</span> : l}
+            </span>
+          ))}
+        </span>
+      </p>
+      <p className="m-0 text-[17px] font-medium">
+        {c.line} <span className="opacity-60">© 2026 Somos Kosmos</span>
+      </p>
+      <nav aria-label={c.nav} className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-medium">
+        {c.links.map((l) => (
+          <Link key={l.label} href={pathFor(locale, [...l.path])} className="underline-offset-4 hover:underline">
+            {l.label}
+          </Link>
+        ))}
+        <a href={home ? `#${c.casesId}` : `${pathFor(locale)}#${c.casesId}`} className="underline-offset-4 hover:underline">
+          {c.cases}
+        </a>
+        <Link href={pathFor('es', ['privacidad'])} className="underline-offset-4 hover:underline">
+          {c.privacy}
+        </Link>
+        <a href={`mailto:${SITE.email}`} data-event="email_click" className="underline-offset-4 hover:underline">
+          {SITE.email}
+        </a>
+      </nav>
     </footer>
   );
 }
