@@ -28,7 +28,7 @@ export function professionalServiceSchema() {
     url: SITE.url,
     image: absoluteUrl(SITE.ogImage),
     description:
-      'Estudio creativo de branding, diseño y desarrollo web, contenido audiovisual y automatizaciones para pymes y equipos digitales.',
+      'Diseño web y SEO para pymes: webs en código con SEO técnico y GEO, más branding, kit de redes y automatizaciones como extras.',
     provider: { '@id': ORG_ID },
     areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
   };
@@ -65,10 +65,11 @@ export function serviceSchema(opts: {
   };
 }
 
-export function faqSchema(items: { q: string; a: string }[]) {
+export function faqSchema(items: { q: string; a: string }[], inLanguage?: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    ...(inLanguage ? { inLanguage } : {}),
     mainEntity: items.map((it) => ({
       '@type': 'Question',
       name: it.q,

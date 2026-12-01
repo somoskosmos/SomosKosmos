@@ -27,6 +27,9 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Webhook de n8n del formulario de brief. Sin la variable, el formulario abre el mail (mailto:).
+          NEXT_PUBLIC_BRIEF_WEBHOOK_URL: ${{ vars.BRIEF_WEBHOOK_URL }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
