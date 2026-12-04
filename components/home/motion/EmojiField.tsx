@@ -44,12 +44,12 @@ export function EmojiField({
 }) {
   const layerRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
-  const wipeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const layer = layerRef.current;
     const badge = badgeRef.current;
-    const wipe = wipeRef.current;
+    // v5.1: el wipe vive adentro del hero (#top .wipe), detrás del contenido.
+    const wipe = document.querySelector<HTMLElement>(`#${heroId} .wipe`);
     if (!layer || !badge || !wipe || !motionOn()) return;
 
     const els = [...layer.querySelectorAll<HTMLElement>('[data-obj]')];
@@ -154,9 +154,9 @@ export function EmojiField({
       let fp = prog;
       let foot = false, kk = 0, loopT = 0;
       if (contact) {
-        foot = innerHeight * .3 > contact.getBoundingClientRect().bottom;
-        // v5: los emojis se rearman más tarde y más rápido (cuando el hero repetido pasa el 65 % de la pantalla).
-        if (foot) { fp = 0; if (loopEl) { loopT = loopEl.getBoundingClientRect().top; kk = Math.pow(clamp(1 - (loopT - innerHeight * .35) / (innerHeight * .65), 0, 1), 1.6); } }
+        // v5.1: el modo footer empieza apenas el contacto sale por arriba de 100vh − 40 px.
+        foot = innerHeight - 40 > contact.getBoundingClientRect().bottom;
+        if (foot) { fp = 0; if (loopEl) { loopT = loopEl.getBoundingClientRect().top; kk = 1; } }
       }
       prog = fp;
       if (prog > .05 && wipe.classList.contains('on') && !wipe.classList.contains('off')) {
@@ -190,10 +190,13 @@ export function EmojiField({
         let tsx = fx - bx + dx, tsy = fy - by + dy;
         let tss = 1 - pressure * .012 - side * f.shrink * .72 - exitT * f.shrink * .28;
         if (foot) {
-          const scx = vw * it.cfg.sc[0], scy = vh * it.cfg.sc[1]; const wob = 1 - kk;
-          tsx = lerp(scx, bx, kk) - bx + Math.sin(t / 700 + it.phase) * 14 * wob;
-          tsy = lerp(scy, by + Math.max(loopT, 0), kk) - by + Math.cos(t / 820 + it.phase) * 12 * wob;
-          tss = lerp(.82, 1, kk);
+          // v5.1: bajan pegados al hero repetido del loop; si eso los dejaría fuera de pantalla, quedan
+          // "estacionados" abajo (escala .8, balanceo leve) hasta que el loop sube y los acomoda.
+          const lt = Math.max(loopT, 0), park = Math.max(lt + 220, vh - 120) + (by - 280) * .25;
+          const cy = Math.min(by + lt, park), parked = by + lt > park;
+          tsx = Math.sin(t / 700 + it.phase) * (parked ? 8 : 0);
+          tsy = cy - by + Math.cos(t / 820 + it.phase) * (parked ? 6 : 0);
+          tss = parked ? .8 : 1;
         }
         const sm = foot ? .16 : .075;
         it.sx += (tsx - it.sx) * sm * delta; it.sy += (tsy - it.sy) * sm * delta; it.ss += (tss - it.ss) * .07 * delta;
@@ -279,7 +282,6 @@ export function EmojiField({
           );
         })}
       </div>
-      <div ref={wipeRef} className="wipe" aria-hidden="true" />
       <div ref={badgeRef} className="badge" aria-hidden="true" />
     </>
   );

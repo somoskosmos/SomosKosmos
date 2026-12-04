@@ -1,8 +1,8 @@
 import { SITE, type Locale } from './site';
 
-// Secciones que solo existen en ES (PLAN §2: casos en EN enlazan a los de ES).
+// Secciones que solo existen en ES. Desde la v5.1 los casos tienen versión EN (/en/project/…).
 // Un link EN hacia ellas apunta a la URL en ES en lugar de a una /en/… inexistente.
-const ES_ONLY_SECTIONS = new Set(['project', 'brief', 'privacidad']);
+const ES_ONLY_SECTIONS = new Set(['brief', 'privacidad']);
 
 export function pathFor(locale: Locale, segments: string[] = []): string {
   const parts: string[] = [];

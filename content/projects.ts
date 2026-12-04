@@ -156,15 +156,15 @@ export const projects: ProjectCase[] = [
     slug: 'fede-garcia',
     name: 'Fede García',
     services: ['websites'],
-    oneLine: 'Sitio web personal para mostrar trabajo y proyectos creativos.',
+    oneLine: 'Sitio web profesional para Fede García, entrenador de vela de alto rendimiento: clínicas de 29er y equipos nacionales.',
     summary:
-      'Hicimos el sitio web personal de Fede García, donde muestra su trabajo y sus proyectos creativos.',
+      'Hicimos el sitio web de Fede García, entrenador de vela de alto rendimiento que da clínicas de 29er y trabaja con equipos nacionales.',
     externalUrl: 'https://www.fedegarcia.com/',
     image: '/projects/fede-garcia/thumb.webp',
     nameEN: 'Fede García',
-    oneLineEN: 'Personal website showcasing work and creative projects.',
+    oneLineEN: 'Professional website for Fede García, a high-performance sailing coach: 29er clinics and national teams.',
     summaryEN:
-      'We built the personal website of Fede García, showcasing his work and creative projects.',
+      'We built the website of Fede García, a high-performance sailing coach who runs 29er clinics and works with national teams.',
   },
   {
     slug: 'mareboats',

@@ -30,7 +30,17 @@ const COPY = {
   },
 } as const;
 
-export function Header({ locale, variant = 'page' }: { locale: Locale; variant?: 'home' | 'page' }) {
+// v5.1: "Casos de éxito" lleva al muro de casos (/project/, /en/project/) desde todas las páginas.
+// variant 'overlay' = fijo y transparente, para las páginas oscuras de casos (diseño de Coti).
+export function Header({
+  locale,
+  variant = 'page',
+  active,
+}: {
+  locale: Locale;
+  variant?: 'home' | 'page' | 'overlay';
+  active?: 'cases';
+}) {
   const c = COPY[locale];
   const home = pathFor(locale);
   const otherHome = pathFor(locale === 'es' ? 'en' : 'es');
@@ -41,7 +51,7 @@ export function Header({ locale, variant = 'page' }: { locale: Locale; variant?:
     : { services: 'services', plans: 'plans', cases: 'work', contact: 'contact' };
   return (
     <header
-      className={`site-header ${variant === 'home' ? 'fixed' : 'sticky'} left-0 right-0 top-0 z-50 flex items-center gap-1.5 px-3 py-3 sm:gap-3 sm:px-6 sm:py-4`}
+      className={`site-header ${variant === 'page' ? 'sticky' : 'fixed'} left-0 right-0 top-0 z-50 flex items-center gap-1.5 px-3 py-3 sm:gap-3 sm:px-6 sm:py-4`}
     >
       <div className="flex min-w-0 flex-1 md:basis-0">
         <Link
@@ -59,7 +69,13 @@ export function Header({ locale, variant = 'page' }: { locale: Locale; variant?:
       >
         <a href={anchor(ids.services)} className="hnav">{c.services}</a>
         <a href={anchor(ids.plans)} className="hnav">{c.plans}</a>
-        <a href={anchor(ids.cases)} className="hnav">{c.cases}</a>
+        <a
+          href={pathFor(locale, ['project'])}
+          className={`hnav${active === 'cases' ? ' hnav-on' : ''}`}
+          aria-current={active === 'cases' ? 'page' : undefined}
+        >
+          {c.cases}
+        </a>
       </nav>
       <div className="flex flex-none justify-end gap-1.5 sm:gap-2 md:flex-1 md:basis-0">
         <Link

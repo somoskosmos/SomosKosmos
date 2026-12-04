@@ -171,3 +171,65 @@ Las de la v4 (arriba) siguen. Además:
 | Otros anchos de escritorio | Sin zoom proporcional | Ver decisiones |
 Alturas medidas a 1440×900 (diseño → build): planes 3304 → 3304, extras 3300 → 3300, casos 1490 → 1490,
 quiénes somos 866 → 866, proceso 778 → 778, FAQ 1008 → 1008.
+
+## Home v5.1 + muro de casos + plantilla de caso — 04/12/2026
+Rama `kosmos/home-v5.1` desde `main` @ 37b9935. Export de Coti en `design/coti-v5.1/` (home) y
+`design/coti-v5/` (casos). Lista de cambios del diseño: `seo/home-v5.1/CAMBIOS.md`.
+
+| # | Paso | Estado | Notas |
+|---|---|---|---|
+| 0 | Rama, diff v5 → v5.1, build de referencia y capturas de `main` | ✅ | `CAMBIOS.md` · build de `main`: 28 páginas OK · `seo/capturas/home-v5.1/antes-despues/` |
+| 1 | Home `/` y `/en/` según la v5.1 | ✅ | hero, cursores, manifiesto, planes, extras, Quiénes somos, proceso, FAQ, footer, loop |
+| 2 | Muro de casos `/project/` y `/en/project/` | ✅ | nuevas |
+| 3 | Plantilla de caso en `/project/<slug>/` (11) y `/en/project/<slug>/` (11, nuevas) | ✅ | |
+| 4 | QA | ✅ | `seo/paginas/home/qa.md` § v5.1 |
+| 5 | PR | ✅ | #4 contra `main`, sin merge |
+
+### Decisiones v5.1 (tomadas sin consultar, reversibles)
+| Decisión | Motivo |
+|---|---|
+| Render del `.dc.html` v5.1: runtime del bundle standalone de la v5 desempaquetado (mismo `support.js`, React y fuentes) y `/_blob/` → `design/coti-v4/assets/` | Es el mismo harness del PR #3; la v5.1 no tiene standalone. Herramientas en `seo/home-v5.1/qa-tools/` |
+| Precios (Fede): Esencial desde 650 €, Completo "de 4 a 5 páginas" desde 1.100 €, A medida "Cotizamos por alcance" (ES/EN, FAQ, `priceSummary`, `/services/websites/`), mensual "Base desde 300 €/mes · Plus desde 550 €/mes · Informe mensual · Mínimo 6 meses" | Decisiones de Fede del prompt. "Cotizamos por alcance" se ve aunque `showPrices = false` (no es un precio) |
+| "Ver el plan mensual →" (texto de Coti) lleva a `#contacto` con "Plan mensual" elegido | `/plan-mensual/` no existe (Fede) |
+| FAQ: los 6 textos de Coti (cuesta, paga, idiomas +25 %, "¿Trabajan solo en Argentina?", "¿Puedo hacer cambios después?", después del lanzamiento); sin "¿Cuánto tarda?" ni "¿Incluye dominio y hosting?"; FAQPage con esas 6 | Fede. "¿Qué es GEO?" sale porque Coti la sacó en la v5.1 |
+| Plan mensual sin "reseñas" (bajada, FAQ "después del lanzamiento" y mockup, ES y EN). La burbuja del mockup pasa de "★★★★★ nueva reseña" a "Chequeo de visibilidad en IA ✓" | Fede, 04/12 (revisión del PR #4): no está en la lista de precios y ya se había sacado en el PR #3. El aviso nuevo es un ítem del plan Base (lista v1) que no repite los chips del mockup |
+| Fede García: "entrenador de vela de alto rendimiento: clínicas de 29er y equipos nacionales" en `content/projects.ts` y en la bajada del caso (ES y EN) | Fede, 04/12 (revisión del PR #4) |
+| Automatizaciones se mantiene como extra (3) con la estética v5.1; "otra cosa" queda (4) | Fede |
+| Wordmark: `color: var(--kc)` al pasar el mouse | Coti define un color por letra (`--kc`) pero no lo usa; el pedido es "letra por letra con colores" |
+| Roles de los cursores (Diseño → Desarrollo → PM, SEO → Negocio): apilados y alternados con una animación de opacidad, no animando `content` | Firefox no anima `content`; así anda igual en los tres navegadores. La píldora toma el ancho del rol más largo |
+| Comentarios de cursor, chat de Automatizaciones y mockups de planes: `aria-hidden` + `data-nosnippet` | Pedido del prompt (los leían buscadores e IAs) |
+| H1 = "Estudio de diseño web, branding y SEO. Tu web, tu marca y tu visibilidad, resueltas por un mismo equipo." (EN: "A web design, branding and SEO studio. Your website, your brand and your visibility, handled by one team.") | Fede. Title "Diseño web, branding y SEO para pymes — Somos Kosmos" y meta con la principal exacta |
+| Keywords: principal en contacto ("…agencia chica de diseño web y SEO para pymes") y en el H2 de planes (solo lectores: "Planes de diseño web para pymes"; EN "Plans: web design and SEO for small businesses"); `posicionamiento en google y en ia` descartada | Donde leen natural; el pilar que la tenía lo reescribió Coti (`keywords.md`) |
+| Trama de puntos sigue en Quiénes somos, proceso, FAQ y contacto | En el render el runtime de Coti pierde la clase `dots` del contenedor general (pasa igual con la v5), pero la fuente del `.dc` la tiene. Decisión vigente del PR #3 |
+| Footer de la home sin wordmark y con 20 px arriba; las internas conservan el wordmark | `#wm` oculto en la v5.1 solo en la home; las internas están fuera de alcance |
+| Loop v5.1: avance automático al empalme cuando el hero repetido pasa el 25 % de la pantalla; bloqueo de 900 ms; regla de sessionStorage intacta | El salto al final (después de una vuelta) no dispara el avance (si no, volvía arriba) |
+| Formulario: la ayuda del campo "Contanos un poco" pasa de `placeholder` a texto visible | Criterio de QA (sin "placeholder" en `out/`) y mejor accesibilidad (no se borra al escribir) |
+| Casos: textos del sitio anterior (legacy, `git show 4dda812~1:src/i18n/locales/{es,en}.ts`), ES y EN; Nude y MareBoats en ES con la edición de Coti de sus mesas; "qué hicimos" = tipo de proyecto del sitio anterior (Nude y MareBoats: lista de Coti) | "Con el contenido que ya tienen, sin inventar". Sin métricas: el bloque de 3 métricas no se renderiza |
+| Casos en EN nuevos en `/en/project/<slug>/` (antes los enlaces EN iban a los casos en ES); hreflang ES/EN | Pedido "ES y EN" y convención del repo (`/en/` + mismo slug). Ninguna URL existente cambia |
+| Muro en `/project/` y `/en/project/` | Convención del repo (`app/project`). "Casos de éxito" del header (todas las páginas) y "Ver todos los proyectos" apuntan ahí |
+| Muro: el HTML trae H1 + lista de los 11 casos con enlace; la esfera WebGL se monta solo con JS + movimiento + WebGL. Con reduced-motion, sin JS o sin WebGL se ve la grilla | Contenido visible sin JS y sin animaciones con reduced-motion. Con la esfera, la lista queda para lectores de pantalla y teclado (se abre como panel al enfocarla) |
+| Muro: los 11 casos con su captura + las 2 tarjetas con emoji de la mesa (⛵ MareBoats, 🌿 Nude); "caso de éxito" = MareBoats y Nude; contador "2 casos de éxito · 9 proyectos" | La mesa tenía 8 entradas; el muro lleva todas las páginas de caso |
+| Ficha del muro: "Qué hicimos: <tags>" y "Ver caso completo →" para todos; sin "Resultado: [métrica]" | Sin métricas confirmadas |
+| Plantilla: etiquetas de sección como `h2` (estilo chip) | Jerarquía de títulos para lectores y buscadores |
+| Plantilla: gris de las palabras sin encender `#7a7a7a` en vez de `#4a4a4a` | Contraste AA para texto grande (3.7:1); con el gris de Coti Lighthouse marcaba 1.81:1 |
+| Plantilla: H1 del nombre se achica si la palabra más larga no entra en el ancho | "MareBoats" desbordaba a 360 px (y en la mesa de Coti, también a 1440) |
+| CTA "¿Hacemos el tuyo?": ES → `/brief/`, EN → `/en/#contact` | `/brief/` solo existe en ES |
+| Se borran `ProjectHero`, `ProjectGallery` y `NextProject` | Quedaron sin uso con la plantilla nueva |
+| Mobile del hero: wordmark a `(100vw − 32px) / 6.5` y sin "scrolleá ↓" (la fila pasa a una columna) | No hay diseño mobile; a 15vw/72 px "kosmos." no entraba a 360 px |
+
+### Diferencias con el diseño v5.1 que quedan
+Siguen las de la v4/v5 (arriba) que no cambió la v5.1. Además:
+| Dónde | Diferencia | Motivo |
+|---|---|---|
+| Planes | "2 a 3 rondas de ajustes" sin semanas; Completo "de 4 a 5 páginas", "Desde 1.100 €" → el bloque de texto de la tarjeta es una línea más corto y el nombre queda ~10 px más abajo | Fede / decisión vigente |
+| Extras | Automatizaciones en (3) y "otra cosa" en (4) | Fede |
+| Casos | Burbuja con el rubro, no `[MÉTRICA]` | Decisión vigente |
+| Proceso | Sin `[X días]` | Sin confirmar |
+| FAQ | 6 preguntas (el diseño tiene 8; sin testimonios, sin curva rosa encima) | Fede |
+| Contacto | Sin "[X horas]"; campo "Contanos un poco" con ayuda visible | Decisiones vigentes |
+| Footer | Enlaces debajo de la línea | PLAN §5.11 |
+| Quiénes somos / proceso / FAQ | Con trama de puntos (en el render del diseño, sin) | Ver decisiones |
+| Cursores | La píldora de roles mide lo que el rol más largo | Ver decisiones |
+| Caso | Sin bloque de métricas; galería con las imágenes reales (la mesa muestra recuadros vacíos porque sus imágenes no cargan); "Más casos" con 5 casos reales; footer con enlaces | Sin métricas; contenido real |
+| Caso MareBoats | El nombre entra en el ancho (en la mesa se corta) | Bug de la mesa |
+| Muro | Orden aleatorio (igual que la mesa) y más fotos (11 casos) | Ver decisiones |

@@ -100,3 +100,77 @@ Honeypot sin cambios de código (probado en la v4).
   (emojis que flotan según el tiempo y el ítem nuevo del Plus). Sin errores de consola.
 - Lighthouse mobile: `/` Perf 100 · **A11y 96** · BP 100 · SEO 100 · CLS 0 · LCP 1.1 s; `/en/` Perf 100 · A11y 96 · BP 100 · SEO 100 · CLS 0.
   `landmark-one-main` pasa; sigue solo `color-contrast` (elementos a mitad de su animación de entrada).
+
+
+## QA v5.1 (04/12/2026) — home, muro de casos y plantilla de caso
+Herramientas fuera del build: `seo/home-v5.1/qa-tools/` (Playwright 1.65: Chromium 159 y WebKit 27.2; Lighthouse 12; `serve` con gzip).
+
+### Build y HTML
+| Chequeo | Resultado |
+|---|---|
+| `npm run build` (TS estricto) | ✅ 41 páginas (28 de antes + `/project/`, `/en/project/` y 11 casos en EN), sin errores ni warnings |
+| URLs existentes | ✅ todas siguen (diff de `out/` contra el build de `main`: solo altas) |
+| Grep en `out/**/*.html`: `[X`, `[PRECIO`, `[MÉTRICA`, `[CONFIRMAR`, `placeholder`, `1.900`, `1,900`, `/plan-mensual`, `[mockup` | ✅ 0 en todos |
+| Grep en todo `out/` | "[X" solo en el polyfill minificado de Next (código); "placeholder" solo en el JS de React y en el CSS de Tailwind (código del framework, no texto) |
+| "Drone" | solo en `/en/services/content-motion/` (página de servicio que ya existía, fuera de alcance) |
+| Un solo H1 | ✅ en las 41 páginas (los 280 HTML extra de `out/project/<caso>/<tema>/` y `out/topic/` son redirects `noindex` de `public/`, sin cambios) |
+| JSON-LD | ✅ JSON válido en todas. Home: Organization, ProfessionalService, WebSite, BreadcrumbList, FAQPage (6 preguntas). Muro: BreadcrumbList + CollectionPage/ItemList. Caso: BreadcrumbList + CreativeWork |
+| Sitemap | 36 URLs (+ `/project/`, `/en/project/` y los 11 casos en EN) |
+| Sin JS | ✅ `/`, `/en/`, `/project/`, `/project/nude/`, `/en/project/mareboats/`: ningún texto oculto (el muro muestra H1, contador y la grilla de casos) |
+| `prefers-reduced-motion` | ✅ sin `html.motion`, 0 animaciones corriendo, sin loop; el muro muestra la grilla (sin WebGL) |
+
+### Keywords y copy (sobre el HTML construido)
+| Página | `kw_coverage.py` | `copy_lint.py` |
+|---|---|---|
+| `/` | 100 % (3 exactas + 1 parcial de 4, con `posicionamiento en google y en ia` descartada; 80 % antes del descarte), principal en title ✓, H1 ✗, 100 primeras palabras ✗ → **⛔** por la principal fuera del H1 | 94/100, INFLESZ 74.9 ✅ |
+| `/en/` | 100 % (4/4), principal en title ✓, H1 ✗ → **⛔** por la principal fuera del H1 | 98/100, Flesch 75.3 ✅ |
+| `/project/` · `/project/nude/` · `/en/project/nude/` | — | 97 · 97 · 92 ✅ (legibilidad EN 39.6: texto del sitio anterior, sin reescribir) |
+El H1 es el texto que fijó Fede para la v5.1 y no lleva la principal: el ⛔ queda justificado y no se tocó el H1.
+`posicionamiento en google y en ia` se descartó con motivo en `keywords.md`. Las señales que marca `copy_lint` en ES
+("CTA vago: Contacto / Enviar") son textos de los mockups, decorativos.
+
+### Fidelidad (1440×900, mismas posiciones de scroll)
+`seo/capturas/home-v5.1/diseno-vs-build/` (18 posiciones: hero, emojis abriéndose, manifiesto a mitad, pilares,
+las 4 tarjetas de planes, extras inicio/mitad/final, casos, Quiénes somos, proceso, FAQ, contacto, footer, loop).
+- Ronda 1: coinciden hero, emojis, manifiesto, pilares, planes, extras, casos, Quiénes somos, contacto y loop.
+  Corregido: (a) el H1 salía en Syne (heredaba el estilo global de `h1`; en el diseño es Space Grotesk) y cortaba
+  distinto; (b) los textos de los pasos y las respuestas de la FAQ heredaban los 18 px nuevos (en el diseño, 16).
+- Ronda 2: sin diferencias fuera de las justificadas en `seo/ESTADO.md`.
+- Casos: `seo/capturas/home-v5.1/casos/` (Nude y MareBoats contra sus mesas, 8 posiciones cada uno; muro con WebGL,
+  ficha abierta y versión sin JS). Corregido: textos del header invisibles en la página oscura, hero centrado en
+  vertical (la mesa arranca a 170 px) y ancho de párrafo (la mesa usa `content-box`: 1180 px).
+- WebKit: `chromium-vs-webkit/` — iguales (el diagrama orbital, en otro punto de su giro).
+
+### Mobile
+| Página | 390×844 (Chromium) | 360×740 (WebKit) |
+|---|---|---|
+| `/`, `/en/` | CTA del header visible (14–49 px), sin desborde | ídem |
+| `/project/`, `/en/project/` | ídem | ídem |
+| `/project/nude/`, `/en/project/mareboats/` | ídem (las tarjetas de "Más casos" son un carrusel horizontal a propósito) | ídem |
+Corregido: el wordmark del hero no entraba a 360 px; "MareBoats" en el H1 del caso desbordaba a 360 px.
+Capturas en `seo/capturas/home-v5.1/mobile/`.
+
+### Loop (Chromium y WebKit)
+| Situación | Chromium 1440 | WebKit 1440 | WebKit 390 |
+|---|---|---|---|
+| Primera visita, arriba, rueda hacia arriba | no se mueve, sin flag ✅ | ✅ | ✅ |
+| Llegar al final | empalma (y 223), guarda `kosmos:lap` ✅ | empalma (y 0) ✅ | ✅ |
+| Después de una vuelta, arriba, rueda hacia arriba | salta al final (y 13 565) ✅ | ✅ (y 13 623) | ✅ (y 12 734) |
+En la primera corrida la tercera situación fallaba: el salto al final disparaba el avance nuevo al empalme y volvía
+arriba. Corregido (`ScrollLoop.tsx`) y vuelto a probar. Errores de consola: 0 en Chromium y WebKit, en todas las páginas.
+
+### Formulario
+CTA de planes → `#contacto` con el plan elegido: "Ver el plan mensual →" → `mensual`, "Pedir propuesta →" → `a-medida`,
+"Quiero este plan →" → `completo` (ES y EN) ✅. La lógica de envío (webhook n8n con caída a `mailto:`) no cambió.
+
+### Lighthouse mobile
+| Página | Perf | A11y | SEO | CLS | LCP |
+|---|---|---|---|---|---|
+| `/` | 91 ✅ | 96 ✅ | 100 | 0 ✅ | 2.6 s |
+| `/en/` | 94 | 96 | 100 | 0 | 2.5 s |
+| `/project/` | 93–96 (una corrida dio 72) | 100 | 100 | 0.026 | 2.6–2.7 s |
+| `/en/project/` | 88–96 | 100 | 100 | 0.026 | 2.6–3.8 s |
+| `/project/nude/` · `/en/project/nude/` · `/project/security-alliance/` · `/project/skyshot/` | 98 · 98 · 98 · 89 | 100 · 100 · 100 · 100 | 100 | 0 | 2.3–3.8 s |
+Contraste AA: ✅ en todas las páginas nuevas (Lighthouse `color-contrast` OK). En la home, `color-contrast` marca las
+tarjetas de casos y el contacto medidos a mitad de su animación de entrada (opacidad parcial); en reposo cumplen AA
+(igual que en el PR #2).
