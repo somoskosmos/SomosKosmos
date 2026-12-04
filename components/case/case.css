@@ -1,0 +1,128 @@
+/* Plantilla de caso de Coti (design/coti-v5/Caso-Nude-standalone.html) y muro de casos (Casos-standalone.html).
+   Página oscura. Las animaciones de tiempo van con html.motion; las de scroll, en CaseFx (JS). */
+
+.cs { --ink: #212121; --cream: #F7F6F3; background: var(--ink); color: var(--cream); font-family: var(--font-body), 'Space Grotesk', sans-serif; font-size: 16px; line-height: 1.5; min-height: 100vh; }
+.cs .chip { margin: 0; }
+/* el header hereda tinta (logo, EN y CTA son píldoras claras); la nav oscura tiene su color propio */
+.cs .site-header { color: var(--ink); }
+.cs .cs-chip { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(247, 246, 243, .35); }
+.cs .cs-chip::before { background: #ED7BF5; }
+
+/* hero */
+.cs-hero { min-height: 100vh; box-sizing: border-box; padding: 170px 24px 60px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; }
+.cs-hero h1 { margin: 0; font-family: var(--font-display), 'Syne', sans-serif; font-weight: 700; font-size: clamp(96px, 19vw, 300px); line-height: .82; letter-spacing: -.05em; color: var(--cream); }
+.cs-in2 { margin: 0; max-width: 720px; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; }
+.cs-visit { background: var(--cream); color: var(--ink) !important; text-decoration: none; padding: 14px 22px; border-radius: 999px; font-weight: 700; }
+@keyframes cs-up { from { opacity: 0; translate: 0 60px } }
+.motion .cs-up { animation: cs-up 1s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* portada */
+.cs-cover { box-sizing: content-box; margin: 0 24px; border-radius: 28px; overflow: hidden; height: min(88vh, 860px); background: #ED7BF5; }
+.cs-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.motion .cs-cover { scale: .86; border-radius: 60px; will-change: scale; }
+
+/* secciones de texto */
+.cs-sec { max-width: 1180px; box-sizing: content-box; margin: 0 auto; padding: 180px 24px 0; text-align: center; }
+.cs-lab { margin: 0 0 44px; font: inherit; }
+.cs-big { margin: 0; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.12; font-weight: 500; letter-spacing: -.02em; color: var(--cream); }
+.motion .cs-rv .wd { color: #4a4a4a; transition: color .35s; }
+.motion .cs-rv .wd.on { color: var(--cream); }
+.cs-tags { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 900px; margin: 0 auto; padding: 0; list-style: none; }
+.cs-tag { background: var(--cream); color: var(--ink); border-radius: 999px; padding: 14px 22px; font-size: 18px; font-weight: 700; }
+.cs-tag:nth-child(4n+1) { background: #95E84B; }
+.cs-tag:nth-child(4n+2) { background: #ED7BF5; }
+.cs-tag:nth-child(4n+3) { background: #6BAAF8; }
+.cs-tag:nth-child(4n) { background: #EF7652; }
+.cs-items { list-style: none; margin: 64px auto 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; text-align: left; }
+.cs-items li { background: #2c2c2c; border-radius: 24px; padding: 28px; }
+.cs-items h3 { margin: 0 0 10px; font-family: var(--font-display), 'Syne', sans-serif; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
+.cs-items p { margin: 0; color: #CFCFCF; }
+
+/* galería */
+.cs-gal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 180px 24px 0; }
+.cs-gi { margin: 0; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; background: #2c2c2c; position: relative; }
+.cs-gi img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.motion .cs-gi { translate: 0 120px; rotate: 2deg; opacity: .4; }
+
+/* más casos */
+.cs-more { padding: 200px 0 0; }
+.cs-more h2 { margin: 0 24px 32px; font-family: var(--font-display), 'Syne', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.1; letter-spacing: -.03em; color: var(--cream); }
+.cs-strip { display: flex; gap: 16px; overflow-x: auto; padding: 0 24px 24px; scroll-snap-type: x mandatory; }
+.cs-mc { flex: 0 0 min(520px, 80vw); aspect-ratio: 4 / 3; border-radius: 24px; background: #2c2c2c; position: relative; overflow: hidden; scroll-snap-align: start; text-decoration: none; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.cs-mc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cs-mc:hover, .cs-mc:focus-visible { transform: translateY(-8px) rotate(-1deg); }
+.cs-mc span { position: absolute; left: 16px; bottom: 16px; background: var(--cream); color: var(--ink); border-radius: 999px; padding: 10px 16px; font-weight: 700; }
+.cs-mc i { font-style: normal; font-weight: 500; opacity: .7; margin-left: 6px; }
+
+/* CTA y pie */
+.cs-cta { margin: 160px 24px 24px; background: #95E84B; border-radius: 32px; padding: 80px 40px; text-align: center; color: var(--ink); }
+.cs-cta h2 { margin: 0 0 28px; font-family: var(--font-display), 'Syne', sans-serif; font-weight: 700; font-size: clamp(56px, 8vw, 120px); line-height: .9; letter-spacing: -.04em; }
+.cs-cta a { display: inline-block; background: var(--ink); color: var(--cream) !important; text-decoration: none; padding: 18px 28px; border-radius: 999px; font-weight: 700; font-size: 18px; }
+.cs-foot { padding: 24px; text-align: center; color: #A8A8A8; font-size: 14px; }
+.cs-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-bottom: 10px; }
+.cs-foot a { color: inherit; text-decoration: none; }
+.cs-foot a:hover { color: var(--cream); text-decoration: underline; }
+.cs-foot p { margin: 0; }
+
+@media (max-width: 760px) {
+  .cs-hero { padding: 130px 16px 48px; }
+  .cs-hero h1 { font-size: clamp(64px, 19vw, 300px); }
+  .cs-cover { margin: 0 12px; height: 60vh; }
+  .cs-sec { padding-top: 112px; padding-left: 16px; padding-right: 16px; }
+  .cs-big { font-size: 26px; }
+  .cs-tag { font-size: 15px; padding: 10px 16px; }
+  .cs-gal { grid-template-columns: 1fr; padding: 112px 12px 0; }
+  .cs-more { padding-top: 128px; }
+  .cs-more h2 { font-size: 40px; margin: 0 16px 24px; }
+  .cs-strip { padding: 0 16px 24px; }
+  .cs-cta { margin: 112px 12px 12px; padding: 56px 20px; border-radius: 24px; }
+}
+
+/* ---------- muro de casos (Casos-standalone.html) ----------
+   Sin .wall-on (sin JS, sin WebGL o con reduced-motion): H1 y grilla de casos, página normal.
+   Con .wall-on (lo pone CasesWall al montar la esfera): esfera a pantalla completa, la lista queda para
+   lectores de pantalla y teclado y aparece como panel cuando recibe el foco. */
+.wall { padding-top: 96px; }
+.wall-list { padding: 24px 24px 0; }
+.wall-list h1 { margin: 0 0 40px; font-family: var(--font-display), 'Syne', sans-serif; font-weight: 700; font-size: clamp(56px, 8vw, 120px); line-height: .9; letter-spacing: -.04em; }
+.wall-list ul { list-style: none; margin: 0 0 80px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px 16px; }
+.wall-li { display: block; width: 100%; }
+.wall-lead { margin: 10px 4px 0; color: #CFCFCF; font-size: 15px; }
+.wall-hint, .wall-cap, .wall-vig, .wall-world { display: none; }
+
+.wall-on, .wall-on body { overflow: hidden; }
+.wall-on .wall { padding: 0; height: 100vh; }
+.wall-on .wall-world { display: block; position: fixed; inset: 0; background: var(--ink); overflow: hidden; touch-action: none; user-select: none; }
+.wall-world canvas { display: block; width: 100%; height: 100%; cursor: grab; opacity: 0; transition: opacity 1.2s ease; }
+.wall-world canvas.in { opacity: 1; }
+.wall-world canvas.drag { cursor: grabbing; }
+.wall-on .wall-vig { display: block; position: fixed; inset: 0; z-index: 10; pointer-events: none; background: radial-gradient(ellipse 75% 80% at 50% 50%, transparent 45%, rgba(18, 18, 18, .55) 80%, rgba(18, 18, 18, .9) 100%); }
+.wall-on .wall-hint { display: block; position: fixed; bottom: 30px; z-index: 20; margin: 0; color: rgba(247, 246, 243, .7); font-size: 14px; }
+.wall-hl { left: 24px; } .wall-hr { right: 24px; }
+.wall-on .wall-cap { display: flex; position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 20; gap: 10px; align-items: center; margin: 0; background: var(--cream); color: var(--ink); padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wall-cap i { font-style: normal; font-weight: 500; opacity: .65; }
+.wall-cap:has(span:empty) { opacity: 0; }
+/* lista: invisible pero en el árbol de accesibilidad; al enfocarla se abre como panel */
+.wall-on .wall-list { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wall-on .wall-list:focus-within { width: auto; height: auto; clip-path: none; white-space: normal; inset: 80px 16px 16px; z-index: 40; overflow: auto; background: rgba(33, 33, 33, .97); border-radius: 24px; padding: 24px; }
+
+.wall-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(20, 20, 20, .6); backdrop-filter: blur(6px); }
+@keyframes wall-in { from { opacity: 0 } }
+@keyframes wall-card-in { from { transform: scale(.94) rotate(-1.5deg) } }
+.motion .wall-sheet { animation: wall-in .3s both; }
+.motion .wall-card { animation: wall-card-in .45s cubic-bezier(.2, .8, .2, 1) both; }
+.wall-card { width: min(1040px, 90vw); max-height: 90vh; overflow: auto; background: var(--cream); border-radius: 28px; display: flex; flex-wrap: wrap; }
+.wall-med { flex: 1 1 520px; min-height: 420px; background: var(--ink) center / cover no-repeat; }
+.wall-inf { flex: 1 1 320px; padding: 36px; display: flex; flex-direction: column; gap: 18px; color: var(--ink); }
+.wall-inf h2 { margin: 0; font-family: var(--font-display), 'Syne', sans-serif; font-weight: 700; font-size: 64px; line-height: .9; letter-spacing: -.04em; }
+.wall-inf p { margin: 0; }
+.wall-inf .chip { align-self: flex-start; }
+.wall-go { align-self: flex-start; background: var(--ink); color: var(--cream) !important; text-decoration: none; padding: 14px 22px; border-radius: 999px; font-weight: 700; }
+.wall-x { position: absolute; top: 24px; right: 24px; width: 48px; height: 48px; border-radius: 999px; border: 0; background: var(--cream); color: var(--ink); font-size: 22px; cursor: pointer; }
+@media (max-width: 760px) {
+  .wall-list { padding: 16px 16px 0; }
+  .wall-on .wall-hint { bottom: 76px; font-size: 13px; }
+  .wall-med { min-height: 220px; flex-basis: 100%; }
+  .wall-inf { padding: 24px; }
+  .wall-inf h2 { font-size: 44px; }
+}

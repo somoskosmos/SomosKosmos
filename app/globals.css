@@ -67,6 +67,7 @@
   .site-header a, .site-header nav { pointer-events: auto; }
   .hnav { color: var(--color-bg); text-decoration: none; padding: 8px 16px; border-radius: 999px; font-weight: 500; font-size: 14px; line-height: 1.5; transition: background .2s; }
   .hnav:hover { background: rgba(247, 246, 243, 0.12); }
+  .hnav.hnav-on, .hnav.hnav-on:hover { background: var(--color-accent, #95E84B); color: #212121; }
 
   /* Chip de la v4: píldora verde con punto oscuro. `.chip-dk`: oscura con punto verde. */
   .chip, .eyebrow {
