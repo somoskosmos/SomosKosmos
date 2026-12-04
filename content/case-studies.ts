@@ -167,7 +167,7 @@ export const CASE_TEXT: Record<string, Record<Locale, CaseText>> = {
   'fede-garcia': {
    es: {
     kind: "sitio personal",
-    lead: "Sitio web personal para Fede García, mostrando su trabajo y proyectos creativos.",
+    lead: "Sitio web profesional para Fede García, entrenador de vela de alto rendimiento: clínicas de 29er y equipos nacionales.",
     tags: ["Sitio personal"],
     task: "Crear un sitio web que refleje la trayectoria profesional de Fede García como entrenador de vela, organizando su experiencia, logros y perfil de forma clara y accesible.",
     idea: "Priorizar claridad y credibilidad. El sitio debía funcionar como una herramienta profesional, destacando experiencia, roles y recorrido sin distracciones ni elementos innecesarios.",
@@ -176,7 +176,7 @@ export const CASE_TEXT: Record<string, Record<Locale, CaseText>> = {
    },
    en: {
     kind: "personal website",
-    lead: "Personal website for Fede García showcasing his work and creative projects.",
+    lead: "Professional website for Fede García, a high-performance sailing coach: 29er clinics and national teams.",
     tags: ["Personal Website"],
     task: "Create a website that reflects Fede García’s professional trajectory as a sailing coach, organizing his experience, achievements and profile in a clear and accessible way.",
     idea: "Focus on clarity and credibility. The website needed to act as a professional tool, highlighting experience and career path without unnecessary elements.",

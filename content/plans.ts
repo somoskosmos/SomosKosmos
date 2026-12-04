@@ -48,7 +48,7 @@ export function getPlans(locale: Locale): Plan[] {
       },
       {
         id: 'mensual', num: '(+)', top: 'adds on to any plan', name: 'Monthly plan', color: '#EF7652', priced: true,
-        lead: 'SEO and upkeep all year round: content, your Google profile, reviews and changes to your website.',
+        lead: 'SEO and upkeep all year round: content, your Google profile and changes to your website.',
         details: [...(showPrices ? ['Base from €300/month', 'Plus from €550/month'] : []), 'Monthly report', '6-month minimum'],
         price: 'From €300/month', cta: 'See the monthly plan →',
       },
@@ -75,7 +75,7 @@ export function getPlans(locale: Locale): Plan[] {
     },
     {
       id: 'mensual', num: '(+)', top: 'se suma a cualquier plan', name: 'Plan mensual', color: '#EF7652', priced: true,
-      lead: 'SEO y mantenimiento todo el año: contenido, ficha de Google, reseñas y cambios en tu web.',
+      lead: 'SEO y mantenimiento todo el año: contenido, ficha de Google y cambios en tu web.',
       details: [...(showPrices ? ['Base desde 300 €/mes', 'Plus desde 550 €/mes'] : []), 'Informe mensual', 'Mínimo 6 meses'],
       price: 'Desde 300 €/mes', cta: 'Ver el plan mensual →',
     },

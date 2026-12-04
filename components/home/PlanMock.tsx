@@ -12,12 +12,12 @@ const T = {
   es: {
     contact: 'Contacto', write: 'Escribinos', tabs: ['Inicio', 'Servicio 1', 'Servicio 2', 'Contacto'],
     ask: 'Consultar', send: 'Enviar', book: 'Reservá tu fecha', reserve: 'Reservar', booked: 'Reserva confirmada ✓',
-    report: 'Informe mensual', chips: ['Ficha de Google ✓', 'Web al día ✓', 'Nuevo artículo ✓'], review: 'nueva reseña',
+    report: 'Informe mensual', chips: ['Ficha de Google ✓', 'Web al día ✓', 'Nuevo artículo ✓'], notice: 'Chequeo de visibilidad en IA',
   },
   en: {
     contact: 'Contact', write: 'Write to us', tabs: ['Home', 'Service 1', 'Service 2', 'Contact'],
     ask: 'Enquire', send: 'Send', book: 'Pick your date', reserve: 'Book', booked: 'Booking confirmed ✓',
-    report: 'Monthly report', chips: ['Google profile ✓', 'Site up to date ✓', 'New article ✓'], review: 'new review',
+    report: 'Monthly report', chips: ['Google profile ✓', 'Site up to date ✓', 'New article ✓'], notice: 'AI visibility check',
   },
 } as const;
 
@@ -145,7 +145,8 @@ export function PlanMock({ id, locale }: { id: PlanId; locale: Locale }) {
           ))}
         </div>
         <div className="pop" style={{ position: 'absolute', right: 14, top: 48, background: '#212121', color: '#F7F6F3', fontSize: 13, fontWeight: 700, padding: '8px 12px', borderRadius: '4px 14px 14px 14px' }}>
-          <span style={{ color: '#95E84B' }}>★★★★★</span> {t.review}
+          {/* Aviso de un ítem del plan Base (lista v1: chequeo de visibilidad en IA); sin reseñas, que no están en el plan */}
+          {t.notice} <span style={{ color: '#95E84B' }}>✓</span>
         </div>
       </div>
     </div>
