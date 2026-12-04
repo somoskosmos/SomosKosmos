@@ -2,6 +2,7 @@
 .brief-form { display: flex; flex-direction: column; gap: 12px; }
 .brief-label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; font-size: 14px; color: #212121; }
 .brief-opt { font-weight: 400; opacity: .75; }
+.brief-hint { font-weight: 400; font-size: 13px; color: #3d3d3d; margin-top: -2px; }
 .brief-input { font: inherit; font-size: 16px; padding: 16px; border: 0; border-radius: 14px; background: #F7F6F3; color: #212121; width: 100%; box-sizing: border-box; }
 .brief-input:focus-visible { outline: 2px solid #212121; outline-offset: 2px; }
 textarea.brief-input { resize: vertical; min-height: 96px; }
@@ -15,4 +16,3 @@ select.brief-input { appearance: none; background-image: linear-gradient(45deg, 
 .brief-done p { margin: 0 0 12px; }
 .brief-done-title { font-family: var(--font-display), 'Syne', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
 
-.brief-input::placeholder { color: #6b6b6b; opacity: 1; }

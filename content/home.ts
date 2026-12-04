@@ -128,7 +128,7 @@ const es: HomeContent = {
       { title: '(4) que vuele', text: 'Sin plantillas: diseñada desde cero para tu negocio. Rápida, se ve perfecta en celular, tablet y compu, y es única.' },
     ],
   },
-  plans: { chip: 'planes', h2: 'Planes de diseño web' },
+  plans: { chip: 'planes', h2: 'Planes de diseño web para pymes' },
   extras: {
     chip: 'extras',
     h2: ['Y si te hace falta,', 'lo sumamos.'],
@@ -200,7 +200,7 @@ const es: HomeContent = {
   contact: {
     chip: 'contacto',
     h2: '¿Hablamos?',
-    text: 'Contanos qué necesitás. Somos Kosmos, una agencia chica de diseño web y SEO: tu brief lo leemos Coti y Fede.',
+    text: 'Contanos qué necesitás. Somos Kosmos, una agencia chica de diseño web y SEO para pymes: tu brief lo leemos Coti y Fede.',
     sign: `Coti & Fede, founders · ${SITE.email}`,
     call: '¿Preferís hablar? Agendá una llamada de 20 min →',
     send: 'Iniciar un proyecto →',
@@ -256,7 +256,7 @@ const en: HomeContent = {
       { title: '(4) fast', text: 'No templates: designed from scratch for your business. Quick, looks great on phones, tablets and computers, and one of a kind.' },
     ],
   },
-  plans: { chip: 'plans', h2: 'Web design plans' },
+  plans: { chip: 'plans', h2: 'Plans: web design and SEO for small businesses' },
   extras: {
     chip: 'extras',
     h2: ['Need a bit more?', "We'll add it."],

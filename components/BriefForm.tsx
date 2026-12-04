@@ -174,7 +174,9 @@ export function BriefForm({ locale, idPrefix = 'brief', sendLabel }: { locale: L
       </label>
       <label className="brief-label">
         <span>{c.msg} <span className="brief-opt">{c.optional}</span></span>
-        <textarea className="brief-input" name="message" rows={3} placeholder={c.msgPh} />
+        {/* v5.1: la ayuda va como texto visible (antes era el placeholder; se borraba al escribir) */}
+        <span className="brief-hint">{c.msgPh}</span>
+        <textarea className="brief-input" name="message" rows={3} />
       </label>
       {/* Honeypot: oculto para personas y lectores de pantalla. */}
       <div className="brief-hp" aria-hidden="true">
