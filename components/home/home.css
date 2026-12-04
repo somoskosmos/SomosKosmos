@@ -166,7 +166,8 @@
   .h4 .hrow > * { text-align: left; }
 }
 @media (max-width: 767px) {
-  .h4 .wmk { font-size: 20vw; margin-bottom: 18px; }
+  /* "kosmos." mide ~6,4 veces el tamaño de letra: entra justo en el ancho menos el padding */
+  .h4 .wmk { font-size: calc((100vw - 32px) / 6.5); margin-bottom: 18px; }
   .h4 .hero-bottom { padding: 0 16px 24px; }
   .h4 .hr-c { display: none; }
   .h4 .c1 { left: 6%; top: calc(var(--hero-h) * .42); }
