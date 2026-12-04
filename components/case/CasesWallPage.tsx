@@ -8,6 +8,7 @@ import { absoluteUrl, pathFor, hreflangFor } from '@/lib/urls';
 import { SITE, type Locale } from '@/lib/site';
 import { projects } from '@/content/projects';
 import { caseText } from '@/content/case-studies';
+import { small, smallSrcSet } from '@/lib/images';
 import { CasesWall, type WallItem } from './CasesWall';
 import { CaseFooter } from './CaseFooter';
 import { SUCCESS, projectName } from './CaseStudy';
@@ -61,7 +62,7 @@ export function CasesWallPage({ locale }: { locale: Locale }) {
   const item = (slug: string): WallItem => {
     const p = list.find((x) => x.slug === slug)!;
     const s = SUCCESS.has(slug);
-    return { n: projectName(p, locale), k: s ? t.success : t.project, success: s, img: p.image, c: COLOR[slug] ?? '#95E84B', href: pathFor(locale, ['project', slug]), tags: caseText(slug, locale)!.tags };
+    return { n: projectName(p, locale), k: s ? t.success : t.project, success: s, img: p.image ? small(p.image) : undefined, c: COLOR[slug] ?? '#95E84B', href: pathFor(locale, ['project', slug]), tags: caseText(slug, locale)!.tags };
   };
   const items: WallItem[] = [
     ...list.map((p) => item(p.slug)),
@@ -101,7 +102,7 @@ export function CasesWallPage({ locale }: { locale: Locale }) {
                   <Link href={pathFor(locale, ['project', p.slug])} className="cs-mc wall-li">
                     {p.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={p.image} alt="" loading="lazy" decoding="async" />
+                      <img src={p.image} srcSet={smallSrcSet(p.image)} sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw" alt="" loading="lazy" decoding="async" />
                     ) : null}
                     <span>{projectName(p, locale)} <i>{SUCCESS.has(p.slug) ? t.success : t.project}</i></span>
                   </Link>

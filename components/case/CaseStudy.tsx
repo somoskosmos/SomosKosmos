@@ -7,6 +7,7 @@ import type { ProjectCase } from '@/content/projects';
 import { projects } from '@/content/projects';
 import type { CaseText } from '@/content/case-studies';
 import { CaseFx } from './CaseFx';
+import { smallSrcSet } from '@/lib/images';
 import { CaseFooter } from './CaseFooter';
 
 // Plantilla de caso de Coti (design/coti-v5/Caso-Nude-standalone.html; con otro cliente:
@@ -118,7 +119,7 @@ export function CaseStudy({ project, text, locale }: { project: ProjectCase; tex
               <Link key={p.slug} className="cs-mc" href={pathFor(locale, ['project', p.slug])}>
                 {p.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.image} alt="" loading="lazy" decoding="async" />
+                  <img src={p.image} srcSet={smallSrcSet(p.image)} sizes="(min-width: 700px) 520px, 80vw" alt="" loading="lazy" decoding="async" />
                 ) : null}
                 <span>{projectName(p, locale)} <i>{SUCCESS.has(p.slug) ? t.success : t.project}</i></span>
               </Link>

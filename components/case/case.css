@@ -25,7 +25,8 @@
 .cs-sec { max-width: 1180px; box-sizing: content-box; margin: 0 auto; padding: 180px 24px 0; text-align: center; }
 .cs-lab { margin: 0 0 44px; font: inherit; }
 .cs-big { margin: 0; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.12; font-weight: 500; letter-spacing: -.02em; color: var(--cream); }
-.motion .cs-rv .wd { color: #4a4a4a; transition: color .35s; }
+/* gris de las palabras sin encender: #7a7a7a (3.7:1, AA para texto grande) en vez del #4a4a4a de Coti */
+.motion .cs-rv .wd { color: #7a7a7a; transition: color .35s; }
 .motion .cs-rv .wd.on { color: var(--cream); }
 .cs-tags { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 900px; margin: 0 auto; padding: 0; list-style: none; }
 .cs-tag { background: var(--cream); color: var(--ink); border-radius: 999px; padding: 14px 22px; font-size: 18px; font-weight: 700; }
@@ -89,6 +90,8 @@
 .wall-li { display: block; width: 100%; }
 .wall-lead { margin: 10px 4px 0; color: #CFCFCF; font-size: 15px; }
 .wall-hint, .wall-cap, .wall-vig, .wall-world { display: none; }
+/* sin la esfera, el contador queda como etiqueta arriba del H1 */
+html:not(.wall-on) .wall-hr { display: block; margin: 0 24px; color: #A8A8A8; font-size: 14px; }
 
 .wall-on, .wall-on body { overflow: hidden; }
 .wall-on .wall { padding: 0; height: 100vh; }
