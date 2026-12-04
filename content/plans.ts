@@ -56,8 +56,8 @@ export function getPlans(locale: Locale): Plan[] {
       },
       {
         id: 'mensual', num: '(+)', top: 'adds on to any plan', name: 'Monthly plan', color: '#EF7652',
-        lead: 'Your website and Google profile kept up to date, with a report every month.',
-        details: ['Google Business Profile', 'Up to 1 h of website changes a month', '6 articles a year', 'AI visibility check every 3 months', '6-month minimum'],
+        lead: 'SEO and upkeep all year round: articles, your Google profile and changes to your website.',
+        details: ['Google Business Profile', 'Up to 1 h of website changes a month', '6 articles a year', 'Monthly report', '6-month minimum', 'An extended version is available'],
         price: 'From €300/month', cta: 'Add it →', shot: shot('mensual', locale),
       },
     ];
@@ -83,8 +83,8 @@ export function getPlans(locale: Locale): Plan[] {
     },
     {
       id: 'mensual', num: '(+)', top: 'se suma a cualquier plan', name: 'Plan mensual', color: '#EF7652',
-      lead: 'Tu web y tu ficha de Google al día, con un informe cada mes.',
-      details: ['Ficha de Google', 'Hasta 1 h de cambios en la web por mes', '6 artículos al año', 'Chequeo de visibilidad en IA cada 3 meses', 'Mínimo 6 meses'],
+      lead: 'SEO y mantenimiento todo el año: artículos, ficha de Google y cambios en tu web.',
+      details: ['Ficha de Google', 'Hasta 1 h de cambios en la web por mes', '6 artículos al año', 'Informe mensual', 'Mínimo 6 meses', 'Hay una versión ampliada'],
       price: 'Desde 300 €/mes', cta: 'Sumarlo →', shot: shot('mensual', locale),
     },
   ];
