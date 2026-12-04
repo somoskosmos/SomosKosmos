@@ -28,9 +28,14 @@ export function ScrollLoop() {
     const loopEl = document.getElementById('loop');
     if (!loopEl) return;
     let lap = lapped();
+    // v5: después del salto de empalme, 350 ms sin rueda ni arrastre. Evita que la inercia del
+    // trackpad (o del dedo) siga empujando y, arriba de todo, dispare el salto inverso al final.
+    let lockUntil = 0;
+    const locked = () => performance.now() < lockUntil;
+    const onLock = (e: Event) => { if (locked() && e.cancelable) e.preventDefault(); };
 
     const toEnd = () => {
-      if (!lap || window.scrollY > 2) return;
+      if (!lap || window.scrollY > 2 || locked()) return;
       jumpTo(loopEl.getBoundingClientRect().top + window.scrollY - 1);
     };
     const onWheel = (e: WheelEvent) => { if (e.deltaY < 0) toEnd(); };
@@ -38,6 +43,8 @@ export function ScrollLoop() {
     let ty0 = 0;
     const onTs = (e: TouchEvent) => { ty0 = e.touches[0]?.clientY ?? 0; };
     const onTm = (e: TouchEvent) => { if ((e.touches[0]?.clientY ?? 0) - ty0 > 8) toEnd(); };
+    window.addEventListener('wheel', onLock, { passive: false });
+    window.addEventListener('touchmove', onLock, { passive: false });
     window.addEventListener('wheel', onWheel, { passive: true });
     window.addEventListener('keydown', onKey);
     window.addEventListener('touchstart', onTs, { passive: true });
@@ -50,12 +57,15 @@ export function ScrollLoop() {
       const lt = loopEl.getBoundingClientRect().top;
       if (lt <= 0) {
         jumpTo(-lt);
+        lockUntil = performance.now() + 350;
         if (!lap) { lap = true; markLap(); }
       }
     });
     return () => {
       unsub();
       window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('wheel', onLock);
+      window.removeEventListener('touchmove', onLock);
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('touchstart', onTs);
       window.removeEventListener('touchmove', onTm);

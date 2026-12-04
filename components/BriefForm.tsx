@@ -50,7 +50,7 @@ declare global {
   interface Window { gtag?: (...args: unknown[]) => void }
 }
 
-export function BriefForm({ locale, idPrefix = 'brief' }: { locale: Locale; idPrefix?: string }) {
+export function BriefForm({ locale, idPrefix = 'brief', sendLabel }: { locale: Locale; idPrefix?: string; sendLabel?: string }) {
   const c = COPY[locale];
   const options = getPlanOptions(locale);
   const [plan, setPlan] = useState(options[0]?.value ?? '');
@@ -182,7 +182,7 @@ export function BriefForm({ locale, idPrefix = 'brief' }: { locale: Locale; idPr
         <input id={`${idPrefix}-company`} type="text" name="company" tabIndex={-1} autoComplete="off" />
       </div>
       <button type="submit" className="brief-btn" disabled={status === 'sending'}>
-        {status === 'sending' ? c.sending : c.send}
+        {status === 'sending' ? c.sending : (sendLabel ?? c.send)}
       </button>
       <p className="brief-after">{c.after}</p>
     </form>

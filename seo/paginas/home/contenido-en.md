@@ -138,3 +138,7 @@ What do you need? Essential Complete Custom Monthly plan Not sure yet
 Tell us a bit (optional)
 We'll reply by email with a link to book a 20-minute call.
 
+
+
+## v5 (04/12/2026)
+El texto publicado vive en `content/home.ts` (y `content/plans.ts`). Cambios de la v5 de Coti y cómo se adaptaron: `seo/v5-cambios.md`.

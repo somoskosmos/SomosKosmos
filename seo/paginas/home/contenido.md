@@ -138,3 +138,7 @@ Email
 Contanos un poco (opcional)
 Te escribimos por mail y te mandamos el link para una llamada de 20 minutos.
 
+
+
+## v5 (04/12/2026)
+El texto publicado vive en `content/home.ts` (y `content/plans.ts`). Cambios de la v5 de Coti y cómo se adaptaron: `seo/v5-cambios.md`.

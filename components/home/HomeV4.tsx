@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { BriefForm } from '@/components/BriefForm';
+import { SITE } from '@/lib/site';
 import type { HomeContent } from '@/content/home';
 import { getPlans, showPrices } from '@/content/plans';
 import { testimonials } from '@/content/testimonials';
@@ -12,7 +13,7 @@ import { PlanStack } from './motion/PlanStack';
 import { ScrollFx } from './motion/ScrollFx';
 import { ScrollLoop } from './motion/ScrollLoop';
 
-// Home v4 de Coti (design/coti-v4/Home-v4.dc.html) en server components: todo el texto queda en el
+// Home de Coti (v4 + ajustes v5: design/coti-v5/Home-v4.dc.html) en server components: todo el texto queda en el
 // HTML exportado. Las animaciones son componentes cliente chicos (./motion) que envuelven contenido
 // ya renderizado. Orden de secciones: PLAN §5.
 
@@ -186,8 +187,11 @@ export function HomeV4({ c }: { c: HomeContent }) {
     <>
       <Header locale={c.locale} variant="home" />
       <div className="h4" id="h4-root" style={{ '--kicker-w': c.locale === 'en' ? '220px' : '190px' } as Vars}>
+        {/* <main>: de la primera sección después del header hasta antes del footer (landmark para
+            lectores de pantalla). Sin estilos propios: no cambia el layout ni los sticky. */}
+        <main>
         <div className="h4-top">
-          <EmojiField emojis={c.hero.emojis} maniId={c.ids.about} contactId={c.ids.contact} heroId={c.ids.top} footerId="pie" />
+          <EmojiField emojis={c.hero.emojis} maniId={c.ids.manifesto} plansId={c.ids.plans} contactId={c.ids.contact} heroId={c.ids.top} footerId="pie" />
           {/* Las posiciones de los emojis van como variables CSS en un <style> para no inflar el componente cliente. */}
           <style
             dangerouslySetInnerHTML={{
@@ -209,7 +213,7 @@ export function HomeV4({ c }: { c: HomeContent }) {
 
           <Marquee c={c} />
 
-          <section id={c.ids.about} className="mani" aria-labelledby="mani-h2">
+          <section id={c.ids.manifesto} className="mani" aria-labelledby="mani-h2">
             <p className="chip mani-chip">{c.manifesto.chip}</p>
             <h2 id="mani-h2" className="lbl mani-pre">
               {c.manifesto.pre}
@@ -222,7 +226,7 @@ export function HomeV4({ c }: { c: HomeContent }) {
             <div className="pillars">
               {c.manifesto.pillars.map((p, i) => (
                 <div key={p.title} className="pillar" data-fx="up">
-                  <h3 style={{ color: ['#95E84B', '#ED7BF5', '#6BAAF8'][i] }}>{p.title}</h3>
+                  <h3 style={{ color: ['#95E84B', '#ED7BF5', '#6BAAF8', '#EF7652'][i] }}>{p.title}</h3>
                   <p>{p.text}</p>
                 </div>
               ))}
@@ -232,6 +236,8 @@ export function HomeV4({ c }: { c: HomeContent }) {
 
         <PlanStack id={c.ids.plans} className="plans">
           <h2 className="sr-only">{c.plans.h2}</h2>
+          <div className="pgT" aria-hidden="true" />
+          <div className="ptrack">
           <div className="pstk">
             <p className="plans-chip"><span className="chip">{c.plans.chip}</span></p>
             {plans.map((p, k) => (
@@ -256,6 +262,8 @@ export function HomeV4({ c }: { c: HomeContent }) {
               </article>
             ))}
           </div>
+          </div>
+          <div className="pgB" aria-hidden="true" />
         </PlanStack>
 
         <section id={c.ids.services} className="hs" data-fx="hs" aria-labelledby="extras-h2">
@@ -343,7 +351,30 @@ export function HomeV4({ c }: { c: HomeContent }) {
           </div>
         </section>
 
-        <section id={c.ids.process} className="process bowl" data-fx="bowl" style={{ '--prev': '#212121' } as Vars} aria-labelledby="process-h2">
+        <section id={c.ids.about} className="about bowl" data-fx="bowl" style={{ '--prev': '#212121' } as Vars} aria-labelledby="about-h2">
+          <div className="wrap">
+            <Chip dark as="p">{c.about.chip}</Chip>
+            <div className="about-in">
+              <div className="about-l">
+                <h2 id="about-h2" data-fx="up">{c.about.h2}</h2>
+                <p>{c.about.text}</p>
+              </div>
+              <ul className="about-r">
+                {c.about.people.map((m, i) => (
+                  <li key={m.name} className="person" data-fx="rise" data-range={i ? 'entry 10% entry 100%' : 'entry 0% entry 90%'}>
+                    <span className="av" aria-hidden="true" style={{ background: m.color }}>{m.initial}</span>
+                    <div>
+                      <p className="pn">{m.name}</p>
+                      <p className="pr">{m.role}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id={c.ids.process} className="process" aria-labelledby="process-h2">
           <div className="wrap">
             <Chip dark as="p">{c.process.chip}</Chip>
             <h2 id="process-h2" data-fx="up">{c.process.h2}</h2>
@@ -367,7 +398,7 @@ export function HomeV4({ c }: { c: HomeContent }) {
         </section>
 
         {hasTesti ? (
-          <section className="testi bowl" data-fx="bowl" style={{ '--prev': '#F7F6F3' } as Vars}>
+          <section className="testi bowl bowl-dots" data-fx="bowl" style={{ '--prev': '#F7F6F3' } as Vars}>
             <div className="wrap" data-fx="up" style={{ maxWidth: 1000 }}>
               <p style={{ margin: '0 0 40px', display: 'flex', alignItems: 'center', gap: 16 }}>
                 <span className="chip chip-dk">{c.testimonials.chip}</span>
@@ -381,9 +412,9 @@ export function HomeV4({ c }: { c: HomeContent }) {
 
         <section
           id={c.ids.faq}
-          className="faq bowl"
-          data-fx="bowl"
-          style={{ '--prev': hasTesti ? '#ED7BF5' : '#F7F6F3' } as Vars}
+          className={hasTesti ? 'faq bowl' : 'faq'}
+          data-fx={hasTesti ? 'bowl' : undefined}
+          style={hasTesti ? ({ '--prev': '#ED7BF5' } as Vars) : undefined}
           aria-labelledby="faq-h2"
         >
           <div className="wrap faq-in">
@@ -415,13 +446,15 @@ export function HomeV4({ c }: { c: HomeContent }) {
               <div>
                 <p className="contact-text">{c.contact.text}</p>
                 <p className="lbl">{c.contact.sign}</p>
+                <a href={SITE.calendlyUrl} target="_blank" rel="noopener noreferrer" className="call" data-event="calendly_click">{c.contact.call}</a>
               </div>
             </div>
             <div className="contact-r">
-              <BriefForm locale={c.locale} idPrefix="home" />
+              <BriefForm locale={c.locale} idPrefix="home" sendLabel={c.contact.send} />
             </div>
           </div>
         </section>
+        </main>
 
         <Footer locale={c.locale} home />
 

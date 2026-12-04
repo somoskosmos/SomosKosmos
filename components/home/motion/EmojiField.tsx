@@ -30,12 +30,14 @@ const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 export function EmojiField({
   emojis,
   maniId,
+  plansId,
   contactId,
   heroId,
   footerId,
 }: {
   emojis: HeroEmoji[];
   maniId: string;
+  plansId: string;
   contactId: string;
   heroId: string;
   footerId: string;
@@ -63,6 +65,8 @@ export function EmojiField({
     });
 
     const mani = document.getElementById(maniId);
+    const plans = document.getElementById(plansId);
+    const mtx = document.getElementById('mtext');
     const contact = document.getElementById(contactId);
     const hero = document.getElementById(heroId);
     const footer = document.getElementById(footerId);
@@ -151,15 +155,25 @@ export function EmojiField({
       let foot = false, kk = 0, loopT = 0;
       if (contact) {
         foot = innerHeight * .3 > contact.getBoundingClientRect().bottom;
-        if (foot) { fp = 0; if (loopEl) { loopT = loopEl.getBoundingClientRect().top; kk = Math.pow(clamp(1 - loopT / (innerHeight * .9), 0, 1), 2.2); } }
+        // v5: los emojis se rearman más tarde y más rápido (cuando el hero repetido pasa el 65 % de la pantalla).
+        if (foot) { fp = 0; if (loopEl) { loopT = loopEl.getBoundingClientRect().top; kk = Math.pow(clamp(1 - (loopT - innerHeight * .35) / (innerHeight * .65), 0, 1), 1.6); } }
       }
       prog = fp;
       if (prog > .05 && wipe.classList.contains('on') && !wipe.classList.contains('off')) {
         wipe.classList.add('off'); window.setTimeout(() => wipe.classList.remove('on'), 320);
       }
+      // v5: se abren a los costados apenas el texto del manifiesto se acerca a la línea de pintado
+      // (pre), y salen de pantalla cuando llegan los planes (no por el avance del manifiesto).
+      const H = innerHeight, line = H * .62;
+      const mTop = mtx ? mtx.getBoundingClientRect().top : 1e9;
+      const pre = clamp((line - mTop + H * .5) / (H * .5), 0, 1);
+      const plTop = plans ? plans.getBoundingClientRect().top : 1e9;
       const pressure = easeInOut(clamp((fp - .02) / .28, 0, 1));
-      const sideBase = easeInOut(clamp((fp - .11) / .63, 0, 1));
-      const exitT = easeOutCubic(clamp((fp - .70) / .30, 0, 1));
+      const sideBase = easeInOut(Math.max(clamp((fp - .11) / .63, 0, 1), pre));
+      // En mobile el manifiesto es mucho más largo que la pantalla: además salen con el avance del
+      // manifiesto (regla v4) para no quedar encima de los pilares. Decisión de mobile, ver ESTADO.md.
+      const exitPl = clamp((H * .7 - plTop) / (H * .4), 0, 1);
+      const exitT = easeOutCubic(innerWidth < 768 ? Math.max(exitPl, clamp((fp - .70) / .30, 0, 1)) : exitPl);
       const readL = easeOutCubic(clamp((fp - .22) / .18, 0, 1));
       sHero += (clamp(1 - fp / .08, 0, 1) - sHero) * .14 * delta;
 
@@ -238,7 +252,7 @@ export function EmojiField({
       window.removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);
     };
-  }, [maniId, contactId, heroId, footerId]);
+  }, [maniId, plansId, contactId, heroId, footerId]);
 
   return (
     <>

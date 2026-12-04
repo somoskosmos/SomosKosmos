@@ -14,6 +14,10 @@ export function PlanStack({ children, id, className }: { children: React.ReactNo
     if (!sec || !motionOn()) return;
     const desktop = window.matchMedia('(min-width: 768px)');
     const cards = [...sec.querySelectorAll<HTMLElement>('.pcard')];
+    const stk = sec.querySelector<HTMLElement>('.pstk');
+    const gT = sec.querySelector<HTMLElement>('.pgT');
+    const gB = sec.querySelector<HTMLElement>('.pgB');
+    if (!stk || !gT || !gB) return;
     let near = false;
     const io = new IntersectionObserver(([e]) => { near = !!e?.isIntersecting; }, { rootMargin: '30% 0px 30% 0px' });
     io.observe(sec);
@@ -23,9 +27,13 @@ export function PlanStack({ children, id, className }: { children: React.ReactNo
     const unsub = subscribe(() => {
       if (!desktop.matches) { if (lastKey) { reset(); lastKey = ''; } return; }
       if (!near && lastKey) return;
+      // v5: el avance se mide por cuánto se corrió la pila sticky dentro de su pista
+      // (entre el aire de arriba .pgT y el de abajo .pgB), no por el top de la sección.
       const pr = sec.getBoundingClientRect();
-      const span = pr.height - Math.min(innerHeight, 1000);
-      const tt = clamp(-pr.top / (span || 1), 0, 1) * (cards.length - 1);
+      const sr = stk!.getBoundingClientRect();
+      const minO = gT!.getBoundingClientRect().height;
+      const maxO = pr.height - gB!.getBoundingClientRect().height - sr.height;
+      const tt = clamp((sr.top - pr.top - minO) / Math.max(1, maxO - minO), 0, 1) * (cards.length - 1);
       const key = tt.toFixed(4);
       if (key === lastKey) return;
       lastKey = key;
