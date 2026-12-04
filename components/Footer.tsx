@@ -8,7 +8,7 @@ import { pathFor } from '@/lib/urls';
 // solo se animan donde está montado el motor de scroll (la home).
 const COPY = {
   es: {
-    line: 'Diseño web + SEO/GEO para negocios que quieren vender online.',
+    line: 'Diseño web + SEO para negocios que quieren vender online.',
     nav: 'Enlaces del pie',
     links: [
       { label: 'Diseño web', path: ['services', 'websites'] },
@@ -21,7 +21,7 @@ const COPY = {
     privacy: 'Privacidad',
   },
   en: {
-    line: 'Web design + SEO/GEO for businesses that want to sell online.',
+    line: 'Web design + SEO for businesses that want to sell online.',
     nav: 'Footer links',
     links: [
       { label: 'Web design', path: ['services', 'websites'] },
@@ -46,14 +46,17 @@ const LT_RANGES: [string, string][] = [
   ['entry 35% cover 52%', 'exit 36% exit 87%'],
 ];
 
-export function Footer({ locale, home = false }: { locale: Locale; home?: boolean }) {
+// v5.1: en la home el wordmark grande (#wm) va oculto y el footer queda con la línea y los enlaces
+// (padding 20 px arriba); `line` permite pasarle el texto de la home. Las internas no cambian.
+export function Footer({ locale, home = false, line }: { locale: Locale; home?: boolean; line?: string }) {
   const c = COPY[locale];
   const letters = ['k', 'o', 's', 'm', 'o', 's', '.'];
   return (
     <footer
       id={home ? 'pie' : undefined}
-      className="dots relative z-[3] px-6 pb-10 pt-[110px] text-center text-ink"
+      className={`dots relative z-[3] px-6 text-center text-ink ${home ? 'pb-8 pt-5' : 'pb-10 pt-[110px]'}`}
     >
+      {home ? null : (
       <p className="wm">
         <span className="sr-only">Somos Kosmos</span>
         <span aria-hidden="true">
@@ -70,8 +73,9 @@ export function Footer({ locale, home = false }: { locale: Locale; home?: boolea
           ))}
         </span>
       </p>
+      )}
       <p className="m-0 text-[17px] font-medium">
-        {c.line} <span className="opacity-60">© 2026 Somos Kosmos</span>
+        {line ?? c.line} <span className="opacity-60">© 2026 Somos Kosmos</span>
       </p>
       <nav aria-label={c.nav} className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-medium">
         {c.links.map((l) => (

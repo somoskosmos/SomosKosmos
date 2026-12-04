@@ -28,7 +28,7 @@ export function ScrollLoop() {
     const loopEl = document.getElementById('loop');
     if (!loopEl) return;
     let lap = lapped();
-    // v5: después del salto de empalme, 350 ms sin rueda ni arrastre. Evita que la inercia del
+    // v5.1: después del salto de empalme, 900 ms sin rueda ni arrastre (v5: 350). Evita que la inercia del
     // trackpad (o del dedo) siga empujando y, arriba de todo, dispare el salto inverso al final.
     let lockUntil = 0;
     const locked = () => performance.now() < lockUntil;
@@ -50,15 +50,23 @@ export function ScrollLoop() {
     window.addEventListener('touchstart', onTs, { passive: true });
     window.addEventListener('touchmove', onTm, { passive: true });
 
-    let lastY = -1;
+    // v5.1: bajando, cuando el hero repetido pasa el 25 % de la pantalla, la página avanza sola
+    // (10 % de lo que falta por cuadro) hasta el empalme. Si el usuario sube, se corta.
+    let lastY = window.scrollY;
+    let down = false;
     const unsub = subscribe(() => {
-      if (window.scrollY === lastY) return;
-      lastY = window.scrollY;
+      const y = window.scrollY;
+      if (y !== lastY) down = y > lastY;
+      lastY = y;
       const lt = loopEl.getBoundingClientRect().top;
       if (lt <= 0) {
         jumpTo(-lt);
-        lockUntil = performance.now() + 350;
+        lastY = window.scrollY; down = false;
+        lockUntil = performance.now() + 900;
         if (!lap) { lap = true; markLap(); }
+      } else if (down && lt < innerHeight * .25) {
+        jumpTo(y + Math.max(1.5, lt * .1));
+        lastY = window.scrollY;
       }
     });
     return () => {

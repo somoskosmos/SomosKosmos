@@ -127,18 +127,19 @@ function Marquee({ c, hidden = false }: { c: HomeContent; hidden?: boolean }) {
 /** Texto del manifiesto: palabras enteras en el HTML (lectura limpia para buscadores, IA y lectores
  *  de pantalla). ManifestoPaint las parte en letras en el navegador para pintarlas al scrollear. */
 function Words({ text, highlight }: { text: string; highlight: string }) {
-  const words = [
-    ...text.split(' ').map((w) => ({ w, hl: false })),
-    ...highlight.split(' ').map((w) => ({ w, hl: true })),
-  ];
+  const words = text.split(' ');
+  const hl = highlight.split(' ');
   return (
     <>
-      {words.map(({ w, hl }, i) => (
-        <span key={i}>
-          <span className={hl ? 'wd hl' : 'wd'}>{w}</span>
-          {i < words.length - 1 ? ' ' : ''}
-        </span>
+      {words.map((w, i) => (
+        <span key={i}><span className="wd">{w}</span>{' '}</span>
       ))}
+      {/* v5.1: el cierre en verde ("hechas por personas.") no se corta entre líneas */}
+      <span className="hl-group">
+        {hl.map((w, i) => (
+          <span key={i}><span className="wd hl">{w}</span>{i < hl.length - 1 ? ' ' : ''}</span>
+        ))}
+      </span>
     </>
   );
 }
@@ -464,7 +465,7 @@ export function HomeV4({ c }: { c: HomeContent }) {
         </section>
         </main>
 
-        <Footer locale={c.locale} home />
+        <Footer locale={c.locale} home line={c.footerLine} />
 
         {/* Loop (PLAN §5.11): copia decorativa del hero que empalma con el principio.
             Fuera del árbol de accesibilidad, sin H1, sin enlaces enfocables y sin snippet. */}
