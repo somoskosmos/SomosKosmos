@@ -128,3 +128,10 @@ lista de casos, proceso, FAQ, contacto, footer, empalme del loop). Capturas en `
 
 ## [CONFIRMAR] abiertos
 Ver PLAN §9.
+
+## Home v5 — 04/12/2026 · ⛔ bloqueado por falta de export
+Rama `kosmos/home-v5` desde `main` @ 64389cb. `npm ci` + `npm run build` OK (baseline sin errores; `out/index.html` y `out/en/index.html` generados).
+- `design/coti-v5/` no existe (ni en local, ni en `origin`, ni en otras ramas) y no hay zip nuevo.
+- `~/Downloads/Kosmos — Home borrador-project.zip` (01/12 19:29) es el export **v4**: Home-v4, Casos y Main tienen el mismo hash que `design/coti-v4/`. No trae Caso-Nude ni Caso-MareBoats.
+- Sin diseño v5 no hay diff (paso 2) ni cambios para aplicar. No se abrió PR.
+- Para retomar: dejar el export en `design/coti-v5/` (o el .zip ahí) y relanzar desde el paso 2.
