@@ -191,7 +191,7 @@ const es: HomeContent = {
   contact: {
     chip: 'contacto',
     h2: '¿Hablamos?',
-    text: 'Contanos qué necesitás. Tu brief lo leemos Coti y Fede.',
+    text: 'Contanos qué necesitás. Somos Kosmos, una agencia chica de diseño web y SEO: tu brief lo leemos Coti y Fede.',
     sign: `Coti & Fede, founders · ${SITE.email}`,
     call: '¿Preferís hablar? Agendá una llamada de 20 min →',
     send: 'Iniciar un proyecto →',
@@ -284,7 +284,7 @@ const en: HomeContent = {
   about: {
     chip: 'about us',
     h2: "We're Coti and Fede. Design and code on the same team.",
-    text: "We started Kosmos so your website doesn't get stuck between one agency that designs it and another that builds it. Coti designs the brand and the website; Fede builds it and makes sure Google and AI assistants can find it. The two of us run every project from start to finish. We work remotely with businesses across Europe and Latin America.",
+    text: "We started Kosmos so your website isn't split between one agency that designs it and another that builds it. Coti designs the brand and the website; Fede builds it and makes sure Google and AI assistants can find it. We run every project together, start to finish. We work remotely with businesses across Europe and Latin America.",
     people: [
       { initial: 'C', name: 'Coti', role: 'Design, UX and brand identity', color: '#ED7BF5' },
       { initial: 'F', name: 'Fede', role: 'Code, SEO and GEO', color: '#6BAAF8' },
@@ -319,7 +319,7 @@ const en: HomeContent = {
   contact: {
     chip: 'contact',
     h2: "Let's talk.",
-    text: 'Tell us what you need. Your brief is read by Coti and Fede.',
+    text: 'Tell us what you need. Somos Kosmos is a small web design agency, and your brief is read by Coti and Fede.',
     sign: `Coti & Fede, founders · ${SITE.email}`,
     call: 'Rather talk? Book a 20-minute call →',
     send: 'Start a project →',

@@ -129,9 +129,44 @@ lista de casos, proceso, FAQ, contacto, footer, empalme del loop). Capturas en `
 ## [CONFIRMAR] abiertos
 Ver PLAN §9.
 
-## Home v5 — 04/12/2026 · ⛔ bloqueado por falta de export
-Rama `kosmos/home-v5` desde `main` @ 64389cb. `npm ci` + `npm run build` OK (baseline sin errores; `out/index.html` y `out/en/index.html` generados).
-- `design/coti-v5/` no existe (ni en local, ni en `origin`, ni en otras ramas) y no hay zip nuevo.
-- `~/Downloads/Kosmos — Home borrador-project.zip` (01/12 19:29) es el export **v4**: Home-v4, Casos y Main tienen el mismo hash que `design/coti-v4/`. No trae Caso-Nude ni Caso-MareBoats.
-- Sin diseño v5 no hay diff (paso 2) ni cambios para aplicar. No se abrió PR.
-- Para retomar: dejar el export en `design/coti-v5/` (o el .zip ahí) y relanzar desde el paso 2.
+## Home v5 — 04/12/2026
+Rama `kosmos/home-v5` desde `main` @ 64389cb. Export de Coti en `design/coti-v5/` (llegó el 04/12, después
+de un primer intento bloqueado por falta del export). Lista de cambios por sección: `seo/v5-cambios.md`.
+
+| # | Paso | Estado | Notas |
+|---|---|---|---|
+| 1 | Rama + build de referencia | ✅ | `npm ci` + `npm run build` OK, sin errores |
+| 2 | Diff de diseño v4 → v5 | ✅ | `seo/v5-cambios.md` |
+| 3 | Aplicar en `/` y `/en/` | ✅ | `content/home.ts`, `content/plans.ts`, `HomeV4.tsx`, `home.css`, `motion/*` |
+| 4 | Choques con decisiones vigentes | ✅ | se mantiene la decisión; lista en "Para Coti" del PR |
+| 5 | Mobile 360 px | ✅ | ver decisiones abajo |
+| 6 | QA | ✅ | `seo/paginas/home/qa.md` § v5 |
+| 7 | PR | ✅ | contra `main`, sin merge |
+
+### Decisiones v5 (tomadas sin consultar, reversibles)
+| Decisión | Motivo |
+|---|---|
+| `#nosotros` / `#about` pasa a Quiénes somos; el manifiesto queda `#manifiesto` / `#manifesto` | Pedido de Fede: Quiénes somos es el destino del ancla. El emoji 🧉 "Nosotros" ya apuntaba ahí |
+| No se porta el `zoom` global ni las unidades `--vw`/`--vh` del `fit()` de la v5 | A 1440 no cambia nada; en otros anchos rompe el zoom del navegador y el tamaño de texto del usuario |
+| Fondo de puntos fijo solo en escritorio | En mobile `fixed` repinta en cada scroll e iOS lo ignora |
+| FAQ sin testimonios: sin curva (el bowl crema sobre crema con puntos se vería como una mancha lisa) | La curva solo aparece si hay testimonios (`.bowl-dots`) |
+| Botón del formulario "Iniciar un proyecto →" solo en la home | `/brief/` está fuera de alcance; prop `sendLabel` |
+| "¿Cuánto cuesta?" responde con los 4 precios "desde" (`priceSummary`, igual que `/services/websites/`) | Lista v1; un solo origen de precios |
+| Idiomas: sin el +25 % | Sin fuente en la lista v1 |
+| Plan mensual: "Hay una versión ampliada" en vez de "Plus desde 550 €/mes"; sin "reseñas" | Lista v1 (el Plus va sin precio; reseñas no está en el Base) |
+| Texto de contacto: se mantiene "Somos Kosmos, una agencia chica de diseño web y SEO…" | Sin "[X horas]" queda la versión aprobada; además cubre `agencia de diseño web y seo` / `web design agency` (sin ella la cobertura EN caía a 75 %) |
+| Mobile: los emojis salen de pantalla también con el avance del manifiesto | Con la regla v5 (salen al llegar los planes) quedaban encima de los 4 pilares a 360 px |
+| La tarjeta del plan mensual de `/services/websites/` (ES y EN) muestra la misma bajada/lista nueva | Sale de `content/plans.ts`; único cambio fuera de la home |
+
+### Diferencias con el diseño v5 que quedan
+Las de la v4 (arriba) siguen. Además:
+| Dónde | Diferencia | Motivo |
+|---|---|---|
+| Hero | Etiqueta "Diseño web y SEO para pymes" en vez de "diseño · marca · SEO/GEO" | Keyword en el H1 |
+| Manifiesto | Pilar (3) con una línea más → la sección mide 1172 px en vez de 1148 | Keyword |
+| Planes | A medida "Desde 1.900 €"; plan mensual con la lista del Base, "Sumarlo →" | Lista v1; `/plan-mensual/` no existe |
+| FAQ | Textos de "idiomas", "otros países", "GEO", "después del lanzamiento", "tarda", "editar", "dominio" | Ver `seo/v5-cambios.md` |
+| Contacto | Sin "[X horas]"; texto de la v4; campo "Contanos un poco" (+207 px de alto) | Decisiones vigentes |
+| Otros anchos de escritorio | Sin zoom proporcional | Ver decisiones |
+Alturas medidas a 1440×900 (diseño → build): planes 3304 → 3304, extras 3300 → 3300, casos 1490 → 1490,
+quiénes somos 866 → 866, proceso 778 → 778, FAQ 1008 → 1008.
