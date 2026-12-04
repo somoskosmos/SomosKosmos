@@ -12,6 +12,8 @@ import { ManifestoPaint } from './motion/ManifestoPaint';
 import { PlanStack } from './motion/PlanStack';
 import { ScrollFx } from './motion/ScrollFx';
 import { ScrollLoop } from './motion/ScrollLoop';
+import { PlanMock } from './PlanMock';
+import { Orbit } from './Orbit';
 
 // Home de Coti (v4 + ajustes v5: design/coti-v5/Home-v4.dc.html) en server components: todo el texto queda en el
 // HTML exportado. Las animaciones son componentes cliente chicos (./motion) que envuelven contenido
@@ -22,33 +24,42 @@ type Vars = CSSProperties & Record<`--${string}`, string | number>;
 // srcSet con la versión de 640 px (public/projects/<caso>/*-640.webp) y la original.
 const srcSet = (src: string, w: number) => `${src.replace(/\.(webp|png|jpg)$/, '-640.webp')} 640w, ${src} ${w}w`;
 
-// Posiciones de los 8 emojis: escritorio = las de la v4 (x relativo al centro, y desde arriba);
-// mobile = dos filas arriba del titular (decisión de mobile, ver seo/ESTADO.md).
-const EMOJI_POS: { x: number; y: number; mx: number; my: number }[] = [
-  { x: -490, y: 190, mx: -126, my: 96 },
-  { x: -350, y: 260, mx: -42, my: 136 },
-  { x: -210, y: 170, mx: 42, my: 84 },
-  { x: -70, y: 220, mx: 126, my: 124 },
-  { x: 70, y: 280, mx: -126, my: 232 },
-  { x: 210, y: 180, mx: -42, my: 272 },
-  { x: 350, y: 250, mx: 42, my: 220 },
-  { x: 490, y: 150, mx: 126, my: 262 },
+// Posiciones de los 8 emojis. Escritorio (v5.1): x relativo al centro; top = 90 px + f × --sp, donde
+// --sp es lo que la pantalla tiene de alto por encima de 830 px. Mobile = dos filas arriba del wordmark
+// (decisión de mobile, ver seo/ESTADO.md).
+const EMOJI_POS: { x: number; f: number; mx: number; my: number }[] = [
+  { x: -490, f: .45, mx: -126, my: 84 },
+  { x: -350, f: .95, mx: -42, my: 124 },
+  { x: -210, f: .15, mx: 42, my: 72 },
+  { x: -70, f: .7, mx: 126, my: 112 },
+  { x: 70, f: 1, mx: -126, my: 204 },
+  { x: 210, f: .25, mx: -42, my: 244 },
+  { x: 350, f: .85, mx: 42, my: 192 },
+  { x: 490, f: 0, mx: 126, my: 234 },
 ];
 
 const CURSOR_COLORS = ['#ED7BF5', '#6BAAF8', '#EF7652'];
 const CURSOR_DELAYS = ['-5s', '0s', '-10s'];
 const STAR_COLORS = ['#95E84B', '#ED7BF5', '#6BAAF8', '#EF7652'];
 
+// Comentarios de cursor del hero: decorativos (aria-hidden) y fuera de los fragmentos que muestran
+// buscadores e IAs (data-nosnippet). v5.1: en c1 y c2 el nombre pasa a roles que rotan cada 15/n s.
+// Coti lo hace animando `content`, que Firefox no anima: acá los roles van apilados en la misma celda
+// y una animación de opacidad (steps) muestra uno por vez.
 function Cursors({ items }: { items: HomeContent['hero']['cursors'] }) {
   return (
     <>
       {items.map((c, i) => (
-        <div key={i} className={`cur c${i + 1}`} aria-hidden="true">
+        <div key={i} className={`cur c${i + 1}`} aria-hidden="true" data-nosnippet="">
           <svg width="20" height="22" viewBox="0 0 20 22">
             <path d="M2 2l15 8-7 2-3 7z" fill={CURSOR_COLORS[i]} stroke="#212121" strokeWidth="1.5" strokeLinejoin="round" />
           </svg>
           <div className="bub-wrap">
-            <span className="nm nmc" style={{ animationDelay: CURSOR_DELAYS[i], background: CURSOR_COLORS[i] }}>{c.name}</span>
+            <span className={`nm nmc${c.roles ? ` roles r${c.roles.length}` : ''}`} style={{ animationDelay: CURSOR_DELAYS[i], background: CURSOR_COLORS[i] }}>
+              {c.roles
+                ? c.roles.map((r, k) => <span key={r} style={{ animationDelay: `${(-k * 15) / c.roles!.length}s` }}>{r}</span>)
+                : c.name}
+            </span>
             <span className="bub chc" style={{ animationDelay: CURSOR_DELAYS[i], background: CURSOR_COLORS[i] }}>{c.text}</span>
           </div>
         </div>
@@ -57,34 +68,37 @@ function Cursors({ items }: { items: HomeContent['hero']['cursors'] }) {
   );
 }
 
-function HeroWords({ words, animate }: { words: string[]; animate: boolean }) {
+const KL_COLORS = ['#ED7BF5', '#6BAAF8', '#EF7652', '#95E84B'];
+
+/** Wordmark "somos kosmos." de la v5.1, letra por letra (.kl). Decorativo: el texto accesible va aparte. */
+function Wordmark({ c }: { c: HomeContent }) {
+  const [w1, w2] = c.hero.wordmark;
+  const letters = (w: string, from: number) =>
+    [...w].map((ch, j) => (
+      <span key={j} className="kl" style={{ '--i': from + j, '--kc': KL_COLORS[(from + j) % 4] } as Vars}>{ch}</span>
+    ));
+  const dot = w1.length + w2.length;
   return (
-    <>
-      {words.map((w, i) => {
-        const last = i === words.length - 1;
-        return (
-          <span key={i}>
-            <span
-              className={`w${animate ? ' in' : ''}${last ? ' last' : ''}`}
-              style={animate ? { animationDelay: `${(i * 0.1).toFixed(1)}s` } : undefined}
-            >
-              {w}
-            </span>
-            {last ? '' : ' '}
-          </span>
-        );
-      })}
-    </>
+    <p className="wmk">
+      <span className="sr-only">{c.hero.wordmarkSr}</span>
+      <span aria-hidden="true">
+        <span className="kw">{letters(w1, 0)}</span>{' '}
+        <span className="kw">
+          {letters(w2, w1.length)}
+          <span className="kl kdot" style={{ '--i': dot, '--kc': KL_COLORS[dot % 4] } as Vars}>.</span>
+        </span>
+      </span>
+    </p>
   );
 }
 
-function HeroRow({ c, animate }: { c: HomeContent; animate: boolean }) {
-  // .sp220: reserva el lugar de la keyword del H1, que se posiciona abajo a la izquierda (como la etiqueta de la v4).
+/** Fila de abajo del hero: H1 (en el loop, una copia en <p>) · "scrolleá ↓" · etiquetas. */
+function HeroRow({ c, copy = false }: { c: HomeContent; copy?: boolean }) {
   return (
-    <div className={`hero-row${animate ? ' in' : ''}`} style={animate ? { animationDelay: '.6s' } : undefined}>
-      <span className="sp220" aria-hidden="true" />
-      <p className="lbl desc">{c.hero.desc}</p>
-      <p className="lbl" style={{ margin: 0, whiteSpace: 'nowrap' }} aria-hidden="true">{c.hero.scroll}</p>
+    <div className={`hrow${copy ? '' : ' in'}`} style={copy ? undefined : { animationDelay: '.6s' }}>
+      {copy ? <p className="lbl hero-h1">{c.hero.h1}</p> : <h1 id="h1" className="lbl hero-h1">{c.hero.h1}</h1>}
+      <p className="lbl hr-c" aria-hidden="true">{c.hero.scroll}</p>
+      <p className="lbl hr-r">{c.hero.tags}</p>
     </div>
   );
 }
@@ -157,7 +171,7 @@ function XVisual({ kind, msgs }: { kind: 'branding' | 'social' | 'automation'; m
   }
   // Automatizaciones (reemplaza a Drone): un mensaje entra, la rueda procesa y sale la respuesta.
   return (
-    <div className="xv-auto" aria-hidden="true">
+    <div className="xv-auto" aria-hidden="true" data-nosnippet="">
       <span className="msg b2">{msgs.a}</span>
       <div className="flow">
         <span className="line" />
@@ -186,7 +200,7 @@ export function HomeV4({ c }: { c: HomeContent }) {
   return (
     <>
       <Header locale={c.locale} variant="home" />
-      <div className="h4" id="h4-root" style={{ '--kicker-w': c.locale === 'en' ? '220px' : '190px' } as Vars}>
+      <div className={`h4 h4-${c.locale}`} id="h4-root">
         {/* <main>: de la primera sección después del header hasta antes del footer (landmark para
             lectores de pantalla). Sin estilos propios: no cambia el layout ni los sticky. */}
         <main>
@@ -196,18 +210,17 @@ export function HomeV4({ c }: { c: HomeContent }) {
           <style
             dangerouslySetInnerHTML={{
               __html: EMOJI_POS.map(
-                (p, i) => `.h4 .obj[data-i="${i}"]{--x:${p.x};--y:calc(${p.y} * var(--u));--mx:${p.mx};--my:${p.my}px}`,
+                (p, i) => `.h4 .obj[data-i="${i}"]{--x:${p.x};--y:calc(90 * var(--u) + ${p.f} * var(--sp));--mx:${p.mx};--my:${p.my}px}`,
               ).join('') + '@media (max-width:767px){.h4 .obj{top:var(--my)}}',
             }}
           />
           <section id={c.ids.top} className="hero hero-main dots" aria-labelledby="h1">
+            {/* v5.1: el círculo de color al pasar por un emoji pinta solo el fondo del hero */}
+            <div className="wipe" aria-hidden="true" />
             <Cursors items={c.hero.cursors} />
             <div className="hero-bottom">
-              <h1 id="h1" className="hero-h1">
-                <span className="kicker"><span className="k-txt">{c.hero.kicker}</span><span className="sr-only">: </span></span>{' '}
-                <HeroWords words={c.hero.words} animate />
-              </h1>
-              <HeroRow c={c} animate />
+              <Wordmark c={c} />
+              <HeroRow c={c} />
             </div>
           </section>
 
@@ -249,15 +262,17 @@ export function HomeV4({ c }: { c: HomeContent }) {
                     <div className="pc-txt">
                       <p className="pc-lead">{p.lead}</p>
                       <p>{p.details.join(' · ')}</p>
-                      {showPrices ? <p className="pc-price">{p.price}</p> : null}
+                      {/* A medida no tiene precio: "Cotizamos por alcance" se ve aunque showPrices sea false */}
+                      {showPrices || !p.priced ? <p className="pc-price">{p.price}</p> : null}
+                      {/* Todos los CTA (también "Ver el plan mensual →") llevan al formulario con el plan elegido */}
                       <a href={`#${c.ids.contact}`} data-plan={p.id} data-cta={`plan-${p.id}`}>{p.cta}</a>
                     </div>
                   </div>
                 </div>
-                <div className="pc-m">
-                  <div className="pc-bar" aria-hidden="true"><i /><i /><i /></div>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.shot.src} srcSet={srcSet(p.shot.src, 1280)} sizes="(min-width: 768px) 32vw, 90vw" alt={p.shot.alt} width={1280} height={800} loading="lazy" decoding="async" />
+                {/* v5.1: mockup animado de Coti en vez de captura de cliente (decorativo) */}
+                <div className="pc-m" aria-hidden="true" data-nosnippet="">
+                  <div className="pc-bar"><i /><i /><i /></div>
+                  <PlanMock id={p.id} locale={c.locale} />
                 </div>
               </article>
             ))}
@@ -359,17 +374,10 @@ export function HomeV4({ c }: { c: HomeContent }) {
                 <h2 id="about-h2" data-fx="up">{c.about.h2}</h2>
                 <p>{c.about.text}</p>
               </div>
-              <ul className="about-r">
-                {c.about.people.map((m, i) => (
-                  <li key={m.name} className="person" data-fx="rise" data-range={i ? 'entry 10% entry 100%' : 'entry 0% entry 90%'}>
-                    <span className="av" aria-hidden="true" style={{ background: m.color }}>{m.initial}</span>
-                    <div>
-                      <p className="pn">{m.name}</p>
-                      <p className="pr">{m.role}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              {/* v5.1: diagrama orbital (entra con zoom al scrollear) en vez de las tarjetas de Coti y Fede */}
+              <div className="about-r" data-fx="zoom">
+                <Orbit {...c.about.orbit} />
+              </div>
             </div>
           </div>
         </section>
@@ -464,11 +472,8 @@ export function HomeV4({ c }: { c: HomeContent }) {
           <section id="loop" className="hero dots">
             <Cursors items={c.hero.cursors} />
             <div className="hero-bottom">
-              <p className="hero-h1 hero-h1-copy">
-                <span className="kicker"><span className="k-txt">{c.hero.kicker}</span><span className="sr-only">: </span></span>{' '}
-                <HeroWords words={c.hero.words} animate={false} />
-              </p>
-              <HeroRow c={c} animate={false} />
+              <Wordmark c={c} />
+              <HeroRow c={c} copy />
             </div>
           </section>
           <Marquee c={c} hidden />

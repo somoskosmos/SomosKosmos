@@ -1,8 +1,10 @@
 import type { Locale } from '@/lib/site';
 
-// Precios "desde" de la lista v1 en euros (Fede, 01/12/2026 · seo/00-contexto.md § Precios publicables).
+// Precios "desde" en euros (Fede: lista v1 del 01/12/2026 y decisiones del 04/12/2026 para la v5.1):
+// Esencial desde 650 €, Completo (de 4 a 5 páginas) desde 1.100 €, A medida sin precio ("Cotizamos por
+// alcance"), plan mensual Base desde 300 €/mes y Plus desde 550 €/mes, mínimo 6 meses.
 // Para apagar los precios en todo el sitio: showPrices = false (las tarjetas quedan sin la línea de precio
-// y el plan mensual sin el ítem del Plus). Base 300 €/mes y Plus 550 €/mes publicables (Fede, 02/12/2026).
+// y el plan mensual sin los precios de Base y Plus).
 export const showPrices = true;
 
 export type PlanId = 'esencial' | 'completo' | 'a-medida' | 'mensual';
@@ -19,74 +21,63 @@ export interface Plan {
   cta: string;
   /** fondo de la tarjeta (v4) */
   color: string;
-  /** captura real de una web de Kosmos dentro del marco de navegador */
-  shot: { src: string; alt: string };
+  /** false = el plan no tiene precio publicado (A medida: se cotiza por alcance) */
+  priced: boolean;
 }
-
-// Capturas: una web real de Kosmos por plan (public/projects/*/thumb.webp, 1280×800).
-// Ninguna se presenta como "hecha con este plan": son ejemplos de nuestro trabajo.
-const SHOTS = {
-  esencial: { src: '/projects/fede-garcia/thumb.webp', es: 'Web de Fede García hecha por Kosmos', en: 'Fede García website by Kosmos' },
-  completo: { src: '/projects/deltarowling/thumb.webp', es: 'Web de DeltaRowing hecha por Kosmos', en: 'DeltaRowing website by Kosmos' },
-  'a-medida': { src: '/projects/pancito/thumb.webp', es: 'Web de Pancito, con pedidos online, hecha por Kosmos', en: 'Pancito website with online orders, by Kosmos' },
-  mensual: { src: '/projects/ethperience/thumb.webp', es: 'Web de ETHperience hecha por Kosmos', en: 'ETHperience website by Kosmos' },
-} as const;
-
-const shot = (id: PlanId, locale: Locale) => ({ src: SHOTS[id].src, alt: SHOTS[id][locale] });
 
 export function getPlans(locale: Locale): Plan[] {
   if (locale === 'en') {
     return [
       {
-        id: 'esencial', num: '(1)', top: 'one page', name: 'Essential', color: '#95E84B',
+        id: 'esencial', num: '(1)', top: 'one page', name: 'Essential', color: '#95E84B', priced: true,
         lead: 'For businesses that are just starting out or sell one thing.',
-        details: ['1 scrolling page', 'Technical SEO/GEO', 'Analytics', '2 to 3 rounds of changes'],
-        price: 'From €650', cta: 'I want this plan →', shot: shot('esencial', locale),
+        details: ['1 scrolling page', 'SEO', 'Analytics', '2 to 3 rounds of changes'],
+        price: 'From €650', cta: 'I want this plan →',
       },
       {
-        id: 'completo', num: '(2)', top: '4 to 5 pages · recommended', name: 'Complete', color: '#ED7BF5',
+        id: 'completo', num: '(2)', top: '4 to 5 pages · recommended', name: 'Complete', color: '#ED7BF5', priced: true,
         lead: 'For businesses with several services that want to be found for each one.',
-        details: ['One page per service', 'Technical SEO/GEO', 'Analytics + Google Business Profile', '2 to 3 rounds of changes'],
-        price: 'From €1,100', cta: 'I want this plan →', shot: shot('completo', locale),
+        details: ['One page per service', 'SEO', 'Analytics + Google Business Profile', '2 to 3 rounds of changes'],
+        price: 'From €1,100', cta: 'I want this plan →',
       },
       {
-        id: 'a-medida', num: '(3)', top: 'shop, bookings, features', name: 'Custom', color: '#6BAAF8',
+        id: 'a-medida', num: '(3)', top: 'shop, bookings, features', name: 'Custom', color: '#6BAAF8', priced: false,
         lead: 'For businesses that sell or manage something through their website.',
-        details: ['UX and architecture', 'Shop, bookings or integrations', 'Multiple languages', 'Technical SEO/GEO'],
-        price: 'From €1,900', cta: 'Request a proposal →', shot: shot('a-medida', locale),
+        details: ['UX and architecture', 'Shop, bookings or integrations', 'Multiple languages', 'SEO'],
+        price: 'Quoted by scope', cta: 'Request a proposal →',
       },
       {
-        id: 'mensual', num: '(+)', top: 'adds on to any plan', name: 'Monthly plan', color: '#EF7652',
-        lead: 'SEO and upkeep all year round: articles, your Google profile and changes to your website.',
-        details: ['Google Business Profile', 'Up to 1 h of website changes a month', '6 articles a year', 'Monthly report', '6-month minimum', ...(showPrices ? ['Plus version from €550/month'] : [])],
-        price: 'From €300/month', cta: 'Add it →', shot: shot('mensual', locale),
+        id: 'mensual', num: '(+)', top: 'adds on to any plan', name: 'Monthly plan', color: '#EF7652', priced: true,
+        lead: 'SEO and upkeep all year round: content, your Google profile, reviews and changes to your website.',
+        details: [...(showPrices ? ['Base from €300/month', 'Plus from €550/month'] : []), 'Monthly report', '6-month minimum'],
+        price: 'From €300/month', cta: 'See the monthly plan →',
       },
     ];
   }
   return [
     {
-      id: 'esencial', num: '(1)', top: 'una página', name: 'Esencial', color: '#95E84B',
+      id: 'esencial', num: '(1)', top: 'una página', name: 'Esencial', color: '#95E84B', priced: true,
       lead: 'Para negocios que arrancan o venden una sola cosa.',
-      details: ['1 página con scroll', 'SEO/GEO técnico', 'Analítica', '2 a 3 rondas de ajustes'],
-      price: 'Desde 650 €', cta: 'Quiero este plan →', shot: shot('esencial', locale),
+      details: ['1 página con scroll', 'SEO', 'Analítica', '2 a 3 rondas de ajustes'],
+      price: 'Desde 650 €', cta: 'Quiero este plan →',
     },
     {
-      id: 'completo', num: '(2)', top: 'de 4 a 5 páginas · recomendado', name: 'Completo', color: '#ED7BF5',
+      id: 'completo', num: '(2)', top: 'de 4 a 5 páginas · recomendado', name: 'Completo', color: '#ED7BF5', priced: true,
       lead: 'Para negocios con varios servicios que quieren aparecer por cada uno.',
-      details: ['Una página por servicio', 'SEO/GEO técnico', 'Analítica + Google Business', '2 a 3 rondas de ajustes'],
-      price: 'Desde 1.100 €', cta: 'Quiero este plan →', shot: shot('completo', locale),
+      details: ['Una página por servicio', 'SEO', 'Analítica + Google Business', '2 a 3 rondas de ajustes'],
+      price: 'Desde 1.100 €', cta: 'Quiero este plan →',
     },
     {
-      id: 'a-medida', num: '(3)', top: 'tienda, reservas, funciones', name: 'A medida', color: '#6BAAF8',
+      id: 'a-medida', num: '(3)', top: 'tienda, reservas, funciones', name: 'A medida', color: '#6BAAF8', priced: false,
       lead: 'Para negocios que venden o gestionan algo desde la web.',
-      details: ['UX y arquitectura', 'Tienda, reservas o integraciones', 'Varios idiomas', 'SEO/GEO técnico'],
-      price: 'Desde 1.900 €', cta: 'Pedir propuesta →', shot: shot('a-medida', locale),
+      details: ['UX y arquitectura', 'Tienda, reservas o integraciones', 'Varios idiomas', 'SEO'],
+      price: 'Cotizamos por alcance', cta: 'Pedir propuesta →',
     },
     {
-      id: 'mensual', num: '(+)', top: 'se suma a cualquier plan', name: 'Plan mensual', color: '#EF7652',
-      lead: 'SEO y mantenimiento todo el año: artículos, ficha de Google y cambios en tu web.',
-      details: ['Ficha de Google', 'Hasta 1 h de cambios en la web por mes', '6 artículos al año', 'Informe mensual', 'Mínimo 6 meses', ...(showPrices ? ['Versión Plus desde 550 €/mes'] : [])],
-      price: 'Desde 300 €/mes', cta: 'Sumarlo →', shot: shot('mensual', locale),
+      id: 'mensual', num: '(+)', top: 'se suma a cualquier plan', name: 'Plan mensual', color: '#EF7652', priced: true,
+      lead: 'SEO y mantenimiento todo el año: contenido, ficha de Google, reseñas y cambios en tu web.',
+      details: [...(showPrices ? ['Base desde 300 €/mes', 'Plus desde 550 €/mes'] : []), 'Informe mensual', 'Mínimo 6 meses'],
+      price: 'Desde 300 €/mes', cta: 'Ver el plan mensual →',
     },
   ];
 }
@@ -110,7 +101,8 @@ export function getPlanOptions(locale: Locale): { value: string; label: string }
       ];
 }
 
-/** Respuesta a "¿Cuánto cuesta?" armada con los mismos precios de las tarjetas (null si showPrices = false). */
+/** Respuesta a "¿Cuánto cuesta?" armada con los mismos precios de las tarjetas (null si showPrices = false).
+ *  A medida no tiene precio: aparece como "se cotiza por alcance". */
 export function priceSummary(locale: Locale): string | null {
   if (!showPrices) return null;
   const list = getPlans(locale).map((p) => `${p.name}, ${p.price.charAt(0).toLowerCase()}${p.price.slice(1)}`).join('; ');

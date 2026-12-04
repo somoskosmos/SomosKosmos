@@ -7,15 +7,17 @@
 
 .h4 {
   --ink: #212121; --cream: #F7F6F3; --green: #95E84B; --pink: #ED7BF5; --blue: #6BAAF8; --orange: #EF7652;
-  --hero-h: 860px;
+  /* v5.1: hero y loop de alto de pantalla (mínimo 640 px); --sp = alto de pantalla por encima de 830 px */
+  --hero-h: max(640px, 100vh);
+  --sp: max(0px, calc(100vh - 830px));
   /* unidad de los emojis: 1px a 1440 px de ancho, proporcional por debajo */
   --u: min(1px, 0.06944vw);
   color: var(--ink); font-family: var(--font-body), 'Space Grotesk', sans-serif;
-  font-size: 16px; line-height: 1.5; overflow-x: clip;
+  font-size: 18px; line-height: 1.5; overflow-x: clip;
 }
 .h4 a { color: inherit; }
 .h4 h1, .h4 h2, .h4 h3 { font-weight: 700; }
-.h4 .lbl { font-size: 14px; font-weight: 500; }
+.h4 .lbl { font-size: 16px; font-weight: 500; }
 .h4 .syne { font-family: var(--font-display), 'Syne', sans-serif; }
 @media (max-width: 767px) {
   .h4 { --hero-h: 100vh; }
@@ -60,7 +62,7 @@
 .motion .h4 .chc { opacity: 0; }
 
 /* ---------- chips ---------- */
-.h4 .chip { margin: 0; vertical-align: top; }
+.h4 .chip { margin: 0; vertical-align: top; font-size: 15px; }
 
 /* ---------- fondo de puntos (v5: toda la página crema lleva puntos fijos al viewport,
    así la trama sigue sin cortes entre secciones). En mobile la trama scrollea con la página
@@ -98,8 +100,9 @@
   font-size: 15px; font-weight: 700; line-height: 1.5; padding: 9px 16px; border-radius: 999px; box-shadow: 0 10px 24px rgba(33, 33, 33, .2);
 }
 .h4 .obj:hover .otag { background: var(--green); color: var(--ink); }
+/* v5.1: adentro del hero y detrás del contenido (z 0 en el contexto del hero) */
 .h4 .wipe {
-  position: fixed; inset: 0; z-index: 14; pointer-events: none; background: var(--wc, #95E84B);
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--wc, #95E84B);
   clip-path: circle(0px at var(--wx, 50%) var(--wy, 50%)); transition: clip-path .9s cubic-bezier(.16, 1, .3, 1), opacity .3s;
 }
 .h4 .wipe.on { clip-path: circle(150vmax at var(--wx, 50%) var(--wy, 50%)); }
@@ -121,38 +124,51 @@
 .h4 .cur { position: absolute; display: flex; align-items: flex-start; gap: 2px; z-index: 7; }
 .h4 .cur .bub-wrap { position: relative; margin-top: 16px; }
 .h4 .cur .nm { display: block; font-size: 13px; font-weight: 700; line-height: 1.5; padding: 3px 10px; border-radius: 999px; }
+/* roles apilados (v5.1): sin JS / sin movimiento se ve el primero */
+.h4 .cur .roles { display: grid; }
+.h4 .cur .roles > span { grid-area: 1 / 1; }
+.h4 .cur .roles > span + span { visibility: hidden; }
+@keyframes h4-role2 { 0% { visibility: visible } 50%, 100% { visibility: hidden } }
+@keyframes h4-role3 { 0% { visibility: visible } 33.33%, 100% { visibility: hidden } }
+.motion .h4 .cur .r2 > span { visibility: hidden; animation: h4-role2 15s steps(1) infinite; }
+.motion .h4 .cur .r3 > span { visibility: hidden; animation: h4-role3 15s steps(1) infinite; }
 .h4 .cur .bub {
   position: absolute; left: 0; top: 0; color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1.35;
   padding: 8px 14px; border-radius: 4px 18px 18px 18px; white-space: nowrap; box-shadow: 0 8px 20px rgba(33, 33, 33, .12);
 }
-.h4 .c1 { left: 28%; top: 500px; }
-.h4 .c2 { right: 28%; top: 150px; }
-.h4 .c3 { right: 9%; top: 420px; }
-.h4 .hero-bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 24px 32px; }
-.h4 .hero-h1 {
-  margin: 0 0 32px; font-family: var(--font-display), 'Syne', sans-serif; font-weight: 700;
-  font-size: clamp(56px, 8.5vw, 132px); line-height: .92; letter-spacing: -.04em; max-width: 1250px;
+/* v5.1: cursores más arriba, entre los emojis */
+.h4 .c1 { left: 22%; top: 118px; }
+.h4 .c2 { left: 49%; top: 150px; }
+.h4 .c3 { left: 70%; top: 104px; }
+.h4 .hero-bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 24px 32px; box-sizing: border-box; }
+/* Wordmark gigante "somos kosmos." (v5.1 .kl): decorativo, el H1 es la línea chica de abajo */
+.h4 .wmk {
+  margin: 0 0 24px; font-family: var(--font-display), 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(72px, 15vw, 240px); line-height: .85; letter-spacing: -.05em;
 }
-.h4 .hero-bottom { box-sizing: border-box; }
-/* La keyword del H1 ocupa, en escritorio, el lugar de la etiqueta "diseño web + SEO/GEO" de la v4 (abajo a la izquierda). */
-.h4 .hero-h1 .kicker {
-  position: absolute; left: 24px; bottom: 32px; max-width: 220px; margin: 0;
-  font-family: var(--font-body), 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: 0;
+.h4 .wmk .kw { display: inline-block; white-space: nowrap; }
+.h4 .kl { display: inline-block; cursor: default; transition: color .2s, scale .3s cubic-bezier(.3, 1.6, .5, 1); }
+.h4 .kl:hover { scale: 1.12; color: var(--kc); }
+.h4 .kl.kdot, .h4 .kl.kdot:hover { color: var(--green); -webkit-text-stroke: 2px var(--ink); }
+@keyframes h4-klin { from { opacity: 0; translate: 0 70%; rotate: 14deg } }
+@keyframes h4-klw { 0%, 100% { translate: 0 0 } 50% { translate: 0 -5% } }
+.motion .h4 .kl {
+  animation: h4-klw 4s ease-in-out calc(1.4s + var(--i) * 120ms) infinite, h4-klin .9s cubic-bezier(.2, .9, .3, 1.3) calc(var(--i) * 60ms) backwards;
 }
-.h4 .hero-row .sp220 { width: var(--kicker-w, 190px); }
-.h4 .hero-h1 .w { display: inline-block; }
-.h4 .hero-h1 .last { color: var(--green); -webkit-text-stroke: 2px var(--ink); }
-.h4 .hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
-.h4 .hero-row .desc { margin: 0; max-width: 440px; text-align: center; }
+/* Fila de abajo: H1 · scrolleá · etiquetas */
+.h4 .hrow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px; }
+.h4 .hrow p, .h4 .hrow h1 { margin: 0; }
+.h4 .hero-h1 { max-width: 440px; font-weight: 500; line-height: 1.5; letter-spacing: 0; text-align: left; }
+.h4 .hr-c { text-align: center; }
+.h4 .hr-r { text-align: right; }
+@media (max-width: 820px) {
+  .h4 .hrow { grid-template-columns: 1fr; gap: 6px; }
+  .h4 .hrow > * { text-align: left; }
+}
 @media (max-width: 767px) {
-  .h4 .hero-h1 { font-size: 13.4vw; margin-bottom: 20px; }
-  .h4 .hero-h1 .kicker { position: static; display: flex; margin-bottom: 14px; max-width: none; }
-  .h4 .hero-h1 .kicker .k-txt { display: inline-flex; align-items: center; gap: 8px; background: var(--green); font-size: 13px; font-weight: 700; line-height: 1; padding: 8px 14px 8px 11px; border-radius: 999px; }
-  .h4 .hero-h1 .kicker .k-txt::before { content: ''; width: 7px; height: 7px; border-radius: 999px; background: var(--ink); }
+  .h4 .wmk { font-size: 20vw; margin-bottom: 18px; }
   .h4 .hero-bottom { padding: 0 16px 24px; }
-  .h4 .hero-row { flex-wrap: nowrap; }
-  .h4 .hero-row .sp220 { display: none; }
-  .h4 .hero-row .desc { text-align: left; max-width: 250px; }
+  .h4 .hr-c { display: none; }
   .h4 .c1 { left: 6%; top: calc(var(--hero-h) * .42); }
   .h4 .c2 { right: auto; left: 30%; top: 72px; }
   .h4 .c3 { display: none; }
@@ -215,7 +231,7 @@
 .h4 .pc-top { display: flex; gap: 80px; font-weight: 700; font-size: 17px; margin: 0; }
 .h4 .pc-bot { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
 .h4 .pc-bot h3 { margin: 0; font-family: var(--font-display), 'Syne', sans-serif; font-weight: 700; font-size: clamp(56px, 7.4vw, 128px); line-height: .86; letter-spacing: -.04em; }
-.h4 .pc-txt { max-width: 340px; font-size: 15px; line-height: 1.35; }
+.h4 .pc-txt { max-width: 380px; font-size: 17px; line-height: 1.35; }
 .h4 .pc-txt p { margin: 0 0 18px; }
 .h4 .pc-txt .pc-lead { margin-bottom: 10px; font-weight: 700; }
 .h4 .pc-txt .pc-price { font-family: var(--font-display), 'Syne', sans-serif; font-weight: 700; font-size: 22px; }
@@ -227,7 +243,42 @@
 }
 .h4 .pc-bar { position: absolute; top: 0; left: 0; right: 0; height: 34px; background: rgba(247, 246, 243, .08); display: flex; gap: 6px; align-items: center; padding: 0 14px; z-index: 1; }
 .h4 .pc-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(247, 246, 243, .3); }
-.h4 .pc-m img { position: absolute; left: 0; right: 0; bottom: 0; top: 34px; width: 100%; height: calc(100% - 34px); object-fit: cover; object-position: top left; }
+/* Mockups animados de la v5.1 (.mk): solo CSS. Quietos sin JS o con reduced-motion. */
+.h4 .mk { position: absolute; inset: 34px 0 0; padding: 14px; box-sizing: border-box; color: var(--ink); text-align: left; line-height: 1.2; font-size: 14px; }
+.h4 .mk p { margin: 0; }
+.h4 .mk .pg { position: relative; height: 100%; background: var(--cream); border-radius: 12px; overflow: hidden; box-sizing: border-box; }
+.h4 .mk .ln { display: block; height: 9px; border-radius: 99px; background: #D6D4CE; margin: 7px 0; }
+.h4 .mk .bt { display: inline-block; height: 26px; padding: 0 14px; border-radius: 99px; background: var(--ink); color: var(--cream); font-size: 12px; font-weight: 700; line-height: 26px; }
+.h4 .mk .blk { display: block; border-radius: 10px; margin: 10px 0; }
+.h4 .mk .tb { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 99px; }
+.h4 .mk .tb:first-child { background: var(--ink); color: var(--cream); }
+.h4 .mk .pv { position: absolute; inset: 0; padding: 14px; opacity: 0; }
+.h4 .mk .pv:first-child { opacity: 1; }
+.h4 .mk .cl { aspect-ratio: 1; border-radius: 6px; background: #fff; border: 1px solid #D6D4CE; }
+.h4 .mk .cl.off { background: #E9E7E2; border-color: #E9E7E2; }
+.h4 .mk .cl.sel { background: var(--green); border-color: var(--ink); }
+.h4 .mk .tst { position: absolute; left: 50%; bottom: 16px; background: var(--ink); color: var(--cream); font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 99px; white-space: nowrap; opacity: 0; translate: -50% 12px; }
+.h4 .mk .mcur { position: absolute; left: 85%; top: 85%; }
+.h4 .mk .br { flex: 1; border-radius: 6px 6px 0 0; background: var(--orange); height: var(--h); }
+@keyframes h4-scr { to { translate: 0 -50% } }
+@keyframes h4-tab { 0% { background: #212121; color: #F7F6F3 } 25% { background: transparent; color: #212121 } }
+@keyframes h4-pv { 0%, 22% { opacity: 1; translate: 0 0 } 25%, 97% { opacity: 0; translate: 0 12px } }
+@keyframes h4-sel { 0% { background: #FFFFFF } 35% { background: #95E84B; border-color: #212121 } 96% { background: #FFFFFF; border-color: #D6D4CE } }
+@keyframes h4-rsv { 0%, 58% { scale: 1 } 62% { scale: .9; background: #95E84B; color: #212121 } 70%, 100% { scale: 1 } }
+@keyframes h4-tst { 0%, 62% { opacity: 0; translate: -50% 12px } 68%, 92% { opacity: 1; translate: -50% 0 } 100% { opacity: 0; translate: -50% 0 } }
+@keyframes h4-mcur {
+  0% { left: 85%; top: 85%; scale: 1 } 30% { left: 50%; top: 195px; scale: 1 } 35% { left: 50%; top: 195px; scale: .8 } 38% { left: 50%; top: 195px; scale: 1 }
+  55% { left: 50%; top: 300px; scale: 1 } 61% { left: 50%; top: 300px; scale: .8 } 65% { left: 50%; top: 300px; scale: 1 } 90%, 100% { left: 85%; top: 85%; scale: 1 }
+}
+@keyframes h4-br { 0% { height: 10% } 45%, 85% { height: var(--h) } 100% { height: 10% } }
+.motion .h4 .mk .scr { animation: h4-scr 14s linear infinite; }
+.motion .h4 .mk .tb { background: transparent; color: var(--ink); animation: h4-tab 8s steps(1) infinite; }
+.motion .h4 .mk .pv { opacity: 0; animation: h4-pv 8s infinite; }
+.motion .h4 .mk .sel { animation: h4-sel 6s steps(1) infinite; }
+.motion .h4 .mk .rsv { animation: h4-rsv 6s infinite; }
+.motion .h4 .mk .tst { animation: h4-tst 6s infinite; }
+.motion .h4 .mk .mcur { animation: h4-mcur 6s ease-in-out infinite; }
+.motion .h4 .mk .br { height: 10%; animation: h4-br 6s ease-in-out infinite; }
 @media (max-width: 767px) {
   .h4 .pcard { flex-direction: column; padding: 18px; gap: 18px; border-radius: 24px; }
   .h4 .pc-top { gap: 24px; font-size: 15px; }
@@ -238,7 +289,7 @@
    centradas en la pantalla (chip arriba de la pila) y 110 px de aire al final. --ch = alto de tarjeta. */
 .h4 .pgT, .h4 .pgB { display: none; }
 @media (min-width: 768px) {
-  .motion .h4 .plans { padding: 0; --ch: min(calc(100vh - 240px), 640px); }
+  .motion .h4 .plans { padding: 0; --ch: max(420px, min(calc(100vh - 200px), 760px)); }
   .motion .h4 .pgT { display: block; height: 194px; }
   .motion .h4 .pgB { display: block; height: 110px; }
   .motion .h4 .ptrack { height: 3000px; }
@@ -289,6 +340,8 @@
   .motion .h4 .hs { height: 3300px; }
   .motion .h4 .hsin { position: sticky; top: 0; overflow: hidden; scroll-snap-type: none; }
   .motion .h4 .htrack { will-change: translate; }
+  /* v5.1: tarjetas de extras de max(380, min(600, 100vh − 300)) de alto */
+  .h4 .htrack > .xcard, .h4 .htrack > .xmore { height: max(380px, min(600px, calc(100vh - 300px))); }
 }
 @media (max-width: 767px) {
   .h4 .hsin { padding: 88px 0 64px; }
@@ -390,15 +443,36 @@
 .h4 .about { padding: 180px 24px 140px; }
 .h4 .about .chip { margin-bottom: 24px; }
 .h4 .about-in { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; }
-.h4 .about-l { flex: 1 1 560px; min-width: 0; }
+.h4 .about-l { flex: 1 1 520px; min-width: 0; }
 .h4 .about h2 { margin: 0 0 32px; font-family: var(--font-display), 'Syne', sans-serif; font-size: clamp(40px, 5.4vw, 80px); line-height: .95; letter-spacing: -.04em; }
 .h4 .about-l p { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.5; }
-.h4 .about-r { flex: 1 1 360px; min-width: 0; display: grid; gap: 16px; list-style: none; margin: 0; padding: 0; }
-.h4 .person { background: #fff; border-radius: 24px; padding: 24px; display: flex; gap: 16px; align-items: center; }
-.h4 .person .av { flex: none; width: 56px; height: 56px; border-radius: 999px; display: grid; place-items: center; font-family: var(--font-display), 'Syne', sans-serif; font-weight: 800; font-size: 22px; line-height: 1; }
-.h4 .person p { margin: 0; }
-.h4 .person .pn { font-family: var(--font-display), 'Syne', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -.02em; line-height: 1.5; }
-.h4 .person .pr { color: #666; }
+/* v5.1: diagrama orbital (Diseño · UX/UI · Desarrollo · SEO · GEO) */
+.h4 .about-r { flex: 0 1 480px; min-width: 0; display: flex; justify-content: center; }
+.h4 .orbit { position: relative; width: min(480px, 100%); aspect-ratio: 1; }
+.h4 .orbit > div { position: absolute; inset: 0; }
+.h4 .o-ring { position: absolute; inset: 9.5%; border-radius: 999px; border: 2px solid var(--ink); }
+.h4 .kring { position: absolute; inset: 0; border-radius: 999px; }
+.h4 .kring2 { position: absolute; inset: 22%; border-radius: 999px; border: 2px dashed #CFCBC2; }
+.h4 .kmoon { position: absolute; width: 18px; height: 18px; border-radius: 999px; border: 2px solid var(--ink); box-sizing: border-box; }
+.h4 .kpt { position: absolute; width: 0; height: 0; }
+.h4 .kpt > span {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--font-display), 'Syne', sans-serif;
+  font-weight: 700; font-size: 22px; line-height: 1.5; letter-spacing: -.02em; padding: 12px 20px; border-radius: 999px;
+  border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: scale .3s;
+}
+.h4 .kpt > span:hover { scale: 1.1; }
+.h4 .o-core {
+  position: absolute; left: 33%; top: 33%; width: 34%; aspect-ratio: 1; border-radius: 999px; background: var(--green);
+  border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); display: grid; place-items: center; text-align: center;
+  container-type: inline-size; box-sizing: border-box; overflow: hidden;
+}
+.h4 .o-core > span { font-family: var(--font-display), 'Syne', sans-serif; font-weight: 800; font-size: 15cqi; line-height: 1; letter-spacing: -.03em; }
+.h4 .o-core > span > span { display: block; font-size: 8cqi; font-weight: 700; letter-spacing: 0; margin-top: 4cqi; }
+@keyframes h4-orbr { to { rotate: -360deg } }
+.motion .h4 .kring { animation: h4-orb 36s linear infinite; }
+.motion .h4 .kpt { animation: h4-orbr 36s linear infinite; }
+.motion .h4 .kring2 { animation: h4-orbr 24s linear infinite; }
+@media (max-width: 767px) { .h4 .kpt > span { font-size: 16px; padding: 8px 14px; box-shadow: 3px 3px 0 var(--ink); } }
 @media (max-width: 767px) {
   .h4 .about { padding: 150px 20px 72px; }
   .h4 .about-in { gap: 32px; }

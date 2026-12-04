@@ -44,12 +44,12 @@ export function EmojiField({
 }) {
   const layerRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
-  const wipeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const layer = layerRef.current;
     const badge = badgeRef.current;
-    const wipe = wipeRef.current;
+    // v5.1: el wipe vive adentro del hero (#top .wipe), detrás del contenido.
+    const wipe = document.querySelector<HTMLElement>(`#${heroId} .wipe`);
     if (!layer || !badge || !wipe || !motionOn()) return;
 
     const els = [...layer.querySelectorAll<HTMLElement>('[data-obj]')];
@@ -279,7 +279,6 @@ export function EmojiField({
           );
         })}
       </div>
-      <div ref={wipeRef} className="wipe" aria-hidden="true" />
       <div ref={badgeRef} className="badge" aria-hidden="true" />
     </>
   );

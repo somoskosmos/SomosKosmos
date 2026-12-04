@@ -1,9 +1,11 @@
 import type { Locale } from '@/lib/site';
 import { SITE } from '@/lib/site';
-import { priceSummary } from '@/content/plans';
+import { showPrices } from '@/content/plans';
+import { pathFor } from '@/lib/urls';
 
-// Textos de la home (base: design/coti-v5/Home-v4.dc.html, la v5 de Coti; fuente editorial:
-// seo/paginas/home/contenido.md y contenido-en.md). Todo lo que se ve en la home sale de acá, en ES y EN.
+// Textos de la home (base: design/coti-v5.1/Home-v5.1.dc.html, la v5.1 de Coti; lista de cambios:
+// seo/home-v5.1/CAMBIOS.md; fuente editorial: seo/paginas/home/contenido.md y contenido-en.md).
+// Todo lo que se ve en la home sale de acá, en ES y EN.
 
 export interface HomeIds {
   top: string; manifesto: string; about: string; plans: string; services: string; cases: string;
@@ -36,8 +38,11 @@ export interface HomeContent {
   ids: HomeIds;
   meta: { title: string; description: string; ogTitle: string; ogDescription: string };
   hero: {
-    kicker: string; words: string[]; desc: string; scroll: string;
-    cursors: { name: string; text: string }[];
+    /** wordmark decorativo letra por letra (v5.1 .kl); `wordmarkSr` es el texto accesible */
+    wordmark: [string, string]; wordmarkSr: string;
+    h1: string; scroll: string; tags: string;
+    /** comentarios de cursor; `roles` reemplaza al nombre y cambia cada 5 s (v5.1: c1 y c2) */
+    cursors: { name: string; text: string; roles?: string[] }[];
     emojis: HeroEmoji[];
   };
   brands: { label: string; items: string[] };
@@ -45,21 +50,25 @@ export interface HomeContent {
   plans: { chip: string; h2: string };
   extras: { chip: string; h2: [string, string]; hint: string; hintMobile: string; items: Extra[]; more: { num: string; title: string; cta: string } };
   cases: { chip: string; h2: [string, string]; lead: string; featured: CaseItem[]; moreLabel: string; more: CaseItem[]; all: string; allHref: string };
-  about: { chip: string; h2: string; text: string; people: { initial: string; name: string; role: string; color: string }[] };
+  about: { chip: string; h2: string; text: string; orbit: { label: string; center: [string, string]; items: string[] } };
   process: { chip: string; h2: string; steps: { label: string; title: string; text: string }[] };
   testimonials: { chip: string; of: string; prev: string; next: string };
   faq: { chip: string; h2: string; items: { q: string; a: string }[] };
+  footerLine: string;
   contact: { chip: string; h2: string; text: string; sign: string; call: string; send: string };
 }
 
-const P = (slug: string) => `/project/${slug}/`;
-
-// "¿Cuánto cuesta?" (nueva en la v5): mismos precios "desde" de content/plans.ts (lista v1).
+// "¿Cuánto cuesta?": texto de Coti (v5), con los precios de content/plans.ts (A medida sin precio).
 // Con showPrices = false responde sin números.
-const PRICE_FAQ = {
-  es: priceSummary('es') ?? 'Cotizamos cada proyecto por alcance: contanos qué necesitás y te pasamos una propuesta.',
-  en: priceSummary('en') ?? "We quote each project by scope: tell us what you need and we'll send you a proposal.",
-};
+const PRICE_FAQ = showPrices
+  ? {
+      es: 'Una web arranca en 650 €. El plan mensual, en 300 €/mes. Los proyectos a medida los cotizamos por alcance.',
+      en: 'A website starts at €650 and the monthly plan at €300 a month. Custom projects are quoted by scope.',
+    }
+  : {
+      es: 'Cotizamos cada proyecto por alcance: contanos qué necesitás y te pasamos una propuesta.',
+      en: "We quote each project by scope: tell us what you need and we'll send you a proposal.",
+    };
 
 const ES_IDS: HomeIds = {
   top: 'top', manifesto: 'manifiesto', about: 'nosotros', plans: 'planes', services: 'servicios', cases: 'casos',
@@ -74,28 +83,28 @@ const es: HomeContent = {
   locale: 'es',
   ids: ES_IDS,
   meta: {
-    title: 'Diseño web y SEO para pymes — Somos Kosmos',
+    title: 'Diseño web, branding y SEO para pymes — Somos Kosmos',
     description:
-      'Hacemos webs que traen clientes: diseño en código, SEO técnico y GEO para aparecer en Google y en las IAs. Planes desde 650 €. Contanos tu proyecto.',
-    ogTitle: 'Hacemos webs que traen clientes — Somos Kosmos',
+      'Estudio de diseño web y SEO para pymes: tu web, tu marca y tu visibilidad en Google y en las IAs, resueltas por un mismo equipo. Planes desde 650 €.',
+    ogTitle: 'Somos Kosmos — Estudio de diseño web, branding y SEO',
     ogDescription:
-      'Diseño web y SEO para pymes: webs en código, pensadas para aparecer en Google y en las IAs, y para que quien entra te escriba.',
+      'Tu web, tu marca y tu visibilidad, resueltas por un mismo equipo: diseño, desarrollo y SEO para aparecer en Google y en las IAs.',
   },
   hero: {
-    kicker: 'Diseño web y SEO para pymes',
-    words: ['Hacemos', 'webs', 'que', 'traen', 'clientes.'],
-    desc: 'Somos Kosmos. Diseñamos webs que se entienden, se ven como tu marca y aparecen en Google y en las IAs.',
+    wordmark: ['somos', 'kosmos'], wordmarkSr: 'Somos Kosmos.',
+    h1: 'Estudio de diseño web, branding y SEO. Tu web, tu marca y tu visibilidad, resueltas por un mismo equipo.',
     scroll: 'scrolleá ↓',
+    tags: 'diseño · desarrollo · SEO/GEO',
     cursors: [
-      { name: 'Coti', text: 'sí! y que rebote un poquito 🙌' },
-      { name: 'Fede', text: '¿subimos el botón arriba?' },
+      { name: 'Coti', text: 'sí! y que rebote un poquito 🙌', roles: ['Diseño', 'Desarrollo', 'PM'] },
+      { name: 'Fede', text: '¿subimos el botón arriba?', roles: ['SEO', 'Negocio'] },
       { name: 'cliente', text: '¡me encanta! 🔥' },
     ],
     emojis: [
       { char: '👩🏻', name: 'Coti', href: `mailto:${SITE.email}`, linkLabel: `Escribinos a ${SITE.email}`, tag: SITE.email, badge: 'Coti · diseño' },
       { char: '⛵', name: 'barco', href: `#${ES_IDS.cases}`, linkLabel: 'Casos', tag: 'Casos', badge: 'caso MareBoats' },
       { char: '🧉', name: 'mate', href: `#${ES_IDS.about}`, linkLabel: 'Nosotros', tag: 'Nosotros', badge: 'nosotros' },
-      { char: '👱🏻‍♂️', name: 'Fede', href: null, linkLabel: 'Instagram', tag: 'Instagram', badge: 'Fede · código + SEO' },
+      { char: '👱🏻‍♂️', name: 'Fede', href: null, linkLabel: 'Instagram', tag: 'Instagram', badge: 'Fede · desarrollo + SEO' },
       { char: '💻', name: 'laptop', href: `#${ES_IDS.plans}`, linkLabel: 'Planes', tag: 'Planes', badge: 'ver planes' },
       { char: '🐕', name: 'perrita', href: null, linkLabel: 'LinkedIn', tag: 'LinkedIn', badge: 'la del estudio' },
       { char: '🌊', name: 'mar', href: `#${ES_IDS.services}`, linkLabel: 'Servicios', tag: 'Servicios', badge: 'servicios' },
@@ -110,13 +119,13 @@ const es: HomeContent = {
     chip: 'manifiesto',
     pre: 'en Kosmos creemos que',
     strong: 'una web tiene que trabajar para tu negocio',
-    text: 'Una web linda no alcanza. Si no se entiende qué hacés, si no se parece a tu marca o si Google no la encuentra, no está haciendo su trabajo. Nosotros la diseñamos y la construimos para que aparezca, se entienda y',
-    highlight: 'te traiga clientes.',
+    text: 'La IA puede hacer una web en minutos, pero no puede conocerte. Nosotros la usamos como herramienta, nunca como atajo. Webs y marcas con carácter,',
+    highlight: 'hechas por personas.',
     pillars: [
       { title: '(1) que se entienda', text: 'Ordenamos qué decir y en qué orden. Quien entra sabe qué hacés y qué hacer después.' },
-      { title: '(2) que se vea como vos', text: 'Una identidad coherente en la web y en todos lados. Si tu marca no está armada, la armamos.' },
-      { title: '(3) que te encuentren', text: 'Posicionamiento en Google y en IA desde el día uno: SEO técnico y GEO para Google, ChatGPT, Gemini y Perplexity.' },
-      { title: '(4) que vuele', text: 'Hecha en código, sin plantillas. Rápida, perfecta en el celular y tuya.' },
+      { title: '(2) que tu marca se vea profesional', text: 'Logo, colores y estilo que la gente reconoce en tu web, en tus redes y en todo lo que mostrás. Si tu marca no está diseñada o todavía no tenés branding, también te ayudamos con eso.' },
+      { title: '(3) que te encuentren', text: 'Trabajamos el SEO de tu web desde el día uno para que aparezcas en los buscadores cuando alguien busca lo que hacés.' },
+      { title: '(4) que vuele', text: 'Sin plantillas: diseñada desde cero para tu negocio. Rápida, se ve perfecta en celular, tablet y compu, y es única.' },
     ],
   },
   plans: { chip: 'planes', h2: 'Planes de diseño web' },
@@ -140,7 +149,7 @@ const es: HomeContent = {
     h2: ['Resultados,', 'no solo diseño.'],
     lead: 'Webs que aparecen, se entienden y venden.',
     featured: [
-      { slug: 'mareboats', name: 'MareBoats', kind: 'web + SEO/GEO', line: 'paseos en barco en Hvar, Croacia', image: '/projects/mareboats/thumb.webp', alt: 'Web de MareBoats Hvar', color: '#6BAAF8' },
+      { slug: 'mareboats', name: 'MareBoats', kind: 'web + SEO', line: 'paseos en barco en Hvar, Croacia', image: '/projects/mareboats/thumb.webp', alt: 'Web de MareBoats Hvar', color: '#6BAAF8' },
       { slug: 'nude', name: 'Nude', kind: 'rebranding + web', line: 'cuidado natural de la piel', image: '/projects/nude/hero.png', alt: 'Identidad de Nude', color: '#ED7BF5' },
     ],
     moreLabel: 'más proyectos',
@@ -151,16 +160,17 @@ const es: HomeContent = {
       { slug: 'orbita', name: 'Órbita', kind: 'branding', line: '', image: '/projects/orbita/orbita-hero.png', alt: 'Identidad de Órbita', color: '#EF7652' },
     ],
     all: 'Ver todos los proyectos →',
-    allHref: P('security-alliance'),
+    allHref: pathFor('es', ['project']),
   },
   about: {
     chip: 'quiénes somos',
-    h2: 'Somos Coti y Fede. Diseño y código en el mismo equipo.',
-    text: 'Fundamos Kosmos para que tu web no quede a medias entre una agencia que diseña y otra que programa. Coti diseña la marca y la web; Fede la construye y se ocupa de que Google y las IAs la encuentren. Llevamos cada proyecto los dos, de principio a fin. Trabajamos de forma remota con negocios de Europa y Latinoamérica.',
-    people: [
-      { initial: 'C', name: 'Coti', role: 'Diseño, UX e identidad de marca', color: '#ED7BF5' },
-      { initial: 'F', name: 'Fede', role: 'Código, SEO y GEO', color: '#6BAAF8' },
-    ],
+    h2: 'Un solo equipo para todo lo que tu web necesita.',
+    text: 'Fundamos Kosmos para que tu web no quede a medias entre una agencia que diseña, otra que programa y otra que la posiciona. Diseño, experiencia de usuario, desarrollo y SEO trabajan juntos desde el primer día hasta el lanzamiento. Trabajamos de forma remota con negocios de Europa y Latinoamérica.',
+    orbit: {
+      label: 'El equipo de Kosmos reúne diseño, UX/UI, desarrollo, SEO y GEO',
+      center: ['kosmos', 'un equipo'],
+      items: ['Diseño', 'UX/UI', 'Desarrollo', 'SEO', 'GEO'],
+    },
   },
   process: {
     chip: 'cómo trabajamos',
@@ -168,7 +178,7 @@ const es: HomeContent = {
     steps: [
       { label: '01', title: 'Brief', text: 'Entendemos tu negocio y qué tiene que lograr la web.' },
       { label: '02', title: 'Diseño', text: 'Estructura, mensajes y diseño. Lo aprobás antes de seguir.' },
-      { label: '03', title: 'Desarrollo', text: 'La construimos en código, rápida y optimizada.' },
+      { label: '03', title: 'Desarrollo', text: 'La construimos a medida, rápida y optimizada.' },
       { label: '04 · lanzamiento', title: 'Medimos', text: 'Publicamos, instalamos analítica y vemos qué pasa.' },
     ],
   },
@@ -176,18 +186,17 @@ const es: HomeContent = {
   faq: {
     chip: 'preguntas',
     h2: 'Preguntas frecuentes',
+    // Textos de Coti (v5.1). "¿Cuánto tarda?" e "¿Incluye dominio y hosting?" se omiten: sin respuesta confirmada (Fede).
     items: [
-      { q: '¿Cuánto tarda?', a: 'Entre 2 y 6 semanas, según el plan y lo rápido que tengamos tus textos y fotos.' },
       { q: '¿Cuánto cuesta?', a: PRICE_FAQ.es },
-      { q: '¿Cómo se paga?', a: '50% al empezar y 50% a la entrega, en euros.' },
-      { q: '¿La web puede estar en varios idiomas?', a: 'Sí, como esta, que está en español y en inglés. El plan A medida ya incluye varios idiomas; si elegís otro plan, contanos cuáles necesitás y lo sumamos a la propuesta.' },
-      { q: '¿Trabajan con negocios de otros países?', a: 'Sí. Trabajamos de forma remota con negocios de Europa y Latinoamérica. Por ejemplo, hicimos la web de MareBoats, que organiza paseos en barco en Hvar, Croacia.' },
-      { q: '¿Qué es GEO?', a: 'Es preparar la web para que asistentes de IA como ChatGPT, Gemini o Perplexity la puedan leer y citar. Para eso usamos HTML que se lee sin JavaScript, datos estructurados y acceso para sus rastreadores. Nadie puede garantizar que una IA te nombre; sí que tu web esté lista para eso.' },
-      { q: '¿Puedo editar la web yo?', a: 'Las webs las hacemos en código, sin constructores tipo Wix. Si preferís que nos ocupemos nosotros, el plan mensual incluye hasta 1 hora de cambios por mes.' },
-      { q: '¿Incluye dominio y hosting?', a: 'El dominio y las cuentas de Google quedan a tu nombre, y el código pasa a ser tuyo cuando terminás de pagar. Para publicar usamos Cloudflare Pages.' },
-      { q: '¿Qué pasa después del lanzamiento?', a: 'Podés sumar el plan mensual: nos ocupamos de tu ficha de Google, los artículos y los cambios en la web, con un informe cada mes. Y medimos con analítica cómo funciona.' },
+      { q: '¿Cómo se paga?', a: '50% al empezar y 50% a la entrega.' },
+      { q: '¿La web puede estar en varios idiomas?', a: 'Sí. Cada idioma extra suma un 25% al precio de la web.' },
+      { q: '¿Trabajan solo en Argentina?', a: 'No. Trabajamos de forma remota con negocios de Europa y Latinoamérica.' },
+      { q: '¿Puedo hacer cambios después?', a: 'Sí. Con el plan mensual incluimos cambios en tu web todos los meses, así la tenés siempre al día sin tener que tocar nada.' },
+      { q: '¿Qué pasa después del lanzamiento?', a: 'Podés sumar el plan mensual: mantenemos el contenido, tu ficha de Google, las reseñas y los cambios en la web, con un informe cada mes.' },
     ],
   },
+  footerLine: 'Diseño web + SEO para negocios que quieren vender online.',
   contact: {
     chip: 'contacto',
     h2: '¿Hablamos?',
@@ -202,28 +211,28 @@ const en: HomeContent = {
   locale: 'en',
   ids: EN_IDS,
   meta: {
-    title: 'Web design and SEO for small businesses — Somos Kosmos',
+    title: 'Web design, branding and SEO for small businesses — Somos Kosmos',
     description:
-      'We build websites that bring in customers: hand-coded design, technical SEO and GEO to show up on Google and in AI answers. Plans from €650.',
-    ogTitle: 'Websites that bring in customers — Somos Kosmos',
+      'A web design and SEO studio for small businesses: your website, your brand and your visibility on Google and in AI answers, handled by one team. Plans from €650.',
+    ogTitle: 'Somos Kosmos — Web design, branding and SEO studio',
     ogDescription:
-      'Web design and SEO for small businesses: hand-coded websites built to show up on Google and in AI answers, and to get visitors to reach out.',
+      'Your website, your brand and your visibility, handled by one team: design, development and SEO to show up on Google and in AI answers.',
   },
   hero: {
-    kicker: 'Web design and SEO for small businesses',
-    words: ['Websites', 'that', 'bring', 'in', 'customers.'],
-    desc: "We're Somos Kosmos. We design websites that make sense, look like your brand and show up on Google and in AI answers.",
+    wordmark: ['somos', 'kosmos'], wordmarkSr: 'Somos Kosmos.',
+    h1: 'A web design, branding and SEO studio. Your website, your brand and your visibility, handled by one team.',
     scroll: 'scroll ↓',
+    tags: 'design · development · SEO/GEO',
     cursors: [
-      { name: 'Coti', text: 'yes! and make it bounce a bit 🙌' },
-      { name: 'Fede', text: 'should we move the button up?' },
+      { name: 'Coti', text: 'yes! and make it bounce a bit 🙌', roles: ['Design', 'Development', 'PM'] },
+      { name: 'Fede', text: 'should we move the button up?', roles: ['SEO', 'Business'] },
       { name: 'client', text: 'love it! 🔥' },
     ],
     emojis: [
       { char: '👩🏻', name: 'Coti', href: `mailto:${SITE.email}`, linkLabel: `Email us at ${SITE.email}`, tag: SITE.email, badge: 'Coti · design' },
       { char: '⛵', name: 'sailboat', href: `#${EN_IDS.cases}`, linkLabel: 'Work', tag: 'Work', badge: 'MareBoats case' },
       { char: '🧉', name: 'mate', href: `#${EN_IDS.about}`, linkLabel: 'About us', tag: 'About us', badge: 'about us' },
-      { char: '👱🏻‍♂️', name: 'Fede', href: null, linkLabel: 'Instagram', tag: 'Instagram', badge: 'Fede · code + SEO' },
+      { char: '👱🏻‍♂️', name: 'Fede', href: null, linkLabel: 'Instagram', tag: 'Instagram', badge: 'Fede · dev + SEO' },
       { char: '💻', name: 'laptop', href: `#${EN_IDS.plans}`, linkLabel: 'Plans', tag: 'Plans', badge: 'see plans' },
       { char: '🐕', name: 'dog', href: null, linkLabel: 'LinkedIn', tag: 'LinkedIn', badge: 'the studio dog' },
       { char: '🌊', name: 'wave', href: `#${EN_IDS.services}`, linkLabel: 'Services', tag: 'Services', badge: 'services' },
@@ -238,13 +247,13 @@ const en: HomeContent = {
     chip: 'manifesto',
     pre: 'at Kosmos we believe',
     strong: 'a website has to work for your business',
-    text: "A pretty website isn't enough. If people can't tell what you do, if it doesn't feel like your brand or if Google can't find it, it isn't doing its job. We design and build yours so it shows up, makes sense and",
-    highlight: 'brings you customers.',
+    text: "AI can build a website in minutes, but it can't get to know you. We use it as a tool, never as a shortcut. Websites and brands with character,",
+    highlight: 'made by people.',
     pillars: [
       { title: '(1) easy to get', text: 'We sort out what to say and in what order. Visitors know what you do and what to do next.' },
-      { title: '(2) looks like you', text: "One consistent identity, on your website and everywhere else. If your brand isn't there yet, we'll build it." },
-      { title: '(3) easy to find', text: 'SEO and GEO from day one: the technical groundwork for Google, ChatGPT, Gemini and Perplexity.' },
-      { title: '(4) fast', text: 'Hand-coded, no templates. Quick, great on phones, and yours.' },
+      { title: '(2) a brand that looks professional', text: "A logo, colors and a style people recognize on your website, your social media and everything you put out. If your brand isn't designed yet, or you don't have one, we'll help with that too." },
+      { title: '(3) easy to find', text: 'We work on your SEO from day one, so you show up in search when someone looks for what you do.' },
+      { title: '(4) fast', text: 'No templates: designed from scratch for your business. Quick, looks great on phones, tablets and computers, and one of a kind.' },
     ],
   },
   plans: { chip: 'plans', h2: 'Web design plans' },
@@ -268,7 +277,7 @@ const en: HomeContent = {
     h2: ['Results,', 'not just design.'],
     lead: 'Websites that show up, make sense and sell.',
     featured: [
-      { slug: 'mareboats', name: 'MareBoats', kind: 'web + SEO/GEO', line: 'boat tours in Hvar, Croatia', image: '/projects/mareboats/thumb.webp', alt: 'MareBoats Hvar website', color: '#6BAAF8' },
+      { slug: 'mareboats', name: 'MareBoats', kind: 'web + SEO', line: 'boat tours in Hvar, Croatia', image: '/projects/mareboats/thumb.webp', alt: 'MareBoats Hvar website', color: '#6BAAF8' },
       { slug: 'nude', name: 'Nude', kind: 'rebrand + web', line: 'natural skincare', image: '/projects/nude/hero.png', alt: 'Nude brand identity', color: '#ED7BF5' },
     ],
     moreLabel: 'more projects',
@@ -279,16 +288,17 @@ const en: HomeContent = {
       { slug: 'orbita', name: 'Órbita', kind: 'branding', line: '', image: '/projects/orbita/orbita-hero.png', alt: 'Órbita brand identity', color: '#EF7652' },
     ],
     all: 'See all projects →',
-    allHref: P('security-alliance'),
+    allHref: pathFor('en', ['project']),
   },
   about: {
     chip: 'about us',
-    h2: "We're Coti and Fede. Design and code on the same team.",
-    text: "We started Kosmos so your website isn't split between one agency that designs it and another that builds it. Coti designs the brand and the website; Fede builds it and makes sure Google and AI assistants can find it. We run every project together, start to finish. We work remotely with businesses across Europe and Latin America.",
-    people: [
-      { initial: 'C', name: 'Coti', role: 'Design, UX and brand identity', color: '#ED7BF5' },
-      { initial: 'F', name: 'Fede', role: 'Code, SEO and GEO', color: '#6BAAF8' },
-    ],
+    h2: 'One team for everything your website needs.',
+    text: "We started Kosmos so your website isn't left half-done between one agency that designs it, another that builds it and a third that gets it found. Design, user experience, development and SEO work together from day one to launch. We work remotely with businesses across Europe and Latin America.",
+    orbit: {
+      label: 'The Kosmos team brings together design, UX/UI, development, SEO and GEO',
+      center: ['kosmos', 'one team'],
+      items: ['Design', 'UX/UI', 'Development', 'SEO', 'GEO'],
+    },
   },
   process: {
     chip: 'how we work',
@@ -296,7 +306,7 @@ const en: HomeContent = {
     steps: [
       { label: '01', title: 'Brief', text: 'We get to know your business and what the website needs to achieve.' },
       { label: '02', title: 'Design', text: 'Structure, messages and design. You sign off before we move on.' },
-      { label: '03', title: 'Build', text: 'We hand-code it, fast and optimized.' },
+      { label: '03', title: 'Build', text: 'We build it from scratch, fast and optimized.' },
       { label: '04 · launch', title: 'Measure', text: 'We publish, set up analytics and watch what happens.' },
     ],
   },
@@ -304,18 +314,18 @@ const en: HomeContent = {
   faq: {
     chip: 'questions',
     h2: 'Frequently asked questions',
+    // Coti's v5.1 answers, written in English. "How long does it take?" and "Are domain and hosting
+    // included?" are left out until they have a confirmed answer (Fede).
     items: [
-      { q: 'How long does it take?', a: 'Between 2 and 6 weeks, depending on the plan and how soon we have your texts and photos.' },
       { q: 'How much does it cost?', a: PRICE_FAQ.en },
-      { q: 'How do I pay?', a: '50% when we start and 50% on delivery, in euros.' },
-      { q: 'Can the website be in more than one language?', a: "Yes, like this one, which is in Spanish and English. The Custom plan already covers multiple languages; on any other plan, tell us which ones you need and we'll add them to the proposal." },
-      { q: 'Do you work with businesses in other countries?', a: 'Yes. We work remotely with businesses across Europe and Latin America. For example, we built the website for MareBoats, a boat tour company in Hvar, Croatia.' },
-      { q: 'What is GEO?', a: 'It means getting your website ready for AI assistants like ChatGPT, Gemini or Perplexity to read and quote. That takes HTML that works without JavaScript, structured data and access for their crawlers. Nobody can guarantee an AI will mention you; we can make sure your site is ready for it.' },
-      { q: 'Can I edit the website myself?', a: "We hand-code our websites, no Wix-style builders. If you'd rather we handle it, the monthly plan includes up to 1 hour of changes a month." },
-      { q: 'Are domain and hosting included?', a: 'Your domain and Google accounts stay in your name, and the code becomes yours once the project is paid in full. We publish on Cloudflare Pages.' },
-      { q: 'What happens after launch?', a: 'You can add the monthly plan: we look after your Google profile, articles and website changes, with a report every month. And we track how the site performs with analytics.' },
+      { q: 'How do I pay?', a: '50% when we start and 50% on delivery.' },
+      { q: 'Can the website be in more than one language?', a: 'Yes. Each extra language adds 25% to the price of the website.' },
+      { q: 'Do you only work in Argentina?', a: 'No. We work remotely with businesses across Europe and Latin America.' },
+      { q: 'Can I make changes later?', a: "Yes. The monthly plan includes changes to your website every month, so it stays up to date without you having to touch a thing." },
+      { q: 'What happens after launch?', a: 'You can add the monthly plan: we keep your content, Google profile, reviews and website changes up to date, with a report every month.' },
     ],
   },
+  footerLine: 'Web design + SEO for businesses that want to sell online.',
   contact: {
     chip: 'contact',
     h2: "Let's talk.",
