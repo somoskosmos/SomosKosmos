@@ -34,9 +34,14 @@ export function ScrollLoop() {
     const locked = () => performance.now() < lockUntil;
     const onLock = (e: Event) => { if (locked() && e.cancelable) e.preventDefault(); };
 
+    // El salto al final no cuenta como "bajar": sin esto, el avance al empalme (v5.1) lo llevaría de vuelta arriba.
+    let lastY = window.scrollY;
+    let down = false;
+    let noNudgeUntil = 0;
     const toEnd = () => {
       if (!lap || window.scrollY > 2 || locked()) return;
       jumpTo(loopEl.getBoundingClientRect().top + window.scrollY - 1);
+      lastY = window.scrollY; down = false; noNudgeUntil = performance.now() + 900;
     };
     const onWheel = (e: WheelEvent) => { if (e.deltaY < 0) toEnd(); };
     const onKey = (e: KeyboardEvent) => { if (e.key === 'ArrowUp' || e.key === 'PageUp') toEnd(); };
@@ -52,8 +57,6 @@ export function ScrollLoop() {
 
     // v5.1: bajando, cuando el hero repetido pasa el 25 % de la pantalla, la página avanza sola
     // (10 % de lo que falta por cuadro) hasta el empalme. Si el usuario sube, se corta.
-    let lastY = window.scrollY;
-    let down = false;
     const unsub = subscribe(() => {
       const y = window.scrollY;
       if (y !== lastY) down = y > lastY;
@@ -64,7 +67,7 @@ export function ScrollLoop() {
         lastY = window.scrollY; down = false;
         lockUntil = performance.now() + 900;
         if (!lap) { lap = true; markLap(); }
-      } else if (down && lt < innerHeight * .25) {
+      } else if (down && lt < innerHeight * .25 && performance.now() > noNudgeUntil) {
         jumpTo(y + Math.max(1.5, lt * .1));
         lastY = window.scrollY;
       }
