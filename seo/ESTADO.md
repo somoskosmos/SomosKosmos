@@ -183,7 +183,7 @@ Rama `kosmos/home-v5.1` desde `main` @ 37b9935. Export de Coti en `design/coti-v
 | 2 | Muro de casos `/project/` y `/en/project/` | ✅ | nuevas |
 | 3 | Plantilla de caso en `/project/<slug>/` (11) y `/en/project/<slug>/` (11, nuevas) | ✅ | |
 | 4 | QA | ✅ | `seo/paginas/home/qa.md` § v5.1 |
-| 5 | PR | ✅ | contra `main`, sin merge |
+| 5 | PR | ✅ | #4 contra `main`, sin merge |
 
 ### Decisiones v5.1 (tomadas sin consultar, reversibles)
 | Decisión | Motivo |
