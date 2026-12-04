@@ -141,7 +141,7 @@ de un primer intento bloqueado por falta del export). Lista de cambios por secci
 | 4 | Choques con decisiones vigentes | ✅ | se mantiene la decisión; lista en "Para Coti" del PR |
 | 5 | Mobile 360 px | ✅ | ver decisiones abajo |
 | 6 | QA | ✅ | `seo/paginas/home/qa.md` § v5 |
-| 7 | PR | ✅ | contra `main`, sin merge |
+| 7 | PR | ✅ | #3 contra `main`, sin merge |
 
 ### Decisiones v5 (tomadas sin consultar, reversibles)
 | Decisión | Motivo |
