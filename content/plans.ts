@@ -1,7 +1,8 @@
 import type { Locale } from '@/lib/site';
 
 // Precios "desde" de la lista v1 en euros (Fede, 01/12/2026 · seo/00-contexto.md § Precios publicables).
-// Para apagar los precios en todo el sitio: showPrices = false (las tarjetas quedan sin la línea de precio).
+// Para apagar los precios en todo el sitio: showPrices = false (las tarjetas quedan sin la línea de precio
+// y el plan mensual sin el ítem del Plus). Base 300 €/mes y Plus 550 €/mes publicables (Fede, 02/12/2026).
 export const showPrices = true;
 
 export type PlanId = 'esencial' | 'completo' | 'a-medida' | 'mensual';
@@ -57,7 +58,7 @@ export function getPlans(locale: Locale): Plan[] {
       {
         id: 'mensual', num: '(+)', top: 'adds on to any plan', name: 'Monthly plan', color: '#EF7652',
         lead: 'SEO and upkeep all year round: articles, your Google profile and changes to your website.',
-        details: ['Google Business Profile', 'Up to 1 h of website changes a month', '6 articles a year', 'Monthly report', '6-month minimum', 'An extended version is available'],
+        details: ['Google Business Profile', 'Up to 1 h of website changes a month', '6 articles a year', 'Monthly report', '6-month minimum', ...(showPrices ? ['Plus version from €550/month'] : [])],
         price: 'From €300/month', cta: 'Add it →', shot: shot('mensual', locale),
       },
     ];
@@ -84,7 +85,7 @@ export function getPlans(locale: Locale): Plan[] {
     {
       id: 'mensual', num: '(+)', top: 'se suma a cualquier plan', name: 'Plan mensual', color: '#EF7652',
       lead: 'SEO y mantenimiento todo el año: artículos, ficha de Google y cambios en tu web.',
-      details: ['Ficha de Google', 'Hasta 1 h de cambios en la web por mes', '6 artículos al año', 'Informe mensual', 'Mínimo 6 meses', 'Hay una versión ampliada'],
+      details: ['Ficha de Google', 'Hasta 1 h de cambios en la web por mes', '6 artículos al año', 'Informe mensual', 'Mínimo 6 meses', ...(showPrices ? ['Versión Plus desde 550 €/mes'] : [])],
       price: 'Desde 300 €/mes', cta: 'Sumarlo →', shot: shot('mensual', locale),
     },
   ];

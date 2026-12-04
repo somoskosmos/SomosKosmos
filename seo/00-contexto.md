@@ -184,7 +184,8 @@ del intake de la home v4 · (v4) = diseño de Coti `design/coti-v4/Home-v4.dc.ht
   directorios, chequeo de visibilidad en IA cada 3 meses, informe mensual automático. Compromiso
   mínimo de 6 meses. Existe un Plus de 550 €/mes (suma Google Ads, 12 artículos, enlaces de socios
   locales, hasta 2 h/mes de web y una llamada trimestral): se puede mencionar como "hay una versión
-  ampliada" sin precio, o no mencionarlo. (lista v1)
+  ampliada" sin precio, o no mencionarlo. (lista v1) → **Actualización (Fede, 02/12/2026): Base 300 €/mes
+  y Plus 550 €/mes se publican** ("Versión Plus desde 550 €/mes").
 - Rondas de ajustes: 2 a 3 (lista v1). Pago: 50% al empezar y 50% al entregar (lista v1).
 - Proyectos de 2 a 6 semanas en general (maestro). Semanas por plan: [CONFIRMAR].
 

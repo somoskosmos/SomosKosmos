@@ -38,7 +38,7 @@ Leyenda: ✅ aplicado · ⚖️ aplicado con la decisión vigente (va a "Para Co
 | Esencial: "Desde 650 €" | ✅ (ya estaba) |
 | A medida: "Cotizamos por alcance" | ⚖️ Sigue "Desde 1.900 €" (lista v1) |
 | Plan mensual: bajada "SEO y mantenimiento todo el año: contenido, ficha de Google, reseñas y cambios en tu web." | ⚖️ "SEO y mantenimiento todo el año: artículos, ficha de Google y cambios en tu web." (las reseñas no están en el plan Base de la lista v1) |
-| Plan mensual: "Base desde 300 €/mes · Plus desde 550 €/mes · Informe mensual · Mínimo 6 meses" | ⚖️ Lista del Base + "Informe mensual" + "Hay una versión ampliada" (la lista v1 dice que el Plus va sin precio) |
+| Plan mensual: "Base desde 300 €/mes · Plus desde 550 €/mes · Informe mensual · Mínimo 6 meses" | ✅ Lista del Base + "Informe mensual" + "Versión Plus desde 550 €/mes" (Fede, 02/12: Base 300 y Plus 550 se publican). Con `showPrices = false` el ítem del Plus no aparece |
 | Plan mensual: CTA "Ver el plan mensual →" a `/plan-mensual/` | ⚖️ Sigue "Sumarlo →" a `#contacto` (preselecciona "Plan mensual"). `/plan-mensual/` no existe y está fuera de alcance |
 | `[X] revisiones · [X] semanas`, `[mockup …]` | ⚖️ Siguen "2 a 3 rondas de ajustes", sin semanas, capturas reales |
 

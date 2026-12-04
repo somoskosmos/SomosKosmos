@@ -187,6 +187,9 @@ export function HomeV4({ c }: { c: HomeContent }) {
     <>
       <Header locale={c.locale} variant="home" />
       <div className="h4" id="h4-root" style={{ '--kicker-w': c.locale === 'en' ? '220px' : '190px' } as Vars}>
+        {/* <main>: de la primera sección después del header hasta antes del footer (landmark para
+            lectores de pantalla). Sin estilos propios: no cambia el layout ni los sticky. */}
+        <main>
         <div className="h4-top">
           <EmojiField emojis={c.hero.emojis} maniId={c.ids.manifesto} plansId={c.ids.plans} contactId={c.ids.contact} heroId={c.ids.top} footerId="pie" />
           {/* Las posiciones de los emojis van como variables CSS en un <style> para no inflar el componente cliente. */}
@@ -451,6 +454,7 @@ export function HomeV4({ c }: { c: HomeContent }) {
             </div>
           </div>
         </section>
+        </main>
 
         <Footer locale={c.locale} home />
 

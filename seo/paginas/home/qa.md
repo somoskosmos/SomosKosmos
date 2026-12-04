@@ -87,3 +87,16 @@ Honeypot sin cambios de código (probado en la v4).
 - `antes-despues/`: producción (izquierda) vs build (derecha), mismas posiciones.
 - `chromium-vs-webkit/`: planes, Quiénes somos, FAQ, loop.
 - `mobile/`: tiras 360×740 de `/` y `/en/` en Chromium y WebKit.
+
+### Ajustes del 04/12 (Plus + `<main>`)
+- `content/plans.ts`: "Versión Plus desde 550 €/mes" / "Plus version from €550/month" en el plan mensual (home y
+  `/services/websites/`). Con `showPrices = false` (probado con un build temporal): 0 apariciones en `/`, `/en/` y
+  `/services/websites/`.
+- Home ES y EN: un `<main>` desde `#top` hasta `#contacto` / `#contact`; header antes, footer y loop después.
+- Build OK · 1 H1 y 1 `<main>` por página · grep de placeholders en `out/**/*.html` = 0.
+- Loop (Chromium y WebKit, 1440 y 390) y bloqueo de 350 ms: mismos valores que antes del cambio.
+- Animaciones: 15 posiciones a 1440×900 contra las capturas previas: offsets de sección idénticos; SSIM 1.000 en
+  pilares, Quiénes somos, proceso, FAQ y contacto; 0.98–0.999 en hero, manifiesto, planes, extras, casos, footer y loop
+  (emojis que flotan según el tiempo y el ítem nuevo del Plus). Sin errores de consola.
+- Lighthouse mobile: `/` Perf 100 · **A11y 96** · BP 100 · SEO 100 · CLS 0 · LCP 1.1 s; `/en/` Perf 100 · A11y 96 · BP 100 · SEO 100 · CLS 0.
+  `landmark-one-main` pasa; sigue solo `color-contrast` (elementos a mitad de su animación de entrada).
