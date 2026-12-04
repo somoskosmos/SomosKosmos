@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kosmos — Home v4</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6F3;font-family:'Space Grotesk',sans-serif}a{color:inherit}button,input,select,textarea,option{font-family:'Space Grotesk',sans-serif}
+.ph{background:#FFE8D6;color:#9A3412;padding:0 6px;border-radius:6px;font-weight:700}
+.lbl{font-size:16px;font-weight:500}
+.em{display:inline-block;width:190px;height:190px;font-size:170px;line-height:190px;text-align:center;filter:drop-shadow(0 18px 18px rgba(33,33,33,.22))}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}.fl{animation:float 5s ease-in-out infinite}
+@keyframes cur1{0%,100%{translate:0 0}30%{translate:200px -60px}65%{translate:90px 80px}}.c1{animation:cur1 9s ease-in-out infinite}
+@keyframes cur2{0%,100%{translate:0 0}40%{translate:-180px 90px}70%{translate:-60px -40px}}.c2{animation:cur2 11s ease-in-out infinite}
+@keyframes pop{0%,20%{opacity:0;scale:.7}28%,88%{opacity:1;scale:1}100%{opacity:0;scale:.9}}.pop{animation:pop 9s ease infinite}
+@keyframes in{from{opacity:0;translate:0 50px}}.in{animation:in .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mq{to{transform:translateX(-50%)}}.mq{animation:mq 28s linear infinite}.mq2{animation:mq 40s linear infinite}
+.c1 .nmc,.c2 .nmc{font-size:0!important}.c1 .nmc::after,.c2 .nmc::after{font-size:13px}
+.c1 .nmc::after{content:"Diseño";animation:lab1 15s steps(1) infinite}.c2 .nmc::after{content:"SEO";animation:lab2 15s steps(1) infinite}
+@keyframes lab1{0%{content:"Diseño"}33.33%{content:"Desarrollo"}66.66%{content:"PM"}}@keyframes lab2{0%{content:"SEO"}50%{content:"Negocio"}}
+.mk{position:absolute;inset:34px 0 0;padding:14px;box-sizing:border-box;font-family:'Space Grotesk',sans-serif;color:#212121;text-align:left;line-height:1.2}
+.mk .pg{position:relative;height:100%;background:#F7F6F3;border-radius:12px;overflow:hidden;box-sizing:border-box}
+.mk .ln{display:block;height:9px;border-radius:99px;background:#D6D4CE;margin:7px 0}
+.mk .bt{display:inline-block;height:26px;padding:0 14px;border-radius:99px;background:#212121;color:#F7F6F3;font-size:12px;font-weight:700;line-height:26px}
+.mk .blk{display:block;border-radius:10px;margin:10px 0}
+@keyframes scr{to{translate:0 -50%}}.mk .scr{animation:scr 14s linear infinite}
+.mk .tb{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;animation:tab 8s steps(1) infinite}@keyframes tab{0%{background:#212121;color:#F7F6F3}25%{background:transparent;color:#212121}}
+.mk .pv{position:absolute;inset:0;padding:14px;opacity:0;animation:pv 8s infinite}@keyframes pv{0%,22%{opacity:1;translate:0 0}25%,97%{opacity:0;translate:0 12px}}
+.mk .cl{aspect-ratio:1;border-radius:6px;background:#FFFFFF;border:1px solid #D6D4CE}.mk .cl.off{background:#E9E7E2;border-color:#E9E7E2}
+.mk .sel{animation:sel 6s steps(1) infinite}@keyframes sel{0%{background:#FFFFFF}35%{background:#95E84B;border-color:#212121}96%{background:#FFFFFF;border-color:#D6D4CE}}
+.mk .rsv{animation:rsv 6s infinite}@keyframes rsv{0%,58%{scale:1}62%{scale:.9;background:#95E84B;color:#212121}70%,100%{scale:1}}
+.mk .tst{position:absolute;left:50%;bottom:16px;background:#212121;color:#F7F6F3;font-size:13px;font-weight:700;padding:9px 14px;border-radius:99px;white-space:nowrap;opacity:0;translate:-50% 12px;animation:tst 6s infinite}@keyframes tst{0%,62%{opacity:0;translate:-50% 12px}68%,92%{opacity:1;translate:-50% 0}100%{opacity:0;translate:-50% 0}}
+.mk .mcur{position:absolute;left:85%;top:85%;animation:mcur 6s ease-in-out infinite}@keyframes mcur{0%{left:85%;top:85%;scale:1}30%{left:50%;top:195px;scale:1}35%{left:50%;top:195px;scale:.8}38%{left:50%;top:195px;scale:1}55%{left:50%;top:300px;scale:1}61%{left:50%;top:300px;scale:.8}65%{left:50%;top:300px;scale:1}90%,100%{left:85%;top:85%;scale:1}}
+.mk .br{flex:1;border-radius:6px 6px 0 0;background:#EF7652;height:10%;animation:br 6s ease-in-out infinite}@keyframes br{0%{height:10%}45%,85%{height:var(--h)}100%{height:10%}}
+@keyframes orb{to{rotate:360deg}}@keyframes orbr{to{rotate:-360deg}}
+.kring{position:absolute;inset:0;border-radius:999px;animation:orb 36s linear infinite}.kring2{position:absolute;inset:22%;border-radius:999px;border:2px dashed #CFCBC2;animation:orbr 24s linear infinite}
+.kpt{position:absolute;width:0;height:0;animation:orbr 36s linear infinite}.kpt>span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:Syne,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em;padding:12px 20px;border-radius:999px;border:2px solid #212121;box-shadow:4px 4px 0 #212121;transition:scale .3s}.kpt>span:hover{scale:1.1}
+.kmoon{position:absolute;width:18px;height:18px;border-radius:999px;border:2px solid #212121}.orb{animation:orb 8s linear infinite}.sp{animation:orb 16s linear infinite}
+@keyframes swap{0%,100%{background:#95E84B}33%{background:#ED7BF5}66%{background:#6BAAF8}}.swap{animation:swap 3s steps(1) infinite}
+@keyframes vfeed{to{translate:0 -50%}}.vfeed{animation:vfeed 7s linear infinite}
+@keyframes wave{to{background-position:200px 0}}.wave{animation:wave 3s linear infinite}
+@keyframes sail{from{translate:-90px 0}to{translate:480px 0}}.sail{animation:sail 8s linear infinite}
+@keyframes b2{0%,100%{translate:0 0}50%{translate:20px -16px}}.b2{animation:b2 4s ease-in-out infinite}
+.erow>div+div{margin-left:-60px}
+.tile{transition:rotate .35s,scale .35s}.tile:hover{rotate:0deg!important;scale:1.04}
+.chip{vertical-align:top;display:inline-flex;align-items:center;gap:8px;background:#95E84B;color:#212121;font-size:15px;font-weight:700;line-height:1;padding:9px 16px 9px 12px;border-radius:999px}.chip::before{content:"";width:8px;height:8px;border-radius:999px;background:#212121}.chip.dk{background:#212121;color:#F7F6F3}.chip.dk::before{background:#95E84B}
+.bowl{position:relative}.dots{background-image:radial-gradient(#D6D4CE 1.2px,transparent 1.2px);background-size:24px 24px;background-attachment:fixed}
+.bowl::before{content:"";position:absolute;z-index:2;left:0;right:0;top:-1px;height:150px;background:var(--prev);background-image:var(--pimg,none);background-size:24px 24px;background-attachment:fixed;border-radius:0 0 50% 50% / 0 0 100% 100%;pointer-events:none}
+.obj{--tx:0px;--ty:0px;--sx:0px;--sy:0px;--ss:1;--rz:0deg;--fl:0px;position:absolute;width:260px;height:260px;display:grid;place-items:center;pointer-events:auto;cursor:pointer;transform:translate3d(calc(var(--tx) + var(--sx)),calc(var(--ty) + var(--fl) + var(--sy)),0) rotate(var(--rz)) scale(var(--ss))}
+.rot{display:grid;place-items:center;transition:transform 540ms cubic-bezier(.22,1,.36,1)}.spr2{transition:transform 980ms cubic-bezier(.16,1,.3,1)}.obj.is-h .spr2{transform:scale(1.085)}.obj .em{width:260px;height:260px;font-size:222px;line-height:260px;filter:drop-shadow(0 30px 30px rgba(33,33,33,.22))}
+.otag{position:absolute;left:50%;top:84%;transform:translateX(-50%) scale(calc(.6 + .4 * var(--tag,0)));opacity:var(--tag,0);pointer-events:none;white-space:nowrap;background:#212121;color:#F7F6F3;text-decoration:none;font-size:15px;font-weight:700;padding:9px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(33,33,33,.2)}.otag:hover{background:#95E84B;color:#212121}
+.pstk{--ch:max(420px,min(calc(100 * var(--vh,1vh) - 200px),760px))}
+.htrack>div{height:max(380px,min(600px,calc(100 * var(--vh,1vh) - 300px)))!important}
+.pcard{position:absolute;left:50%;top:calc(50% + 28px);width:min(1380px,calc(88 * var(--vw,1vw)));height:var(--ch);border-radius:28px;display:flex;gap:28px;padding:28px;box-sizing:border-box;transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform;box-shadow:0 -12px 50px rgba(0,0,0,.28)}
+.pcard[data-k="1"],.pcard[data-k="3"]{transform:translate(calc(-50% + 110 * var(--vw,1vw)),-50%) rotate(8deg)}.pcard[data-k="2"]{transform:translate(calc(-50% - 110 * var(--vw,1vw)),-50%) rotate(-8deg)}
+.pc-l{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:8px}
+.pc-top{display:flex;gap:80px;font-weight:700;font-size:17px}
+.pc-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.pc-bot h2{margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(56px,calc(7.4 * var(--vw,1vw)),128px);line-height:.86;letter-spacing:-.04em}
+.pc-txt{max-width:380px;font-size:17px;line-height:1.35}
+.pc-txt a{display:inline-block;background:#212121;color:#F7F6F3;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:700}
+.pc-m{flex:0 0 32%;border-radius:18px;background-color:#212121;background-image:radial-gradient(rgba(247,246,243,.14) 1.2px,transparent 1.2px);background-size:18px 18px;position:relative;display:flex;align-items:center;justify-content:center;color:rgba(247,246,243,.55);font-size:14px;overflow:hidden}
+.pc-bar{position:absolute;top:0;left:0;right:0;height:34px;background:rgba(247,246,243,.08);display:flex;gap:6px;align-items:center;padding:0 14px}
+.pc-bar i{width:9px;height:9px;border-radius:50%;background:rgba(247,246,243,.3)}
+@media (max-width:820px){.pcard{flex-direction:column}.pstk{--ch:min(calc(100 * var(--vh,1vh) - 200px),720px)}.pc-m{flex:0 0 30%}.pc-top{gap:24px}}
+.wipe{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--wc,#95E84B);clip-path:circle(0px at var(--wx,50%) var(--wy,50%));transition:clip-path .9s cubic-bezier(.16,1,.3,1),opacity .3s}.wipe.on{clip-path:circle(150vmax at var(--wx,50%) var(--wy,50%))}.wipe.off{opacity:0}
+.badge{position:fixed;left:0;top:0;z-index:30;pointer-events:none;background:#212121;color:#F7F6F3;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;white-space:nowrap;opacity:0}
+.w{transition:color .35s ease}
+.sem{display:inline-block;width:260px;height:260px;font-size:222px;line-height:260px;text-align:center;filter:drop-shadow(0 30px 30px rgba(33,33,33,.22))}
+.lt{display:inline-block}
+@supports (animation-timeline:view()){@keyframes lin{from{translate:0 105%;rotate:8deg}}@keyframes lout{to{transform:translateY(-105%) rotate(-6deg)}}.lt{animation:lin cubic-bezier(.2,.8,.2,1) both,lout cubic-bezier(.6,0,.8,.4) both;animation-timeline:view(),view()}}
+@keyframes cur3{0%,100%{translate:0 0}35%{translate:-140px -80px}70%{translate:-40px 60px}}.c3{animation:cur3 13s ease-in-out infinite}
+@keyframes chA{0%,3%{opacity:0;scale:.5}7%,30%{opacity:1;scale:1}34%,100%{opacity:0;scale:.5}}.chc{transform-origin:0 0;animation:chA 15s cubic-bezier(.3,1.4,.5,1) infinite}
+@keyframes nmA{0%,3%{opacity:1}7%,30%{opacity:0}34%,100%{opacity:1}}.nmc{animation:nmA 15s infinite}
+.hv{transition:scale .25s}.hv:hover{scale:1.15}
+.faq details{border-top:2px solid #212121;padding:20px 0}.faq details:last-child{border-bottom:2px solid #212121}.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700;font-size:18px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:24px;font-weight:400}.faq details[open] summary::after{content:"−"}.faq details p{margin:8px 0 0;color:#666666;max-width:620px}
+@supports (animation-timeline:view()){
+@keyframes spread{to{translate:var(--tx) var(--ty);rotate:var(--r);opacity:var(--o,1)}}.spr{animation:spread linear both;animation-timeline:scroll();animation-range:0 1000px}
+@keyframes rise{from{opacity:0;translate:0 220px;rotate:9deg}}.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+@keyframes up{from{opacity:0;translate:0 70px}}.up{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+@keyframes rise2{from{opacity:0;translate:0 180px;rotate:6deg;scale:.92}}.rise2{animation:rise2 cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% entry 100%}
+@keyframes zoom{from{scale:.82;opacity:.3}}.zoom{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+@keyframes slide{from{translate:-30% 0}}.slide{animation:slide linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+@keyframes arrive{0%{scale:0;rotate:-200deg;translate:0 80px}60%{scale:1.3;rotate:14deg;translate:0 -30px}80%{scale:.92;rotate:-6deg}100%{scale:1;rotate:0deg;translate:0 0}}.arr{display:inline-block;animation:arrive linear both;animation-timeline:view();animation-range:entry 20% cover 40%}.arr:nth-child(3n+2){animation-range:entry 35% cover 50%}.arr:nth-child(3n){animation-range:entry 50% cover 60%}
+@keyframes outx{0%{transform:scale(1)}35%{transform:scale(1.3) rotate(18deg)}60%{transform:scale(.9) rotate(-12deg)}100%{transform:scale(0) rotate(-200deg);opacity:0}}
+@keyframes flat{to{height:0}}.bowl::before{animation:flat linear both;animation-timeline:var(--tl);animation-range:entry 0% entry 100%}
+.hs{height:3300px}.hsin{position:sticky;top:0;overflow:hidden!important}
+@keyframes hx{to{translate:calc(-100% + 100 * var(--vw,1vw)) 0}}.htrack{animation:hx linear both;animation-timeline:--addons;animation-range:contain 0% contain 100%}
+}
+.hsin{overflow-x:auto}
+.vlayer{--sp:max(0px,calc(100 * var(--vh,1vh) - 830px))}
+#top .c1,#loop .c1{left:22%!important;top:118px!important}#top .c2,#loop .c2{right:auto!important;left:49%!important;top:150px!important}#top .c3,#loop .c3{right:auto!important;left:70%!important;top:104px!important}
+#wm{display:none}
+.hrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:24px}
+@media (max-width:820px){.hrow{grid-template-columns:1fr}.hrow>*{text-align:left!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kl{display:inline-block;cursor:default;transition:color .2s,scale .3s cubic-bezier(.3,1.6,.5,1);animation:klw 4s ease-in-out calc(1.4s + var(--i) * 120ms) infinite,klin .9s cubic-bezier(.2,.9,.3,1.3) calc(var(--i) * 60ms) backwards}
+.kl:hover{scale:1.12}
+@keyframes klin{from{opacity:0;translate:0 70%;rotate:14deg}}@keyframes klw{0%,100%{translate:0 0}50%{translate:0 -5%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div class="dots" style="background-color:#F7F6F3;color:#212121;font-family:'Space Grotesk',sans-serif;font-size:18px;line-height:1.5;overflow-x:clip">
+
+<header style="position:fixed;left:0;right:0;top:0;z-index:50;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<div style="flex:1 1 0"><a href="#top" style="display:inline-block;background:#FFFFFF;padding:6px 16px;border-radius:999px;font-family:Syne,sans-serif;font-weight:800;font-size:20px;text-decoration:none">kosmos<span style="color:#95E84B">●</span></a></div>
+<nav style="display:flex;gap:2px;background:#212121;border-radius:999px;padding:4px;box-shadow:0 0 0 1px rgba(247,246,243,.18)">
+<a href="#servicios" style="color:#F7F6F3;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:500;font-size:14px">Servicios</a>
+<a href="#planes" style="color:#F7F6F3;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:500;font-size:14px">Planes</a>
+<a href="#casos" style="color:#F7F6F3;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:500;font-size:14px">Casos de éxito</a>
+</nav>
+<div style="flex:1 1 0;display:flex;justify-content:flex-end;gap:8px">
+<a href="#" style="background:#FFFFFF;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;font-size:14px">EN</a>
+<a href="#contacto" style="background:#95E84B;color:#212121;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px">Iniciar un proyecto</a>
+</div>
+</header>
+
+<div style="position:relative;timeline-scope:--mani">
+
+<div class="vlayer" style="position:fixed;inset:0;z-index:15;pointer-events:none">
+<div class="obj" data-obj="" data-i="0" data-label="Coti · diseño" data-href="#contacto" role="img" aria-label="Coti" style="left:calc(50% - 130px + -490px);top:calc(90px + .45 * var(--sp,0px))"><div class="rot"><div class="spr2"><span class="em">👩🏻</span></div></div><a class="otag" href="mailto:hello@somoskosmos.com">hello@somoskosmos.com</a></div>
+<div class="obj" data-obj="" data-i="1" data-label="caso MareBoats" data-href="#casos" role="img" aria-label="barco" style="left:calc(50% - 130px + -350px);top:calc(90px + .95 * var(--sp,0px))"><div class="rot"><div class="spr2"><span class="em">⛵</span></div></div><a class="otag" href="#casos">Casos</a></div>
+<div class="obj" data-obj="" data-i="2" data-label="cómo trabajamos" data-href="#casos" role="img" aria-label="mate" style="left:calc(50% - 130px + -210px);top:calc(90px + .15 * var(--sp,0px))"><div class="rot"><div class="spr2"><span class="em">🧉</span></div></div><a class="otag" href="#">Nosotros</a></div>
+<div class="obj" data-obj="" data-i="3" data-label="Fede · desarrollo + SEO" data-href="#contacto" role="img" aria-label="Fede" style="left:calc(50% - 130px + -70px);top:calc(90px + .7 * var(--sp,0px))"><div class="rot"><div class="spr2"><span class="em">👱🏻‍♂️</span></div></div><a class="otag" href="#">Instagram</a></div>
+<div class="obj" data-obj="" data-i="4" data-label="ver planes" data-href="#planes" role="img" aria-label="laptop" style="left:calc(50% - 130px + 70px);top:calc(90px + 1 * var(--sp,0px))"><div class="rot"><div class="spr2"><span class="em">💻</span></div></div><a class="otag" href="#planes">Planes</a></div>
+<div class="obj" data-obj="" data-i="5" data-label="la del estudio" data-href="#contacto" role="img" aria-label="perrita" style="left:calc(50% - 130px + 210px);top:calc(90px + .25 * var(--sp,0px))"><div class="rot"><div class="spr2"><span class="em">🐕</span></div></div><a class="otag" href="#">LinkedIn</a></div>
+<div class="obj" data-obj="" data-i="6" data-label="trabajamos remoto" data-href="#contacto" role="img" aria-label="mar" style="left:calc(50% - 130px + 350px);top:calc(90px + .85 * var(--sp,0px))"><div class="rot"><div class="spr2"><span class="em">🌊</span></div></div><a class="otag" href="#servicios">Servicios</a></div>
+<div class="obj" data-obj="" data-i="7" data-label="extras" data-href="#planes" role="img" aria-label="sol" style="left:calc(50% - 130px + 490px);top:calc(90px + 0 * var(--sp,0px))"><div class="rot"><div class="spr2"><span class="em">☀️</span></div></div><a class="otag" href="#contacto">Contacto</a></div>
+</div>
+<div class="badge" aria-hidden="true"></div>
+<section id="top" class="dots" style="position:sticky;top:0;z-index:1;height:max(640px,calc(100 * var(--vh,1vh)));background-color:#F7F6F3">
+<div class="wipe" aria-hidden="true"></div>
+<div class="c1" style="position:absolute;left:28%;top:500px;display:flex;align-items:flex-start;gap:2px;z-index:7" aria-hidden="true">
+<svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 2l15 8-7 2-3 7z" fill="#ED7BF5" stroke="#212121" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+<div style="position:relative;margin-top:16px"><span class="nmc" style="animation-delay:-5s;display:block;background:#ED7BF5;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">Coti</span><span class="chc" style="animation-delay:-5s;position:absolute;left:0;top:0;background:#ED7BF5;color:#212121;font-size:15px;font-weight:500;line-height:1.35;padding:8px 14px;border-radius:4px 18px 18px 18px;white-space:nowrap;box-shadow:0 8px 20px rgba(33,33,33,.12)">sí! y que rebote un poquito 🙌</span></div>
+</div>
+<div class="c2" style="position:absolute;right:28%;top:150px;display:flex;align-items:flex-start;gap:2px;z-index:7" aria-hidden="true">
+<svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 2l15 8-7 2-3 7z" fill="#6BAAF8" stroke="#212121" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+<div style="position:relative;margin-top:16px"><span class="nmc" style="animation-delay:0s;display:block;background:#6BAAF8;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">Fede</span><span class="chc" style="animation-delay:0s;position:absolute;left:0;top:0;background:#6BAAF8;color:#212121;font-size:15px;font-weight:500;line-height:1.35;padding:8px 14px;border-radius:4px 18px 18px 18px;white-space:nowrap;box-shadow:0 8px 20px rgba(33,33,33,.12)">¿subimos el botón arriba?</span></div>
+</div>
+<div class="c3" style="position:absolute;right:9%;top:420px;display:flex;align-items:flex-start;gap:2px;z-index:7" aria-hidden="true">
+<svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 2l15 8-7 2-3 7z" fill="#EF7652" stroke="#212121" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+<div style="position:relative;margin-top:16px"><span class="nmc" style="animation-delay:-10s;display:block;background:#EF7652;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">cliente</span><span class="chc" style="animation-delay:-10s;position:absolute;left:0;top:0;background:#EF7652;color:#212121;font-size:15px;font-weight:500;line-height:1.35;padding:8px 14px;border-radius:4px 18px 18px 18px;white-space:nowrap;box-shadow:0 8px 20px rgba(33,33,33,.12)">¡me encanta! 🔥</span></div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 24px 32px">
+<p style="margin:0 0 24px;font-family:Syne,sans-serif;font-weight:800;font-size:clamp(72px,calc(15 * var(--vw,1vw)),240px);line-height:.85;letter-spacing:-.05em"><span class="sr">Somos Kosmos.</span><span aria-hidden="true"><span style="display:inline-block;white-space:nowrap"><span class="kl" style="--i:0;--kc:#ED7BF5">s</span><span class="kl" style="--i:1;--kc:#6BAAF8">o</span><span class="kl" style="--i:2;--kc:#EF7652">m</span><span class="kl" style="--i:3;--kc:#95E84B">o</span><span class="kl" style="--i:4;--kc:#ED7BF5">s</span></span> <span style="display:inline-block;white-space:nowrap"><span class="kl" style="--i:5;--kc:#6BAAF8">k</span><span class="kl" style="--i:6;--kc:#EF7652">o</span><span class="kl" style="--i:7;--kc:#95E84B">s</span><span class="kl" style="--i:8;--kc:#ED7BF5">m</span><span class="kl" style="--i:9;--kc:#6BAAF8">o</span><span class="kl" style="--i:10;--kc:#EF7652">s</span><span class="kl" style="--i:11;--kc:#95E84B;color:#95E84B;-webkit-text-stroke:2px #212121">.</span></span></span></p>
+<div class="in hrow" style="animation-delay:.6s">
+<h1 class="lbl" style="margin:0;max-width:440px;text-align:left;font-weight:500">Estudio de diseño web, branding y SEO. Tu web, tu marca y tu visibilidad, resueltas por un mismo equipo.</h1>
+<p class="lbl" style="margin:0;text-align:center">scrolleá ↓</p>
+<p class="lbl" style="margin:0;text-align:right">diseño · desarrollo · SEO/GEO</p>
+</div>
+</div>
+</section>
+
+<section class="dots" style="position:relative;z-index:2;background-color:#F7F6F3;color:#212121;padding:22px 0;overflow:hidden;border-top:2px solid #212121;box-shadow:0 -30px 60px rgba(33,33,33,.18)">
+<div class="mq" style="display:flex;gap:56px;width:max-content;white-space:nowrap;font-family:Syne,sans-serif;font-weight:700;font-size:24px">
+<span>Security Alliance</span><span style="color:#95E84B">✦</span><span>The Red Guild</span><span style="color:#ED7BF5">✦</span><span>Nude</span><span style="color:#6BAAF8">✦</span><span>MareBoats</span><span style="color:#EF7652">✦</span><span>Calmo</span><span style="color:#95E84B">✦</span><span>Orbita</span><span style="color:#ED7BF5">✦</span><span>ETHperience</span><span style="color:#6BAAF8">✦</span><span>Pancito</span><span style="color:#EF7652">✦</span>
+<span>Security Alliance</span><span style="color:#95E84B">✦</span><span>The Red Guild</span><span style="color:#ED7BF5">✦</span><span>Nude</span><span style="color:#6BAAF8">✦</span><span>MareBoats</span><span style="color:#EF7652">✦</span><span>Calmo</span><span style="color:#95E84B">✦</span><span>Orbita</span><span style="color:#ED7BF5">✦</span><span>ETHperience</span><span style="color:#6BAAF8">✦</span><span>Pancito</span><span style="color:#EF7652">✦</span>
+</div>
+</section>
+
+<section id="servicios" style="--m:min(calc(0.0694 * var(--vw,1vw)),calc(0.1316 * var(--vh,1vh)));view-timeline-name:--mani;position:relative;z-index:2;background:#212121;color:#F7F6F3;padding:calc(210 * var(--m)) 24px 0">
+<span class="chip" style="position:absolute;left:50%;transform:translateX(-50%);top:max(calc(65 * var(--m)),80px)">manifiesto</span>
+<p class="lbl" style="position:absolute;left:50%;top:calc(max(calc(65 * var(--m)),80px) + 56px);transform:translateX(-50%);width:calc(300 * var(--m));min-width:220px;margin:0;text-align:center;font-weight:700;line-height:1.15;color:#8A8A8A">en Kosmos creemos que<br><span style="color:#F7F6F3">una web tiene que trabajar para tu negocio</span></p>
+<p id="mtext" style="text-wrap:balance;width:calc(1240 * var(--m));max-width:calc(88 * var(--vw,1vw));margin:0 auto;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:calc(100 * var(--m));line-height:1;letter-spacing:-.01em;text-align:center;color:#404040"><span style="display:inline-block"><span class="ch">L</span><span class="ch">a</span></span> <span style="display:inline-block"><span class="ch">I</span><span class="ch">A</span></span> <span style="display:inline-block"><span class="ch">p</span><span class="ch">u</span><span class="ch">e</span><span class="ch">d</span><span class="ch">e</span></span> <span style="display:inline-block"><span class="ch">h</span><span class="ch">a</span><span class="ch">c</span><span class="ch">e</span><span class="ch">r</span></span> <span style="display:inline-block"><span class="ch">u</span><span class="ch">n</span><span class="ch">a</span></span> <span style="display:inline-block"><span class="ch">w</span><span class="ch">e</span><span class="ch">b</span></span> <span style="display:inline-block"><span class="ch">e</span><span class="ch">n</span></span> <span style="display:inline-block"><span class="ch">m</span><span class="ch">i</span><span class="ch">n</span><span class="ch">u</span><span class="ch">t</span><span class="ch">o</span><span class="ch">s</span><span class="ch">,</span></span> <span style="display:inline-block"><span class="ch">p</span><span class="ch">e</span><span class="ch">r</span><span class="ch">o</span></span> <span style="display:inline-block"><span class="ch">n</span><span class="ch">o</span></span> <span style="display:inline-block"><span class="ch">p</span><span class="ch">u</span><span class="ch">e</span><span class="ch">d</span><span class="ch">e</span></span> <span style="display:inline-block"><span class="ch">c</span><span class="ch">o</span><span class="ch">n</span><span class="ch">o</span><span class="ch">c</span><span class="ch">e</span><span class="ch">r</span><span class="ch">t</span><span class="ch">e</span><span class="ch">.</span></span> <span style="display:inline-block"><span class="ch">N</span><span class="ch">o</span><span class="ch">s</span><span class="ch">o</span><span class="ch">t</span><span class="ch">r</span><span class="ch">o</span><span class="ch">s</span></span> <span style="display:inline-block"><span class="ch">l</span><span class="ch">a</span></span> <span style="display:inline-block"><span class="ch">u</span><span class="ch">s</span><span class="ch">a</span><span class="ch">m</span><span class="ch">o</span><span class="ch">s</span></span> <span style="display:inline-block"><span class="ch">c</span><span class="ch">o</span><span class="ch">m</span><span class="ch">o</span></span> <span style="display:inline-block"><span class="ch">h</span><span class="ch">e</span><span class="ch">r</span><span class="ch">r</span><span class="ch">a</span><span class="ch">m</span><span class="ch">i</span><span class="ch">e</span><span class="ch">n</span><span class="ch">t</span><span class="ch">a</span><span class="ch">,</span></span> <span style="display:inline-block"><span class="ch">n</span><span class="ch">u</span><span class="ch">n</span><span class="ch">c</span><span class="ch">a</span></span> <span style="display:inline-block"><span class="ch">c</span><span class="ch">o</span><span class="ch">m</span><span class="ch">o</span></span> <span style="display:inline-block"><span class="ch">a</span><span class="ch">t</span><span class="ch">a</span><span class="ch">j</span><span class="ch">o</span><span class="ch">.</span></span> <span style="display:inline-block"><span class="ch">W</span><span class="ch">e</span><span class="ch">b</span><span class="ch">s</span></span> <span style="display:inline-block"><span class="ch">y</span></span> <span style="display:inline-block"><span class="ch">m</span><span class="ch">a</span><span class="ch">r</span><span class="ch">c</span><span class="ch">a</span><span class="ch">s</span></span> <span style="display:inline-block"><span class="ch">c</span><span class="ch">o</span><span class="ch">n</span></span> <span style="display:inline-block"><span class="ch">c</span><span class="ch">a</span><span class="ch">r</span><span class="ch">á</span><span class="ch">c</span><span class="ch">t</span><span class="ch">e</span><span class="ch">r</span><span class="ch">,</span></span> <span style="display:inline-block;white-space:nowrap"><span style="display:inline-block"><span class="ch" data-c="#95E84B">h</span><span class="ch" data-c="#95E84B">e</span><span class="ch" data-c="#95E84B">c</span><span class="ch" data-c="#95E84B">h</span><span class="ch" data-c="#95E84B">a</span><span class="ch" data-c="#95E84B">s</span></span> <span style="display:inline-block"><span class="ch" data-c="#95E84B">p</span><span class="ch" data-c="#95E84B">o</span><span class="ch" data-c="#95E84B">r</span></span> <span style="display:inline-block"><span class="ch" data-c="#95E84B">p</span><span class="ch" data-c="#95E84B">e</span><span class="ch" data-c="#95E84B">r</span><span class="ch" data-c="#95E84B">s</span><span class="ch" data-c="#95E84B">o</span><span class="ch" data-c="#95E84B">n</span><span class="ch" data-c="#95E84B">a</span><span class="ch" data-c="#95E84B">s</span><span class="ch" data-c="#95E84B">.</span></span></span></p>
+<div style="max-width:1160px;margin:calc(120 * var(--m)) auto 0">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:40px">
+<div class="up" style="border-top:1px solid #444444;padding-top:20px"><p style="margin:0 0 12px;font-weight:700;color:#95E84B">(1) que se entienda</p><p style="margin:0;color:#CFCFCF">Ordenamos qué decir y en qué orden. Quien entra sabe qué hacés y qué hacer después.</p></div>
+<div class="up" style="border-top:1px solid #444444;padding-top:20px"><p style="margin:0 0 12px;font-weight:700;color:#ED7BF5">(2) que tu marca se vea profesional</p><p style="margin:0;color:#CFCFCF">Logo, colores y estilo que la gente reconoce en tu web, en tus redes y en todo lo que mostrás. Si tu marca no está diseñada o todavía no tenés branding, también te ayudamos con eso.</p></div>
+<div class="up" style="border-top:1px solid #444444;padding-top:20px"><p style="margin:0 0 12px;font-weight:700;color:#6BAAF8">(3) que te encuentren</p><p style="margin:0;color:#CFCFCF">Trabajamos el SEO de tu web desde el día uno para que aparezcas en los buscadores cuando alguien busca lo que hacés.</p></div>
+<div class="up" style="border-top:1px solid #444444;padding-top:20px"><p style="margin:0 0 12px;font-weight:700;color:#EF7652">(4) que vuele</p><p style="margin:0;color:#CFCFCF">Sin plantillas: diseñada desde cero para tu negocio. Rápida, se ve perfecta en celular, tablet y compu, y es única.</p></div>
+</div>
+</div>
+</section>
+
+</div>
+
+<section id="planes" style="position:relative;z-index:1;background:#212121;color:#212121">
+<div class="pgT" style="height:194px"></div>
+<div style="height:3000px">
+<div class="pstk" style="position:sticky;top:calc((100 * var(--vh,1vh) - var(--ch) - 56px) / 2);height:calc(var(--ch) + 56px)">
+<p style="position:absolute;left:0;right:0;top:0;margin:0;display:flex;justify-content:center;z-index:5"><span class="chip">planes</span></p>
+<div class="pcard" data-k="0" style="background:#95E84B;z-index:1">
+<div class="pc-l"><div class="pc-top"><span>(1)</span><span>una página</span></div>
+<div class="pc-bot"><h2>Esencial</h2><div class="pc-txt"><p style="margin:0 0 10px;font-weight:700">Para negocios que arrancan o venden una sola cosa.</p><p style="margin:0 0 18px">1 página con scroll · SEO · Analítica · <span class="ph">[X]</span> revisiones · <span class="ph">[X]</span> semanas</p><p style="margin:0 0 18px;font-family:Syne,sans-serif;font-weight:700;font-size:22px">Desde 650 €</p><a href="#contacto">Quiero este plan →</a></div></div></div>
+<div class="pc-m"><div class="pc-bar"><i></i><i></i><i></i></div><div class="mk" aria-hidden="true"><div class="pg"><div class="scr"><div style="padding:14px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="width:46px;height:12px;border-radius:99px;background:#212121"></span><span style="display:flex;gap:6px"><i class="ln" style="width:24px;margin:0"></i><i class="ln" style="width:24px;margin:0"></i><i class="ln" style="width:24px;margin:0"></i></span></div><div class="blk" style="background:#95E84B;padding:18px 14px;margin-top:14px"><span class="ln" style="width:80%;height:16px;background:#212121"></span><span class="ln" style="width:55%;height:16px;background:#212121"></span><span class="ln" style="width:70%;background:rgba(33,33,33,.3)"></span><span class="bt" style="margin-top:8px">Contacto</span></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><span class="blk" style="height:60px;background:#ED7BF5;margin:0"></span><span class="blk" style="height:60px;background:#6BAAF8;margin:0"></span><span class="blk" style="height:60px;background:#EF7652;margin:0"></span></div><span class="ln" style="width:90%;margin-top:14px"></span><span class="ln" style="width:75%"></span><span class="ln" style="width:85%"></span><span class="blk" style="height:110px;background:#6BAAF8"></span><span class="ln" style="width:80%"></span><span class="ln" style="width:60%"></span><div class="blk" style="background:#212121;padding:16px 14px;margin-bottom:0"><span class="ln" style="width:60%;background:#555555"></span><span class="bt" style="background:#95E84B;color:#212121">Escribinos</span></div></div><div style="padding:14px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="width:46px;height:12px;border-radius:99px;background:#212121"></span><span style="display:flex;gap:6px"><i class="ln" style="width:24px;margin:0"></i><i class="ln" style="width:24px;margin:0"></i><i class="ln" style="width:24px;margin:0"></i></span></div><div class="blk" style="background:#95E84B;padding:18px 14px;margin-top:14px"><span class="ln" style="width:80%;height:16px;background:#212121"></span><span class="ln" style="width:55%;height:16px;background:#212121"></span><span class="ln" style="width:70%;background:rgba(33,33,33,.3)"></span><span class="bt" style="margin-top:8px">Contacto</span></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><span class="blk" style="height:60px;background:#ED7BF5;margin:0"></span><span class="blk" style="height:60px;background:#6BAAF8;margin:0"></span><span class="blk" style="height:60px;background:#EF7652;margin:0"></span></div><span class="ln" style="width:90%;margin-top:14px"></span><span class="ln" style="width:75%"></span><span class="ln" style="width:85%"></span><span class="blk" style="height:110px;background:#6BAAF8"></span><span class="ln" style="width:80%"></span><span class="ln" style="width:60%"></span><div class="blk" style="background:#212121;padding:16px 14px;margin-bottom:0"><span class="ln" style="width:60%;background:#555555"></span><span class="bt" style="background:#95E84B;color:#212121">Escribinos</span></div></div></div></div></div></div>
+</div>
+<div class="pcard" data-k="1" style="background:#ED7BF5;z-index:2">
+<div class="pc-l"><div class="pc-top"><span>(2)</span><span>de 4 a 6 páginas · recomendado</span></div>
+<div class="pc-bot"><h2>Completo</h2><div class="pc-txt"><p style="margin:0 0 10px;font-weight:700">Para negocios con varios servicios que quieren aparecer por cada uno.</p><p style="margin:0 0 18px">Una página por servicio · SEO · Analítica + Google Business · <span class="ph">[X]</span> revisiones · <span class="ph">[X]</span> semanas</p><p style="margin:0 0 18px;font-family:Syne,sans-serif;font-weight:700;font-size:22px">Desde <span class="ph">[PRECIO]</span></p><a href="#contacto">Quiero este plan →</a></div></div></div>
+<div class="pc-m"><div class="pc-bar"><i></i><i></i><i></i></div><div class="mk" aria-hidden="true"><div class="pg"><div style="display:flex;gap:4px;padding:10px;border-bottom:1px solid #D6D4CE;flex-wrap:wrap"><span class="tb">Inicio</span><span class="tb" style="animation-delay:-6s">Servicio 1</span><span class="tb" style="animation-delay:-4s">Servicio 2</span><span class="tb" style="animation-delay:-2s">Contacto</span></div><div style="position:absolute;inset:50px 0 0"><div class="pv"><span class="blk" style="height:120px;background:#95E84B;margin-top:0"></span><span class="ln" style="width:85%"></span><span class="ln" style="width:65%"></span><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><span class="blk" style="height:70px;background:#ED7BF5;margin:0"></span><span class="blk" style="height:70px;background:#6BAAF8;margin:0"></span></div></div><div class="pv" style="animation-delay:-6s"><span class="blk" style="height:120px;background:#ED7BF5;margin-top:0"></span><span class="ln" style="width:70%;height:14px;background:#212121"></span><span class="ln" style="width:90%"></span><span class="ln" style="width:80%"></span><span class="ln" style="width:60%"></span><span class="bt" style="margin-top:8px">Consultar</span></div><div class="pv" style="animation-delay:-4s"><span class="blk" style="height:120px;background:#6BAAF8;margin-top:0"></span><span class="ln" style="width:60%;height:14px;background:#212121"></span><span class="ln" style="width:85%"></span><span class="ln" style="width:75%"></span><span class="blk" style="height:60px;background:#EF7652"></span></div><div class="pv" style="animation-delay:-2s"><span class="ln" style="width:55%;height:14px;background:#212121"></span><span class="blk" style="height:34px;background:#FFFFFF;border:1px solid #D6D4CE"></span><span class="blk" style="height:34px;background:#FFFFFF;border:1px solid #D6D4CE"></span><span class="blk" style="height:80px;background:#FFFFFF;border:1px solid #D6D4CE"></span><span class="bt" style="background:#95E84B;color:#212121">Enviar</span></div></div></div></div></div>
+</div>
+<div class="pcard" data-k="2" style="background:#6BAAF8;z-index:3">
+<div class="pc-l"><div class="pc-top"><span>(3)</span><span>tienda, reservas, funciones</span></div>
+<div class="pc-bot"><h2>A medida</h2><div class="pc-txt"><p style="margin:0 0 10px;font-weight:700">Para negocios que venden o gestionan algo desde la web.</p><p style="margin:0 0 18px">UX y arquitectura · Tienda, reservas o integraciones · Varios idiomas · SEO</p><p style="margin:0 0 18px;font-family:Syne,sans-serif;font-weight:700;font-size:22px">Cotizamos por alcance</p><a href="#contacto">Pedir propuesta →</a></div></div></div>
+<div class="pc-m"><div class="pc-bar"><i></i><i></i><i></i></div><div class="mk" aria-hidden="true"><div class="pg" style="padding:14px"><p style="margin:0 0 4px;font-weight:700;font-size:15px">Reservá tu fecha</p><span class="ln" style="width:50%"></span><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px"><span class="cl"></span><span class="cl"></span><span class="cl off"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span><span class="cl off"></span><span class="cl off"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span><span class="cl sel"></span><span class="cl"></span><span class="cl"></span><span class="cl off"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span><span class="cl"></span></div><div style="text-align:center;margin-top:16px"><span class="bt rsv">Reservar</span></div><div class="tst">Reserva confirmada ✓</div><svg class="mcur" width="20" height="22" viewBox="0 0 20 22"><path d="M2 2l15 8-7 2-3 7z" fill="#ED7BF5" stroke="#212121" stroke-width="1.5" stroke-linejoin="round"></path></svg></div></div></div>
+</div>
+<div class="pcard" data-k="3" style="background:#EF7652;z-index:4">
+<div class="pc-l"><div class="pc-top"><span>(+)</span><span>se suma a cualquier plan</span></div>
+<div class="pc-bot"><h2>Plan mensual</h2><div class="pc-txt"><p style="margin:0 0 10px;font-weight:700">SEO y mantenimiento todo el año: contenido, ficha de Google, reseñas y cambios en tu web.</p><p style="margin:0 0 18px">Base desde 300 €/mes · Plus desde 550 €/mes · Informe mensual · Mínimo 6 meses</p><p style="margin:0 0 18px;font-family:Syne,sans-serif;font-weight:700;font-size:22px">Desde 300 €/mes</p><a href="/plan-mensual/">Ver el plan mensual →</a></div></div></div>
+<div class="pc-m"><div class="pc-bar"><i></i><i></i><i></i></div><div class="mk" aria-hidden="true"><div class="pg" style="padding:14px"><p style="margin:0;font-weight:700;font-size:15px">Informe mensual</p><span class="ln" style="width:40%"></span><div style="display:flex;align-items:flex-end;gap:8px;height:55%;margin-top:14px;padding:12px;background:#FFFFFF;border-radius:10px;box-sizing:border-box"><span class="br" style="--h:30%"></span><span class="br" style="--h:38%;animation-delay:.12s"></span><span class="br" style="--h:35%;animation-delay:.24s"></span><span class="br" style="--h:50%;animation-delay:.36s"></span><span class="br" style="--h:58%;animation-delay:.48s"></span><span class="br" style="--h:55%;animation-delay:.6s"></span><span class="br" style="--h:74%;animation-delay:.72s"></span><span class="br" style="--h:92%;animation-delay:.84s;background:#95E84B"></span></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><span style="background:#FFFFFF;border:1px solid #D6D4CE;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:700">Ficha de Google ✓</span><span style="background:#FFFFFF;border:1px solid #D6D4CE;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:700">Web al día ✓</span><span style="background:#FFFFFF;border:1px solid #D6D4CE;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:700">Nuevo artículo ✓</span></div><div class="pop" style="position:absolute;right:14px;top:48px;background:#212121;color:#F7F6F3;font-size:13px;font-weight:700;padding:8px 12px;border-radius:4px 14px 14px 14px"><span style="color:#95E84B">★★★★★</span> nueva reseña</div></div></div></div>
+</div>
+</div></div><div class="pgB" style="height:110px"></div></section>
+
+<section class="hs" style="view-timeline-name:--addons;background:#212121;color:#F7F6F3">
+<div class="hsin" style="padding:84px 0 56px">
+<div style="padding:0 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:56px">
+<div><span class="chip" style="margin-bottom:24px">extras</span><h2 style="margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(40px,calc(5 * var(--vw,1vw)),72px);line-height:.95;letter-spacing:-.04em">Y si te hace falta,<br>lo sumamos.</h2></div>
+<p class="lbl" style="margin:0;max-width:260px;opacity:.7">Extras que se suman a cualquier plan. Seguí scrolleando →</p>
+</div>
+<div class="htrack" style="display:flex;gap:40px;padding:20px 60px 40px;width:max-content">
+<div style="width:1120px;height:560px;flex:none;box-sizing:border-box;background:#95E84B;color:#212121;border-radius:24px;padding:14px;display:flex;gap:14px;transform:rotate(-1deg)">
+<div style="flex:1;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between"><p style="margin:0;font-weight:700;font-size:15px;display:flex;gap:70px"><span>(1)</span><span>branding</span></p><div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px 40px"><h3 style="margin:0;flex:1 1 300px;font-family:Syne,sans-serif;font-weight:700;font-size:76px;line-height:.9;letter-spacing:-.045em">Branding</h3><p style="margin:0;flex:0 1 250px;font-weight:700;line-height:1.3">Para marcas que no se ven igual en todos lados: logo, colores, tipografías y guía de uso.</p></div></div>
+<div style="width:470px;flex:none;border-radius:16px;overflow:hidden;position:relative"><div style="position:absolute;inset:0;background:#F7F6F3;display:flex;align-items:center;justify-content:center" aria-hidden="true"><div class="orb" style="position:absolute;width:300px;height:300px"><span style="position:absolute;left:0;top:0;width:90px;height:90px;border-radius:999px;background:#ED7BF5"></span><span style="position:absolute;right:0;top:40px;width:80px;height:80px;border-radius:20px;background:#6BAAF8"></span><span style="position:absolute;left:100px;bottom:0;width:90px;height:90px;border-radius:999px 999px 0 0;background:#EF7652"></span></div><span class="swap" style="position:relative;width:170px;height:170px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:Syne,sans-serif;font-weight:800;font-size:96px;color:#212121">k</span></div><span style="position:absolute;left:12px;bottom:12px;background:rgba(33,33,33,.7);color:#F7F6F3;font-size:12px;padding:4px 10px;border-radius:999px">placeholder animado · reemplazar por video</span></div>
+</div>
+<div style="width:1120px;height:560px;flex:none;box-sizing:border-box;background:#ED7BF5;color:#212121;border-radius:24px;padding:14px;display:flex;gap:14px;transform:rotate(1deg)">
+<div style="flex:1;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between"><p style="margin:0;font-weight:700;font-size:15px;display:flex;gap:70px"><span>(2)</span><span>redes</span></p><div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px 40px"><h3 style="margin:0;flex:1 1 300px;font-family:Syne,sans-serif;font-weight:700;font-size:76px;line-height:.9;letter-spacing:-.045em">Kit de redes</h3><p style="margin:0;flex:0 1 250px;font-weight:700;line-height:1.3">Para que cuando te busquen, estés: perfil armado y piezas base listas para publicar.</p></div></div>
+<div style="width:470px;flex:none;border-radius:16px;overflow:hidden;position:relative"><div style="position:absolute;inset:0;background:#95E84B;display:flex;justify-content:center;align-items:center" aria-hidden="true"><div style="width:240px;height:470px;border-radius:36px;border:8px solid #212121;background:#F7F6F3;overflow:hidden;translate:0 40px"><div class="vfeed" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px"><span style="height:110px;border-radius:10px;background:#95E84B"></span><span style="height:110px;border-radius:10px;background:#EF7652"></span><span style="height:110px;border-radius:10px;background:#6BAAF8"></span><span style="height:110px;border-radius:10px;background:#212121"></span><span style="height:110px;border-radius:10px;background:#ED7BF5"></span><span style="height:110px;border-radius:10px;background:#212121"></span><span style="height:110px;border-radius:10px;background:#95E84B"></span><span style="height:110px;border-radius:10px;background:#EF7652"></span><span style="height:110px;border-radius:10px;background:#6BAAF8"></span><span style="height:110px;border-radius:10px;background:#212121"></span><span style="height:110px;border-radius:10px;background:#ED7BF5"></span><span style="height:110px;border-radius:10px;background:#212121"></span></div></div><span class="pop" style="position:absolute;right:60px;top:110px;font-size:64px">❤️</span></div><span style="position:absolute;left:12px;bottom:12px;background:rgba(33,33,33,.7);color:#F7F6F3;font-size:12px;padding:4px 10px;border-radius:999px">placeholder animado · reemplazar por video</span></div>
+</div>
+<div style="width:560px;height:560px;flex:none;box-sizing:border-box;background:#EF7652;color:#212121;border-radius:24px;padding:40px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(1.5deg)">
+<p style="margin:0;font-weight:700;font-size:15px">(3) &nbsp; otra cosa</p>
+<h3 style="margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:72px;line-height:.9;letter-spacing:-.045em">¿Necesitás algo más? Contanos.</h3>
+<a href="#contacto" style="align-self:flex-start;background:#212121;color:#F7F6F3;text-decoration:none;padding:16px 24px;border-radius:999px;font-weight:700">Escribinos →</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="casos" style="background:#212121;color:#F7F6F3;padding:98px 24px">
+<div style="max-width:1160px;margin:0 auto">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:64px">
+<div><span class="chip" style="margin-bottom:24px">casos de éxito</span><h2 class="up" style="margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(52px,calc(7 * var(--vw,1vw)),112px);line-height:.88;letter-spacing:-.045em">Resultados,<br>no solo diseño.</h2></div>
+<p class="lbl" style="margin:0;max-width:280px;color:#A8A8A8">Webs que aparecen, se entienden y venden.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:24px">
+<a href="#" class="zoom" style="position:relative;display:block;height:500px;border-radius:28px;background:#6BAAF8;text-decoration:none;color:#212121;overflow:hidden">
+<div class="fl" style="position:absolute;inset:44px 60px 120px;border-radius:14px;background:#FFFFFF;overflow:hidden;transform:rotate(-2deg);box-shadow:0 20px 40px rgba(0,0,0,.22);display:flex;flex-direction:column"><div style="height:26px;flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;background:#F7F6F3"><span style="width:9px;height:9px;border-radius:999px;background:#EF7652"></span><span style="width:9px;height:9px;border-radius:999px;background:#95E84B"></span><span style="width:9px;height:9px;border-radius:999px;background:#6BAAF8"></span></div><img src="/_blob/ad9ae0dba28ff56f82028aac325c1604" alt="Web de MareBoats Hvar" style="flex:1;min-height:0;width:100%;object-fit:cover;object-position:top"></div>
+<div class="pop" style="position:absolute;right:32px;top:28px;display:flex;gap:8px;align-items:flex-start"><span style="width:30px;height:30px;border-radius:999px;background:#95E84B;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">K</span><span style="background:#FFFFFF;border-radius:4px 14px 14px 14px;padding:10px 14px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.18)"><span class="ph">[MÉTRICA]</span></span></div>
+<div style="position:absolute;left:28px;bottom:26px"><p style="margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:36px;letter-spacing:-.03em">MareBoats</p><p class="lbl" style="margin:0">web + SEO</p></div>
+</a>
+<a href="#" class="zoom" style="position:relative;display:block;height:500px;border-radius:28px;background:#ED7BF5;text-decoration:none;color:#212121;overflow:hidden">
+<div class="fl" style="animation-delay:-2s;position:absolute;inset:44px 60px 120px;border-radius:14px;background:#FFFFFF;overflow:hidden;transform:rotate(2deg);box-shadow:0 20px 40px rgba(0,0,0,.22);display:flex;flex-direction:column"><div style="height:26px;flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;background:#F7F6F3"><span style="width:9px;height:9px;border-radius:999px;background:#EF7652"></span><span style="width:9px;height:9px;border-radius:999px;background:#95E84B"></span><span style="width:9px;height:9px;border-radius:999px;background:#6BAAF8"></span></div><img src="/_blob/ff679e67ffaabea344397e4b378512c5" alt="Identidad de Nude" style="flex:1;min-height:0;width:100%;object-fit:cover"></div>
+<div class="pop" style="animation-delay:-3s;position:absolute;left:32px;top:28px;display:flex;gap:8px;align-items:flex-start"><span style="width:30px;height:30px;border-radius:999px;background:#95E84B;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">K</span><span style="background:#FFFFFF;border-radius:4px 14px 14px 14px;padding:10px 14px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.18)"><span class="ph">[MÉTRICA]</span></span></div>
+<div style="position:absolute;left:28px;bottom:26px"><p style="margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:36px;letter-spacing:-.03em">Nude</p><p class="lbl" style="margin:0">rebranding + web</p></div>
+</a>
+</div>
+<p class="lbl" style="margin:96px 0 28px;color:#A8A8A8">más proyectos</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px">
+<a href="#" class="tile up" style="display:block;text-decoration:none;color:#F7F6F3;rotate:-2deg"><div class="fl" style="animation-delay:0s;background:#95E84B;border-radius:22px;padding:12px"><img src="/_blob/239cb7c2b6fa5cc1472680cc276154f5" alt="Identidad de The Red Guild" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px"></div><p style="margin:14px 4px 0;display:flex;justify-content:space-between;gap:8px"><span style="font-family:Syne,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em">The Red Guild</span><span class="lbl" style="color:#A8A8A8">branding + web</span></p></a>
+<a href="#" class="tile up" style="display:block;text-decoration:none;color:#F7F6F3;rotate:1.5deg"><div class="fl" style="animation-delay:-1.5s;background:#ED7BF5;border-radius:22px;padding:12px"><img src="/_blob/10104190e26f61a6bf0bfa2d44d23a02" alt="Identidad de Calmo" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px"></div><p style="margin:14px 4px 0;display:flex;justify-content:space-between;gap:8px"><span style="font-family:Syne,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em">Calmo</span><span class="lbl" style="color:#A8A8A8">branding + web</span></p></a>
+<a href="#" class="tile up" style="display:block;text-decoration:none;color:#F7F6F3;rotate:-1deg"><div class="fl" style="animation-delay:-3s;background:#6BAAF8;border-radius:22px;padding:12px"><img src="/_blob/ee6e1735e0041dddec458a3bcd4dbf82" alt="Identidad de Security Alliance" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px"></div><p style="margin:14px 4px 0;display:flex;justify-content:space-between;gap:8px"><span style="font-family:Syne,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em">Security Alliance</span><span class="lbl" style="color:#A8A8A8">branding</span></p></a>
+<a href="#" class="tile up" style="display:block;text-decoration:none;color:#F7F6F3;rotate:2deg"><div class="fl" style="animation-delay:-2s;background:#EF7652;border-radius:22px;padding:12px"><img src="/_blob/26455c290b577976c67ef80d39053599" alt="Identidad de Órbita" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px"></div><p style="margin:14px 4px 0;display:flex;justify-content:space-between;gap:8px"><span style="font-family:Syne,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em">Órbita</span><span class="lbl" style="color:#A8A8A8">branding</span></p></a>
+</div>
+<a href="#" style="display:inline-block;margin-top:40px;color:#95E84B;font-weight:700;text-decoration:none">Ver todos los proyectos →</a>
+</div>
+</section></div>
+
+
+<section id="nosotros" class="bowl" style="--prev:#212121;--tl:--b2;view-timeline-name:--b2;padding:180px 24px 140px">
+<div style="max-width:1160px;margin:0 auto">
+<p style="margin:0 0 24px"><span class="chip dk">quiénes somos</span></p>
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end">
+<div style="flex:1 1 520px"><h2 class="up" style="margin:0 0 32px;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(40px,calc(5.4 * var(--vw,1vw)),80px);line-height:.95;letter-spacing:-.04em">Un solo equipo para todo lo que tu web necesita.</h2>
+<p style="margin:0;max-width:560px;font-size:18px;line-height:1.5">Fundamos Kosmos para que tu web no quede a medias entre una agencia que diseña, otra que programa y otra que la posiciona. Diseño, experiencia de usuario, desarrollo y SEO trabajan juntos desde el primer día hasta el lanzamiento. Trabajamos de forma remota con negocios de Europa y Latinoamérica.</p></div>
+<div class="zoom" style="flex:0 1 480px;display:flex;justify-content:center">
+<div role="img" aria-label="El equipo de Kosmos reúne diseño, UX/UI, desarrollo, SEO y GEO" style="position:relative;width:min(480px,100%);aspect-ratio:1">
+<div style="position:absolute;inset:9.5%;border-radius:999px;border:2px solid #212121"></div>
+<div class="kring2"><span class="kmoon" style="left:-9px;top:calc(50% - 9px);background:#ED7BF5"></span><span class="kmoon" style="right:-9px;top:calc(50% - 9px);background:#6BAAF8"></span></div>
+<div class="fl" style="position:absolute;left:33%;top:33%;width:34%;aspect-ratio:1;border-radius:999px;background:#95E84B;border:2px solid #212121;box-shadow:6px 6px 0 #212121;display:grid;place-items:center;text-align:center;container-type:inline-size;box-sizing:border-box;overflow:hidden"><span style="font-family:Syne,sans-serif;font-weight:800;font-size:15cqi;line-height:1;letter-spacing:-.03em">kosmos<span style="display:block;font-size:8cqi;font-weight:700;letter-spacing:0;margin-top:4cqi">un equipo</span></span></div>
+<div class="kring">
+<div class="kpt" style="left:50%;top:9.5%"><span style="background:#ED7BF5">Diseño</span></div>
+<div class="kpt" style="left:88.5%;top:37.5%"><span style="background:#6BAAF8">UX/UI</span></div>
+<div class="kpt" style="left:73.8%;top:82.7%"><span style="background:#EF7652">Desarrollo</span></div>
+<div class="kpt" style="left:26.2%;top:82.7%"><span style="background:#95E84B">SEO</span></div>
+<div class="kpt" style="left:11.5%;top:37.5%"><span style="background:#FFFFFF">GEO</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding:0 24px 140px">
+<div style="max-width:1160px;margin:0 auto">
+<p style="margin:0 0 24px"><span class="chip dk">cómo trabajamos</span></p>
+<h2 class="up" style="margin:0 0 64px;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(40px,calc(5.4 * var(--vw,1vw)),80px);line-height:.95;letter-spacing:-.04em;max-width:1000px">Primero que se entienda. Después, que se vea increíble.</h2>
+<ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<li class="rise" style="background:#FFFFFF;border-radius:24px;padding:28px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between"><p class="lbl" style="margin:0;color:#666666">01 · <span class="ph">[X días]</span></p><div><p style="margin:0 0 8px;font-family:Syne,sans-serif;font-weight:700;font-size:30px;letter-spacing:-.03em">Brief</p><p style="margin:0;color:#666666">Entendemos tu negocio y qué tiene que lograr la web.</p></div></li>
+<li class="rise" style="animation-range:entry 10% entry 100%;background:#FFFFFF;border-radius:24px;padding:28px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between"><p class="lbl" style="margin:0;color:#666666">02 · <span class="ph">[X días]</span></p><div><p style="margin:0 0 8px;font-family:Syne,sans-serif;font-weight:700;font-size:30px;letter-spacing:-.03em">Diseño</p><p style="margin:0;color:#666666">Estructura, mensajes y diseño. Lo aprobás antes de seguir.</p></div></li>
+<li class="rise" style="animation-range:entry 20% entry 110%;background:#FFFFFF;border-radius:24px;padding:28px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between"><p class="lbl" style="margin:0;color:#666666">03 · <span class="ph">[X días]</span></p><div><p style="margin:0 0 8px;font-family:Syne,sans-serif;font-weight:700;font-size:30px;letter-spacing:-.03em">Desarrollo</p><p style="margin:0;color:#666666">La construimos a medida, rápida y optimizada.</p></div></li>
+<li class="rise" style="animation-range:entry 30% entry 120%;background:#95E84B;border-radius:24px;padding:28px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between"><p class="lbl" style="margin:0">04 · lanzamiento</p><div><p style="margin:0 0 8px;font-family:Syne,sans-serif;font-weight:700;font-size:30px;letter-spacing:-.03em">Medimos</p><p style="margin:0">Publicamos, instalamos analítica y vemos qué pasa.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section class="bowl" style="--prev:#F7F6F3;--pimg:radial-gradient(#D6D4CE 1.2px,transparent 1.2px);--tl:--b3;view-timeline-name:--b3;background:#ED7BF5;color:#212121;padding:180px 24px 140px">
+<div class="up" style="max-width:1000px;margin:0 auto">
+<p style="margin:0 0 24px;display:flex;align-items:center;gap:16px"><span class="chip dk">testimonios</span><span class="lbl">1 de <span class="ph">[N]</span></span></p>
+<blockquote style="margin:0 0 48px;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(30px,calc(3.8 * var(--vw,1vw)),52px);line-height:1.1;letter-spacing:-.025em"><span class="ph">[Frase de cliente — pedir a MareBoats]</span></blockquote>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<span style="width:48px;height:48px;border-radius:999px;background:#F7F6F3"></span>
+<p style="margin:0;flex:1 1 200px"><span class="ph">[Nombre, cargo, empresa]</span></p>
+<button type="button" aria-label="Anterior" style="width:48px;height:48px;border-radius:999px;border:2px solid #212121;background:transparent;color:#212121;font-size:18px">←</button>
+<button type="button" aria-label="Siguiente" style="width:48px;height:48px;border-radius:999px;border:0;background:#212121;color:#F7F6F3;font-size:18px">→</button>
+</div>
+</div>
+</section>
+
+<section class="bowl" style="--prev:#ED7BF5;--tl:--b4;view-timeline-name:--b4;padding:180px 24px 140px">
+<div style="max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 300px"><span class="chip dk" style="margin-bottom:24px">preguntas</span><h2 class="up" style="margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(40px,calc(5 * var(--vw,1vw)),72px);line-height:.92;letter-spacing:-.04em">Preguntas frecuentes</h2></div>
+<div style="flex:2 1 520px">
+<div class="faq">
+<details open=""><summary>¿Cuánto tarda?</summary><p>Esencial <span class="ph">[X]</span> semanas, Completo <span class="ph">[X]</span> semanas.</p></details>
+<details><summary>¿Cuánto cuesta?</summary><p>Una web arranca en 650 €. El plan mensual, en 300 €/mes. Los proyectos a medida los cotizamos por alcance.</p></details>
+<details><summary>¿Cómo se paga?</summary><p>50% al empezar y 50% a la entrega.</p></details>
+<details><summary>¿La web puede estar en varios idiomas?</summary><p>Sí. Cada idioma extra suma un 25% al precio de la web.</p></details>
+<details><summary>¿Trabajan solo en Argentina?</summary><p>No. Trabajamos de forma remota con negocios de Europa y Latinoamérica.</p></details>
+<details><summary>¿Puedo hacer cambios después?</summary><p>Sí. Con el plan mensual incluimos cambios en tu web todos los meses, así la tenés siempre al día sin tener que tocar nada.</p></details>
+<details><summary>¿Incluye dominio y hosting?</summary><p><span class="ph">[Respuesta a confirmar]</span></p></details>
+<details><summary>¿Qué pasa después del lanzamiento?</summary><p>Podés sumar el plan mensual: mantenemos el contenido, tu ficha de Google, las reseñas y los cambios en la web, con un informe cada mes.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contacto" style="padding:0 24px 24px">
+<div class="zoom" style="background:#95E84B;border-radius:40px;padding:72px 48px;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+<div><span class="chip dk" style="margin-bottom:24px">contacto</span><h2 style="margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(60px,calc(9 * var(--vw,1vw)),150px);line-height:.85;letter-spacing:-.05em">¿Hablamos?</h2></div>
+<div><p style="margin:0 0 8px;font-size:18px">Contanos qué necesitás. Te respondemos en <span class="ph">[X horas]</span>.</p><p class="lbl" style="margin:0 0 16px">Coti &amp; Fede, founders · hello@somoskosmos.com</p><a href="#" style="font-weight:700;text-decoration:underline;text-underline-offset:4px">¿Preferís hablar? Agendá una llamada de 20 min →</a></div>
+</div>
+<form style="flex:1 1 420px;display:flex;flex-direction:column;gap:12px">
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px">Nombre<input type="text" style="font:inherit;font-size:16px;padding:16px;border:0;border-radius:14px;background:#F7F6F3"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px">Email<input type="email" style="font:inherit;font-size:16px;padding:16px;border:0;border-radius:14px;background:#F7F6F3"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px">¿Qué necesitás?<select style="font:inherit;font-size:16px;padding:16px;border:0;border-radius:14px;background:#F7F6F3"><option>Esencial</option><option>Completo</option><option>A medida</option><option>Plan mensual</option><option>No sé todavía</option></select></label>
+<button type="button" style="margin-top:8px;font-family:inherit;font-size:16px;font-weight:700;background:#212121;color:#F7F6F3;border:0;border-radius:999px;padding:20px 28px;cursor:pointer">Iniciar un proyecto →</button>
+</form>
+</div>
+</section>
+
+
+<footer id="pie" class="dots" style="position:relative;z-index:3;box-sizing:border-box;padding:20px 24px 0;background-color:#F7F6F3;color:#212121;text-align:center">
+<p id="wm" aria-label="kosmos" style="margin:0 auto 28px;width:max-content;max-width:100%;overflow:hidden;padding-bottom:.08em;white-space:nowrap;font-family:Syne,sans-serif;font-weight:800;font-size:clamp(80px,calc(15 * var(--vw,1vw)),250px);line-height:.95;letter-spacing:-.04em"><span class="lt" style="animation-range:entry 5% cover 28%,exit 0% exit 45%">k</span><span class="lt" style="animation-range:entry 10% cover 32%,exit 6% exit 52%">o</span><span class="lt" style="animation-range:entry 15% cover 36%,exit 12% exit 59%">s</span><span class="lt" style="animation-range:entry 20% cover 40%,exit 18% exit 66%">m</span><span class="lt" style="animation-range:entry 25% cover 44%,exit 24% exit 73%">o</span><span class="lt" style="animation-range:entry 30% cover 48%,exit 30% exit 80%">s</span><span class="lt" style="animation-range:entry 35% cover 52%,exit 36% exit 87%"><span style="color:#95E84B">.</span></span></p>
+<p style="margin:0;font-size:17px;font-weight:500">Diseño web + SEO para negocios que quieren vender online. <span style="opacity:.6">© 2026 Somos Kosmos</span></p>
+</footer>
+<section id="loop" class="dots" aria-hidden="true" style="position:relative;z-index:1;height:max(640px,calc(100 * var(--vh,1vh)));background-color:#F7F6F3">
+<div class="c1" style="position:absolute;left:28%;top:500px;display:flex;align-items:flex-start;gap:2px;z-index:7" aria-hidden="true">
+<svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 2l15 8-7 2-3 7z" fill="#ED7BF5" stroke="#212121" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+<div style="position:relative;margin-top:16px"><span class="nmc" style="animation-delay:-5s;display:block;background:#ED7BF5;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">Coti</span><span class="chc" style="animation-delay:-5s;position:absolute;left:0;top:0;background:#ED7BF5;color:#212121;font-size:15px;font-weight:500;line-height:1.35;padding:8px 14px;border-radius:4px 18px 18px 18px;white-space:nowrap;box-shadow:0 8px 20px rgba(33,33,33,.12)">sí! y que rebote un poquito 🙌</span></div>
+</div>
+<div class="c2" style="position:absolute;right:28%;top:150px;display:flex;align-items:flex-start;gap:2px;z-index:7" aria-hidden="true">
+<svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 2l15 8-7 2-3 7z" fill="#6BAAF8" stroke="#212121" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+<div style="position:relative;margin-top:16px"><span class="nmc" style="animation-delay:0s;display:block;background:#6BAAF8;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">Fede</span><span class="chc" style="animation-delay:0s;position:absolute;left:0;top:0;background:#6BAAF8;color:#212121;font-size:15px;font-weight:500;line-height:1.35;padding:8px 14px;border-radius:4px 18px 18px 18px;white-space:nowrap;box-shadow:0 8px 20px rgba(33,33,33,.12)">¿subimos el botón arriba?</span></div>
+</div>
+<div class="c3" style="position:absolute;right:9%;top:420px;display:flex;align-items:flex-start;gap:2px;z-index:7" aria-hidden="true">
+<svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 2l15 8-7 2-3 7z" fill="#EF7652" stroke="#212121" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+<div style="position:relative;margin-top:16px"><span class="nmc" style="animation-delay:-10s;display:block;background:#EF7652;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">cliente</span><span class="chc" style="animation-delay:-10s;position:absolute;left:0;top:0;background:#EF7652;color:#212121;font-size:15px;font-weight:500;line-height:1.35;padding:8px 14px;border-radius:4px 18px 18px 18px;white-space:nowrap;box-shadow:0 8px 20px rgba(33,33,33,.12)">¡me encanta! 🔥</span></div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 24px 32px">
+<p style="margin:0 0 24px;font-family:Syne,sans-serif;font-weight:800;font-size:clamp(72px,calc(15 * var(--vw,1vw)),240px);line-height:.85;letter-spacing:-.05em"><span style="display:inline-block;white-space:nowrap"><span class="kl" style="--i:0;--kc:#ED7BF5">s</span><span class="kl" style="--i:1;--kc:#6BAAF8">o</span><span class="kl" style="--i:2;--kc:#EF7652">m</span><span class="kl" style="--i:3;--kc:#95E84B">o</span><span class="kl" style="--i:4;--kc:#ED7BF5">s</span></span> <span style="display:inline-block;white-space:nowrap"><span class="kl" style="--i:5;--kc:#6BAAF8">k</span><span class="kl" style="--i:6;--kc:#EF7652">o</span><span class="kl" style="--i:7;--kc:#95E84B">s</span><span class="kl" style="--i:8;--kc:#ED7BF5">m</span><span class="kl" style="--i:9;--kc:#6BAAF8">o</span><span class="kl" style="--i:10;--kc:#EF7652">s</span><span class="kl" style="--i:11;--kc:#95E84B;color:#95E84B;-webkit-text-stroke:2px #212121">.</span></span></p>
+<div class="hrow">
+<p class="lbl" style="margin:0;max-width:440px;text-align:left;font-weight:500">Estudio de diseño web, branding y SEO. Tu web, tu marca y tu visibilidad, resueltas por un mismo equipo.</p>
+<p class="lbl" style="margin:0;text-align:center">scrolleá ↓</p>
+<p class="lbl" style="margin:0;text-align:right">diseño · desarrollo · SEO/GEO</p>
+</div>
+</div>
+</section>
+<section class="dots" aria-hidden="true" style="position:relative;z-index:2;background-color:#F7F6F3;color:#212121;padding:22px 0;overflow:hidden;border-top:2px solid #212121;box-shadow:0 -30px 60px rgba(33,33,33,.18)">
+<div class="mq" style="display:flex;gap:56px;width:max-content;white-space:nowrap;font-family:Syne,sans-serif;font-weight:700;font-size:24px">
+<span>Security Alliance</span><span style="color:#95E84B">✦</span><span>The Red Guild</span><span style="color:#ED7BF5">✦</span><span>Nude</span><span style="color:#6BAAF8">✦</span><span>MareBoats</span><span style="color:#EF7652">✦</span><span>Calmo</span><span style="color:#95E84B">✦</span><span>Orbita</span><span style="color:#ED7BF5">✦</span><span>ETHperience</span><span style="color:#6BAAF8">✦</span><span>Pancito</span><span style="color:#EF7652">✦</span>
+<span>Security Alliance</span><span style="color:#95E84B">✦</span><span>The Red Guild</span><span style="color:#ED7BF5">✦</span><span>Nude</span><span style="color:#6BAAF8">✦</span><span>MareBoats</span><span style="color:#EF7652">✦</span><span>Calmo</span><span style="color:#95E84B">✦</span><span>Orbita</span><span style="color:#ED7BF5">✦</span><span>ETHperience</span><span style="color:#6BAAF8">✦</span><span>Pancito</span><span style="color:#EF7652">✦</span>
+</div>
+</section>
+<div aria-hidden="true" style="background:#212121;height:440px"></div>
+
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":14000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+componentDidMount() {
+if (typeof window === 'undefined') return;
+const fit=()=>{const w=window.innerWidth, z=w>=1024?w/1440:1, de=document.documentElement; de.style.zoom=String(z); de.style.setProperty('--vw',(w/z/100)+'px'); const hh=window.innerHeight/z; de.style.setProperty('--vh',((hh>1600?900:hh)/100)+'px'); this.z=z;};
+fit(); this.onRes=fit; window.addEventListener('resize',fit);
+const Z=()=>this.z||1;
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const CFG = [
+{d:.56,ax:-.55,ay:.9,spin:-5,rot:-8.2,c:'#ED7BF5',sc:[0.10,0.24],f:{side:-1,ex:.06,ey:.40,ox:-.25,oy:.40,lift:48,shove:20,rl:30,shrink:.26,tb:1.2}},
+{d:1.05,ax:-1,ay:.55,spin:-4,rot:-4.8,c:'#6BAAF8',sc:[0.24,0.84],f:{side:-1,ex:.06,ey:.85,ox:-.25,oy:.85,lift:42,shove:26,rl:30,shrink:.26,tb:1.05}},
+{d:.72,ax:.35,ay:-1.15,spin:7,rot:12,c:'#95E84B',sc:[0.07,0.58],f:{side:-1,ex:.12,ey:.63,ox:-.25,oy:.63,lift:56,shove:18,rl:30,shrink:.26,tb:1.14}},
+{d:.38,ax:.75,ay:-.45,spin:3,rot:-6.1,c:'#6BAAF8',sc:[0.55,0.86],f:{side:-1,ex:.12,ey:.17,ox:-.25,oy:.17,lift:48,shove:20,rl:30,shrink:.26,tb:1.34}},
+{d:.64,ax:1.1,ay:.35,spin:5,rot:8.5,c:'#ED7BF5',sc:[0.88,0.74],f:{side:1,ex:.94,ey:.85,ox:1.25,oy:.85,lift:44,shove:24,rl:30,shrink:.26,tb:1.2}},
+{d:1.18,ax:-.3,ay:1.2,spin:-9,rot:-11.3,c:'#EF7652',sc:[0.93,0.34],f:{side:1,ex:.88,ey:.63,ox:1.25,oy:.63,lift:40,shove:22,rl:30,shrink:.26,tb:1.1}},
+{d:.48,ax:-.8,ay:.38,spin:-3,rot:6.4,c:'#6BAAF8',sc:[0.74,0.16],f:{side:1,ex:.94,ey:.40,ox:1.25,oy:.40,lift:68,shove:18,rl:30,shrink:.26,tb:1.58}},
+{d:.92,ax:1,ay:-.25,spin:-8,rot:-16,c:'#95E84B',sc:[0.42,0.14],f:{side:1,ex:.88,ey:.17,ox:1.25,oy:.17,lift:60,shove:20,rl:30,shrink:.26,tb:1.5}}];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const easeInOut=t=>.5>t?2*t*t:1-Math.pow(-2*t+2,2)/2, easeOutCubic=t=>1-Math.pow(1-t,3);
+const els=[...document.querySelectorAll('[data-obj]')];
+const items=els.map((el,i)=>Object.assign({el,i,x:0,y:0,vx:0,vy:0,rz:0,vrz:0,fl:0,sx:0,sy:0,ss:1,idle:1,phase:i*.8,spring:.06,damping:.86,mass:1},CFG[i]));
+items.forEach(it=>{it.el.querySelector('.rot').style.transform='rotate('+it.rot+'deg)'; it.tag=0; it.tagEl=it.el.querySelector('.otag'); if(it.tagEl){it.tagEl.addEventListener('click',ev=>{ev.stopPropagation();});}});
+let words=[...document.querySelectorAll('#servicios .ch')]; let litN=-1; const loopEl=document.getElementById('loop'), pie=document.getElementById('pie'), wm=document.getElementById('wm'), logo=document.querySelector('header a[href="#top"]'); const pcs=[...document.querySelectorAll('.pcard')], plSec=document.getElementById('planes');
+const wipe=document.querySelector('.wipe'), badge=document.querySelector('.badge'), mani=document.getElementById('servicios');
+const P={x:0,y:0,vx:0,vy:0,cx:-999,cy:-999,active:false};
+const bd={x:0,y:0,s:.65,ts:.65,o:0,to:0,r:0};
+let hovered=null, sHero=1, last=performance.now(), prog=0;
+this.onMove=e=>{const nx=e.clientX/innerWidth*2-1, ny=e.clientY/innerHeight*2-1; P.vx=nx-P.x; P.vy=ny-P.y; P.x=nx; P.y=ny; P.cx=e.clientX/Z(); P.cy=e.clientY/Z(); P.active=true;};
+this.onLeave=()=>{P.active=false;};
+this.onWheel=e=>{if(performance.now()<Math.max(this.lockU||0,this.lockE||0))return; if(0>e.deltaY&&2>=window.scrollY){const lp=document.getElementById('loop'); if(lp){window.scrollTo({top:lp.getBoundingClientRect().top+window.scrollY-1,behavior:'instant'});}}};
+window.addEventListener('wheel',this.onWheel,{passive:true});
+this.lockU=0; this.lockE=0;
+this.onLock=e=>{const n=performance.now(); if(n<this.lockU||n<this.lockE){if(e.cancelable)e.preventDefault();}};
+window.addEventListener('wheel',this.onLock,{passive:false}); window.addEventListener('touchmove',this.onLock,{passive:false});
+this.onKey=e=>{if((e.key==='ArrowUp'||e.key==='PageUp')&&2>=window.scrollY){this.onWheel({deltaY:-1});}};
+window.addEventListener('keydown',this.onKey);
+let ty0=0; this.onTs=e=>{ty0=e.touches[0].clientY;}; this.onTm=e=>{if(e.touches[0].clientY-ty0>8){this.onWheel({deltaY:-1});}}; window.addEventListener('touchstart',this.onTs,{passive:true}); window.addEventListener('touchmove',this.onTm,{passive:true});
+window.addEventListener('pointermove',this.onMove,{passive:true});
+document.documentElement.addEventListener('pointerleave',this.onLeave);
+items.forEach(it=>{
+it.el.addEventListener('pointerenter',()=>{hovered=it;it.el.classList.add('is-h');badge.textContent=it.el.dataset.label;bd.ts=1;bd.to=1;
+if(.12>prog){const r=it.el.getBoundingClientRect();wipe.classList.remove('off');wipe.style.setProperty('--wc',it.c);wipe.style.setProperty('--wx',((r.left+r.width/2)/Z())+'px');wipe.style.setProperty('--wy',((r.top+r.height/2)/Z())+'px');wipe.classList.remove('on');void wipe.offsetWidth;wipe.classList.add('on');}});
+it.el.addEventListener('pointerleave',()=>{if(hovered===it)hovered=null;it.el.classList.remove('is-h');bd.ts=.65;bd.to=0;wipe.classList.add('off');setTimeout(()=>{if(!hovered)wipe.classList.remove('on');},320);});
+it.el.addEventListener('click',()=>{const t=document.querySelector(it.el.dataset.href);if(t)t.scrollIntoView({behavior:'smooth'});});
+});
+const step=t=>{
+const delta=clamp((t-last)/16.67,.2,3); last=t; const sec=t/1000;
+const vw=innerWidth/Z(), vh=Math.min(innerHeight/Z(),1100), vhr=Math.min(innerHeight,1100);
+if(mani){const r=mani.getBoundingClientRect();prog=clamp((vhr-r.top)/Math.max(1,r.height+vhr*.24),0,1);}
+const mtx=document.getElementById('mtext'); if(mtx&&(!words.length||!words[0].isConnected||!mtx.contains(words[0]))){words=[...mtx.querySelectorAll('.ch')]; litN=-1;} if(mtx){const tr=mtx.getBoundingClientRect(); const n=Math.round(words.length*clamp((innerHeight*.62-tr.top)/Math.max(1,tr.height),0,1)); if(n!==litN){words.forEach((w,k)=>{w.style.color=k>=n?'':(w.dataset.c||'#F7F6F3');}); litN=n;}}
+let fp=prog;
+let foot=false,kk=0,loopT=0; if(pie){foot=innerHeight-40>document.getElementById('contacto').getBoundingClientRect().bottom; if(foot){fp=0; if(loopEl){loopT=loopEl.getBoundingClientRect().top; kk=1;}}}
+if(plSec){const pr=plSec.getBoundingClientRect(), sr=plSec.querySelector('.pstk').getBoundingClientRect(), minO=plSec.querySelector('.pgT').getBoundingClientRect().height, maxO=pr.height-plSec.querySelector('.pgB').getBoundingClientRect().height-sr.height; const tt=clamp((sr.top-pr.top-minO)/Math.max(1,maxO-minO),0,1)*(pcs.length-1); const ein=x=>1-Math.pow(1-x,3); pcs.forEach((c,k)=>{const pin=k?ein(clamp(tt-(k-1),0,1)):1; const cov=clamp(tt-k,0,1); const dir=k%2?1:-1; const out=(1-pin)*dir; const sc=1-.045*cov; c.style.transform='translate(calc(-50% + '+(out*112).toFixed(3)+' * var(--vw,1vw)), calc(-50% + '+(Math.abs(out)*80).toFixed(1)+'px)) rotate('+(out*9).toFixed(3)+'deg) scale('+sc.toFixed(4)+')'; c.style.filter=cov>.001?'brightness('+(1-.28*cov).toFixed(3)+')':'';});}
+ if(loopEl){const lt=loopEl.getBoundingClientRect().top, nw=performance.now(), sy=window.scrollY, dn=sy>=(this.lastY||0); this.lastY=sy; if(0>=lt){window.scrollTo({top:0,behavior:'instant'}); this.lastY=0; this.lockU=nw+900; this.lockE=0; words=[...document.querySelectorAll('#mtext .ch')]; words.forEach(w=>{w.style.color='';}); litN=0;} else if(dn&&innerHeight*.25>lt){window.scrollBy({top:Math.max(1.5,lt*.1),behavior:'instant'}); this.lastY=window.scrollY;}} prog=fp; if(prog>.05&&wipe.classList.contains('on')&&!wipe.classList.contains('off')){wipe.classList.add('off'); setTimeout(()=>{wipe.classList.remove('on');},320);}
+let litT=1e9, litB=1e9; if(mtx){const r2=mtx.getBoundingClientRect(); litT=r2.top; litB=r2.bottom;} const H=innerHeight, line=H*.62;
+const pre=clamp((line-litT+H*.5)/(H*.5),0,1);
+const pressure=easeInOut(clamp((fp-.02)/.28,0,1)), sideBase=easeInOut(Math.max(clamp((fp-.11)/.63,0,1),pre)), exitT=easeOutCubic(clamp((H*.7-(plSec?plSec.getBoundingClientRect().top:1e9))/(H*.4),0,1)), readL=easeOutCubic(clamp((fp-.22)/.18,0,1));
+sHero+=(clamp(1-fp/.08,0,1)-sHero)*.14*delta;
+for(const it of items){
+const f=it.f, bx=it.el.offsetLeft+130, by=it.el.offsetTop+130;
+const side=clamp(sideBase*f.tb,0,1);
+const lx=bx+f.side*f.shove*pressure, ly=by-f.lift*pressure;
+const tx=lerp(lx,vw*f.ex,side), ty=lerp(ly,vh*f.ey,side);
+const fx=lerp(tx,vw*f.ox,exitT), fy=lerp(ty,vh*f.oy,exitT)-f.rl*readL*(1-exitT*.35);
+const ds=(1-exitT*.8)*(.15+side*.85);
+const dx=Math.sin(t/760+it.phase+fp*6.4)*(4+it.d*2.2)*ds, dy=Math.cos(t/930+it.phase*.9+fp*4.8)*(2.4+it.d*1.6)*ds;
+let tsx=fx-bx+dx, tsy=fy-by+dy, tss=1-pressure*.012-side*f.shrink*.72-exitT*f.shrink*.28;
+if(foot){const lt=Math.max(loopT/Z(),0), park=Math.max(lt+220,vh-120)+(by-280)*.25, cy=Math.min(by+lt,park), parked=by+lt>park; tsx=Math.sin(t/700+it.phase)*(parked?8:0); tsy=cy-by+Math.cos(t/820+it.phase)*(parked?6:0); tss=parked?.8:1;}
+const sm=foot?.16:.075; it.sx+=(tsx-it.sx)*sm*delta; it.sy+=(tsy-it.sy)*sm*delta; it.ss+=(tss-it.ss)*.07*delta;
+}
+for(const it of items){
+const active=P.active&&.3>prog, strength=13*it.d;
+const orbit=active?Math.sin(sec*(.75+it.d*.18)+it.phase):0, drift=active?Math.cos(sec*(.62+it.d*.12)+it.phase):0;
+let rx=0, ry=0; const cx=it.el.offsetLeft+130+it.x+it.sx, cy=it.el.offsetTop+130+it.y+it.sy;
+for(const o of items){if(o===it)continue;const ox=o.el.offsetLeft+130+o.x+o.sx, oy=o.el.offsetTop+130+o.y+o.sy;const ddx=cx-ox, ddy=cy-oy, dist=Math.hypot(ddx,ddy)||1, lim=(130*it.ss+130*o.ss)*.62;if(lim>dist){const fo=((lim-dist)/lim)**2;rx+=ddx/dist*fo*1.8;ry+=ddy/dist*fo*1.8;}}
+if(active){const ddx=cx-P.cx, ddy=cy-P.cy, dist=Math.hypot(ddx,ddy)||1; const fo=clamp(1-dist/320,0,1)**1.75; rx+=ddx/dist*fo*18*it.d; ry+=ddy/dist*fo*18*it.d;}
+const tX=active?P.x*strength*it.ax+orbit*it.d*1.6+P.vx*it.ay*38+rx:rx;
+const tY=active?P.y*strength*it.ay+drift*it.d*2-P.vy*it.ax*38+ry:ry;
+it.vx=(it.vx+(tX-it.x)*it.spring/it.mass)*it.damping; it.vy=(it.vy+(tY-it.y)*it.spring/it.mass)*it.damping;
+it.x+=it.vx*delta; it.y+=it.vy*delta;
+const rT=(P.x-P.y)*it.spin*.42*(active?1:0)+(it.vx-it.vy)*.045+P.vx*it.spin*1.8;
+it.vrz=(it.vrz+(rT-it.rz)*.035)*.84; it.rz+=it.vrz*delta;
+it.fl+=((active?Math.sin(sec*1.3+it.phase)*it.d*1.1:0)-it.fl)*.08;
+it.idle+=((active?0:1)-it.idle)*.06*delta;
+const m=it.idle*sHero, reach=Math.max(it.d,.8);
+const ix=Math.sin(sec*(.9+it.d*.2)+it.phase)*9*reach*m, iy=Math.cos(sec*(.82+it.d*.16)+it.phase)*11*reach*m, irz=Math.sin(sec*.7+it.phase)*it.spin*.32*m;
+const st=it.el.style;
+st.setProperty('--tx',(it.x+ix).toFixed(2)+'px'); st.setProperty('--ty',(it.y+iy).toFixed(2)+'px');
+st.setProperty('--sx',it.sx.toFixed(2)+'px'); st.setProperty('--sy',it.sy.toFixed(2)+'px');
+st.setProperty('--ss',it.ss.toFixed(4)); st.setProperty('--rz',(it.rz+irz).toFixed(3)+'deg'); st.setProperty('--fl',it.fl.toFixed(2)+'px'); const tgT=(foot?1-kk*1.5:0); it.tag+=(clamp(tgT,0,1)-it.tag)*.12*delta; st.setProperty('--tag',it.tag.toFixed(3)); if(it.tagEl){it.tagEl.style.pointerEvents=it.tag>.5?'auto':'none';}
+}
+P.vx*=.9; P.vy*=.9;
+bd.x+=(P.cx+18-bd.x)*.18*delta; bd.y+=(P.cy+22-bd.y)*.18*delta; bd.s+=(bd.ts-bd.s)*.16*delta; bd.o+=(bd.to-bd.o)*.2*delta; bd.r+=((P.vx*120)-bd.r)*.1*delta;
+badge.style.transform='translate3d('+bd.x.toFixed(1)+'px,'+bd.y.toFixed(1)+'px,0) scale('+bd.s.toFixed(3)+') rotate('+clamp(bd.r,-12,12).toFixed(2)+'deg)'; badge.style.opacity=bd.o.toFixed(3);
+};
+const tick=t=>{try{step(t);}catch(err){if(!this.__e){this.__e=1;console.warn('kosmos anim',err);}} this.raf=requestAnimationFrame(tick);};
+this.raf=requestAnimationFrame(tick);
+}
+componentWillUnmount() {
+cancelAnimationFrame(this.raf);
+window.removeEventListener('resize',this.onRes);
+window.removeEventListener('pointermove',this.onMove);
+window.removeEventListener('wheel',this.onWheel); window.removeEventListener('wheel',this.onLock); window.removeEventListener('touchmove',this.onLock); window.removeEventListener('keydown',this.onKey); window.removeEventListener('touchstart',this.onTs); window.removeEventListener('touchmove',this.onTm);
+document.documentElement.removeEventListener('pointerleave',this.onLeave);
+}
+}
+</script>
+</body>
+</html>
