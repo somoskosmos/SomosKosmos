@@ -158,7 +158,7 @@
 /* Fila de abajo: H1 · scrolleá · etiquetas */
 .h4 .hrow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px; }
 .h4 .hrow p, .h4 .hrow h1 { margin: 0; }
-.h4 .hero-h1 { max-width: 440px; font-weight: 500; line-height: 1.5; letter-spacing: 0; text-align: left; }
+.h4 .hero-h1 { max-width: 440px; font-family: var(--font-body), 'Space Grotesk', sans-serif; font-weight: 500; line-height: 1.5; letter-spacing: 0; text-align: left; }
 .h4 .hr-c { text-align: center; }
 .h4 .hr-r { text-align: right; }
 @media (max-width: 820px) {
@@ -490,7 +490,7 @@
 .h4 .step, .h4 .step * { line-height: normal; }
 .h4 .step .lbl { margin: 0; color: #666; }
 .h4 .step h3 { margin: 0 0 8px; font-family: var(--font-display), 'Syne', sans-serif; font-size: 30px; letter-spacing: -.03em; line-height: 1.5; }
-.h4 .step p:last-child { margin: 0; color: #666; }
+.h4 .step p:last-child { margin: 0; color: #666; font-size: 16px; }
 .h4 .step.last { background: var(--green); }
 .h4 .step.last .lbl, .h4 .step.last p:last-child { color: var(--ink); }
 @media (max-width: 767px) {
@@ -518,7 +518,7 @@
 .h4 .faq summary .ic { font-size: 24px; font-weight: 400; }
 .h4 .faq summary .ic::before { content: '+'; }
 .h4 .faq details[open] summary .ic::before { content: '−'; }
-.h4 .faq details p { margin: 8px 0 0; color: #666; max-width: 620px; }
+.h4 .faq details p { margin: 8px 0 0; color: #666; max-width: 620px; font-size: 16px; }
 @media (max-width: 767px) {
   .h4 .faq { padding: 140px 20px 96px; }
   .h4 .faq-r { flex-basis: 100%; }
