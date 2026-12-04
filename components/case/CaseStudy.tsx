@@ -65,7 +65,8 @@ export function CaseStudy({ project, text, locale }: { project: ProjectCase; tex
       <main>
         <section className="cs-hero">
           <span className="chip cs-chip cs-up">{text.kind}</span>
-          <h1 className="cs-up" style={{ animationDelay: '.08s' }}>{name}</h1>
+          {/* --len = letras de la palabra más larga: el tamaño baja si no entra en el ancho (ej. "MareBoats" a 360 px) */}
+          <h1 className="cs-up" style={{ animationDelay: '.08s', '--len': Math.max(...name.split(' ').map((w) => w.length)) } as React.CSSProperties}>{name}</h1>
           <p className="cs-in2 cs-up" style={{ animationDelay: '.16s' }}>{text.lead}</p>
           {project.externalUrl ? (
             <a className="cs-visit cs-up" style={{ animationDelay: '.24s' }} href={project.externalUrl} target="_blank" rel="noopener noreferrer" data-event="case_visit">

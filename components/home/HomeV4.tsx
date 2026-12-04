@@ -262,7 +262,7 @@ export function HomeV4({ c }: { c: HomeContent }) {
                     <h3>{p.name}</h3>
                     <div className="pc-txt">
                       <p className="pc-lead">{p.lead}</p>
-                      <p>{p.details.join(' · ')}</p>
+                      <p>{p.details.join(' · ').replace(/ €/g, '\u00a0€')}</p>
                       {/* A medida no tiene precio: "Cotizamos por alcance" se ve aunque showPrices sea false */}
                       {showPrices || !p.priced ? <p className="pc-price">{p.price}</p> : null}
                       {/* Todos los CTA (también "Ver el plan mensual →") llevan al formulario con el plan elegido */}
