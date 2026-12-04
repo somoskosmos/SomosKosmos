@@ -122,7 +122,7 @@ Herramientas fuera del build: `seo/home-v5.1/qa-tools/` (Playwright 1.65: Chromi
 ### Keywords y copy (sobre el HTML construido)
 | Página | `kw_coverage.py` | `copy_lint.py` |
 |---|---|---|
-| `/` | 80 % (3 exactas + 1 parcial de 5; antes del descarte), principal en title ✓, H1 ✗, 100 primeras palabras ✗ → **⛔** por la principal fuera del H1 | 94/100, INFLESZ 74.9 ✅ |
+| `/` | 100 % (3 exactas + 1 parcial de 4, con `posicionamiento en google y en ia` descartada; 80 % antes del descarte), principal en title ✓, H1 ✗, 100 primeras palabras ✗ → **⛔** por la principal fuera del H1 | 94/100, INFLESZ 74.9 ✅ |
 | `/en/` | 100 % (4/4), principal en title ✓, H1 ✗ → **⛔** por la principal fuera del H1 | 98/100, Flesch 75.3 ✅ |
 | `/project/` · `/project/nude/` · `/en/project/nude/` | — | 97 · 97 · 92 ✅ (legibilidad EN 39.6: texto del sitio anterior, sin reescribir) |
 El H1 es el texto que fijó Fede para la v5.1 y no lleva la principal: el ⛔ queda justificado y no se tocó el H1.
