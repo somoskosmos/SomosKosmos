@@ -1,0 +1,86 @@
+# CLAUDE.md — somoskosmos.com
+
+Sitio del estudio Somos Kosmos. Next.js 14 (App Router) + TypeScript + Tailwind, export estático
+(`out/`), publicado en GitHub Pages con cada push a `main`. Detalles de build y estructura: `README.md`.
+
+Trabajan dos personas, cada una con su Claude:
+
+- **Fede** (cofundador): SEO, código e infraestructura. Dueño de los archivos SEO.
+- **Coti** (cofundadora, diseño UX/UI, no técnica): cambia la estética del sitio. Habla en español
+  rioplatense y no sabe de código: explicale todo en términos visuales, sin jerga.
+
+## Reglas para cualquier sesión
+
+1. **Nunca push a `main`, nunca force push, nunca mergear sin que la persona lo pida.** Todo cambio va
+   en una rama nueva y termina en un PR contra `main`.
+2. **Nada se publica sin PR.** Mergear un PR a `main` = publicarlo en somoskosmos.com (~3 min).
+3. Antes de abrir el PR: `npm ci` (si hace falta) y `npm run build` sin errores.
+4. Antes de abrir el PR, correr la guardia SEO local (ver abajo) y arreglar lo que marque.
+5. Mobile-first. Respetar `prefers-reduced-motion`. Sin JS la página se tiene que ver completa.
+
+## Modo diseño (los pedidos de Coti)
+
+Si el pedido empieza con **MODO DISEÑO**, o viene de Coti, o es un cambio de estética:
+
+### Qué podés tocar libremente
+- `components/**` (salvo los tres de la lista protegida), incluidos `*.css` de componentes
+- `app/globals.css`, `tailwind.config.ts`, `postcss.config.js`
+- `lib/motion/**` (animaciones)
+- Imágenes y videos en `public/` (no los `.html`)
+- `design/**` (exports de Claude Design)
+
+### Qué NO podés tocar (archivos SEO protegidos, los revisa Fede)
+La lista exacta está en `.github/CODEOWNERS`. En resumen: `app/**` salvo `globals.css` (metadata,
+schema, FAQ), `content/**` (textos, títulos, H1, meta), `lib/**` salvo `lib/motion/`,
+`components/JsonLd.tsx`, `components/case/casePage.tsx`, `components/case/CasesWallPage.tsx`,
+`public/**/*.html`, `public/CNAME`, `robots`, `sitemap`, `manifest.json`, `next.config.mjs`,
+`package*.json`, `scripts/`, `seo/`, `.github/`, `.claude/`, este `CLAUDE.md`.
+
+Si el pedido de Coti **solo se puede hacer tocando uno de esos archivos** (por ejemplo, cambiar un
+texto o un título):
+- Hacelo igual, pero en un PR aparte y avisale en una línea: "Este cambio toca textos o SEO, así que
+  lo tiene que aprobar Fede antes de publicarse. Ya le quedó el pedido en el PR."
+- Nunca cambies title, meta description, canonical, hreflang, JSON-LD, sitemap ni robots en modo diseño.
+
+### Lo que no se puede romper aunque sea "solo estética"
+- **Exactamente un `<h1>` por página, con el mismo texto.** Si cambiás un título visual, cambiá el
+  estilo, no la etiqueta. Un título decorativo nuevo va en `<p>`, `<span>` o `<h2>`, nunca en `<h1>`.
+- Todo `<img>` lleva `alt` (descriptivo; `alt=""` solo si es decorativa).
+- No ocultar texto con `display:none` para "limpiar" el diseño si ese texto está en el HTML por SEO
+  (el hero repetido del loop de scroll ya va oculto a propósito: no tocarlo).
+- No borrar páginas ni cambiar rutas.
+- Paleta de marca: crema `#F7F6F3`, texto `#212121`, verde `#95E84B`, rosa `#ED7BF5`, azul `#6BAAF8`,
+  naranja `#EF7652`. Tipografías: Syne (títulos) y Space Grotesk (texto). Si Coti pide otra cosa, se hace.
+
+### Flujo
+1. Rama nueva: `coti/<tema-corto>` (ej. `coti/botones-redondeados`).
+2. Hacé el cambio. Si Coti mandó una captura o un export de Claude Design, comparalo lado a lado.
+3. `npm run build` y guardia SEO local:
+   ```bash
+   git fetch origin main --depth=1 && git worktree add -f /tmp/kosmos-main FETCH_HEAD
+   (cd /tmp/kosmos-main && npm ci --silent && npm run build --silent)
+   node scripts/seo-guard.mjs snapshot /tmp/kosmos-main/out /tmp/base.json
+   npm run build --silent
+   node scripts/seo-guard.mjs snapshot out /tmp/pr.json
+   node scripts/seo-guard.mjs compare /tmp/base.json /tmp/pr.json
+   ```
+   Si marca ❌, arreglalo antes de seguir.
+4. Commit en español, claro ("Botones con esquinas redondeadas en toda la home"), push de la rama y PR
+   contra `main` con un resumen visual de qué cambió (qué se ve distinto, en qué páginas).
+5. Respondele a Coti con **tres cosas, nada más**:
+   - Qué cambiaste, en una o dos frases visuales.
+   - El link del PR. La vista previa aparece como comentario de Cloudflare Pages en el PR a los ~2 min.
+   - Si puede publicarlo sola ("Cuando los checks estén en verde y te guste la vista previa, apretá
+     **Merge pull request** en el link y se publica") o si necesita a Fede ("Este toca SEO: lo aprueba Fede").
+6. Si Coti pide ajustes sobre el mismo cambio, seguí en la misma rama y el mismo PR.
+
+## Guardia SEO en CI
+
+`.github/workflows/seo-guard.yml` corre en cada PR:
+- **seo-guard**: compara el HTML exportado del PR contra el de `main` página por página. Falla si
+  aparece un problema nuevo (sin title/description/canonical, ≠1 H1, imagen sin alt, JSON-LD roto,
+  noindex, página borrada) o si un PR que no toca archivos SEO cambió title, description, H1, schema,
+  canonical, hreflang, sitemap o robots.
+- **lighthouse**: SEO ≥ 95 bloquea; accesibilidad y performance avisan (`lighthouserc.json`).
+
+`main` exige que pasen los dos checks y, si el PR toca algo de `.github/CODEOWNERS`, la aprobación de Fede.
