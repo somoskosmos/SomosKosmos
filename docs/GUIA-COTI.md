@@ -38,7 +38,7 @@ Un pedido por vez. Si querés tres cosas distintas, mejor tres prompts.
 ### 2. Abrí el link que te da Claude
 
 Es la página del cambio en GitHub (un "PR"). En 2 o 3 minutos aparecen ahí:
-- Un comentario de **Cloudflare Pages** con un link de **vista previa**: abrilo y mirá el sitio con tu
+- Un comentario de **Cloudflare** con un link de **vista previa**: abrilo y mirá el sitio con tu
   cambio, en la compu y en el celu. Todavía no está publicado; es solo para vos.
 - Unos tildes: ✅ verdes = todo bien. ❌ rojo = el cambio rompió algo de SEO sin querer (por ejemplo,
   un título). No te preocupes: volvé a Claude y escribile `arreglá lo que marcó la guardia SEO`.

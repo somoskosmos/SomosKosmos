@@ -69,7 +69,7 @@ texto o un título):
    contra `main` con un resumen visual de qué cambió (qué se ve distinto, en qué páginas).
 5. Respondele a Coti con **tres cosas, nada más**:
    - Qué cambiaste, en una o dos frases visuales.
-   - El link del PR. La vista previa aparece como comentario de Cloudflare Pages en el PR a los ~2 min.
+   - El link del PR. La vista previa aparece como comentario de Cloudflare en el PR a los ~2 min.
    - Si puede publicarlo sola ("Cuando los checks estén en verde y te guste la vista previa, apretá
      **Merge pull request** en el link y se publica") o si necesita a Fede ("Este toca SEO: lo aprueba Fede").
 6. Si Coti pide ajustes sobre el mismo cambio, seguí en la misma rama y el mismo PR.
