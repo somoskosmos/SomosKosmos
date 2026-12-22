@@ -14,3 +14,11 @@ Pendiente:
 - Color de acento (Coti).
 - Tipografía definitiva (hoy Geist provisoria).
 - Revisión de Coti en el celular.
+
+## 2026-12-22 · Rediseño visual de la home (pedido de Coti)
+- Lenguaje editorial: fondo claro, títulos condensados en mayúsculas, todo lo demás en mono.
+- La historia pasa a una grilla oscura de celdas con caracteres que titilan; los píxeles ocupan celdas y el texto va en
+  ventanas negras. KOSMOS con letras de píxel dibujadas a mano (5 × 7).
+- Nuevas piezas: hero con título gigante, lista de servicios con resaltado al pasar, franja de texto que corre,
+  proyectos en blanco y negro con color al pasar, "nosotros" con relleno palabra por palabra, pie con "¿Empezamos?" gigante.
+- Fuentes: Barlow Condensed + DM Mono (se van Geist y Geist Mono).

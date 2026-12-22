@@ -28,6 +28,9 @@ export interface KosmosHomeContent {
   locale: Locale;
   meta: { title: string; description: string; ogTitle: string; ogDescription: string };
   header: { h1: string; cta: string; ctaShort: string; switchLang: string; switchAria: string; homeAria: string };
+  hero: { lines: string[]; intro: string; meta: string[]; bar: [string, string, string] };
+  marquee: string;
+  process: { label: string; steps: { label: string; title: string; text: string }[] };
   scrollHint: string;
   /** texto accesible de la escena del wordmark (la palabra se dibuja con píxeles) */
   wordmarkSr: string;
@@ -35,9 +38,9 @@ export interface KosmosHomeContent {
   closing: { statement: string; cta: string; call: string };
   services: { label: string; h2: string; items: KosmosService[] };
   work: { label: string; h2: string; items: CaseItem[]; all: string; allHref: string };
-  about: { label: string; h2: string; text: string };
+  about: { label: string; h2: string; text: string; more: string };
   contact: { label: string; h2: string; text: string; cta: string; call: string; emailPrefix: string };
-  footer: { services: string; work: string; privacy: string; build: string };
+  footer: { nav: string; talk: string; top: string; services: string; work: string; privacy: string; build: string };
   ids: { story: string; services: string; plans: string; work: string; about: string; contact: string };
 }
 
@@ -60,6 +63,14 @@ const ES: KosmosHomeContent = {
     switchAria: 'EN, English version',
     homeAria: 'Somos Kosmos, inicio',
   },
+  hero: {
+    lines: ['Estudio de', 'branding y webs'],
+    intro: 'Convertimos ideas sueltas en marcas y webs que trabajan para tu negocio.',
+    meta: ['Estudio independiente', 'Remoto · Europa y Latinoamérica'],
+    bar: ['Bajá para ver ↓', 'Del caos a Kosmos', 'Branding · Web · SEO'],
+  },
+  marquee: 'Tu web tiene que trabajar para tu negocio',
+  process: { label: 'Cómo trabajamos', steps: HOME.es.process.steps },
   scrollHint: 'Bajá',
   wordmarkSr: 'Kosmos',
   scenes: [
@@ -142,7 +153,7 @@ const ES: KosmosHomeContent = {
     all: 'Ver todos los proyectos',
     allHref: pathFor('es', ['project']),
   },
-  about: { label: 'Sobre nosotros', h2: HOME.es.about.h2, text: HOME.es.about.text },
+  about: { label: 'Sobre nosotros', h2: HOME.es.about.h2, text: HOME.es.about.text, more: 'Iniciar un proyecto' },
   contact: {
     label: 'Contacto',
     h2: '¿Empezamos?',
@@ -151,7 +162,7 @@ const ES: KosmosHomeContent = {
     call: 'Agendar una llamada de 20 min',
     emailPrefix: 'O escribinos a',
   },
-  footer: { services: 'Servicios', work: 'Proyectos', privacy: 'Privacidad', build: 'versión' },
+  footer: { nav: 'Navegar', talk: 'Hablemos', top: 'Volver arriba', services: 'Servicios', work: 'Proyectos', privacy: 'Privacidad', build: 'versión' },
   ids: { story: 'historia', services: 'servicios', plans: 'planes', work: 'casos', about: 'nosotros', contact: 'contacto' },
 };
 
@@ -172,6 +183,14 @@ const EN: KosmosHomeContent = {
     switchAria: 'ES, versión en español',
     homeAria: 'Somos Kosmos, home',
   },
+  hero: {
+    lines: ['Branding &', 'web studio'],
+    intro: 'We turn scattered ideas into brands and websites that work for your business.',
+    meta: ['Independent studio', 'Remote · Europe and Latin America'],
+    bar: ['Scroll to explore ↓', 'From chaos to Kosmos', 'Branding · Web · SEO'],
+  },
+  marquee: 'Your website should work for your business',
+  process: { label: 'How we work', steps: HOME.en.process.steps },
   scrollHint: 'Scroll',
   wordmarkSr: 'Kosmos',
   scenes: [
@@ -254,7 +273,7 @@ const EN: KosmosHomeContent = {
     all: 'See all projects',
     allHref: pathFor('en', ['project']),
   },
-  about: { label: 'About', h2: HOME.en.about.h2, text: HOME.en.about.text },
+  about: { label: 'About', h2: HOME.en.about.h2, text: HOME.en.about.text, more: 'Start a project' },
   contact: {
     label: 'Contact',
     h2: 'Shall we start?',
@@ -263,7 +282,7 @@ const EN: KosmosHomeContent = {
     call: 'Book a 20-min call',
     emailPrefix: 'Or email us at',
   },
-  footer: { services: 'Services', work: 'Work', privacy: 'Privacy', build: 'build' },
+  footer: { nav: 'Navigate', talk: "Let's talk", top: 'Back to top', services: 'Services', work: 'Work', privacy: 'Privacy', build: 'build' },
   ids: { story: 'story', services: 'services', plans: 'plans', work: 'work', about: 'about', contact: 'contact' },
 };
 

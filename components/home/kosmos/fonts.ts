@@ -1,19 +1,21 @@
 import localFont from 'next/font/local';
 
-// Geist y Geist Mono (Vercel, licencia SIL OFL 1.1: fonts/OFL.txt). Provisorias hasta que Coti elija la definitiva.
-// display 'optional': la primera visita en una conexión lenta puede quedarse con la de respaldo, pero el texto
-// se pinta enseguida y no salta; Geist Mono (detalles chicos) no se precarga.
-export const kosmosSans = localFont({
-  src: './fonts/Geist-Variable.woff2',
-  variable: '--font-geist-sans',
-  weight: '100 900',
+// Barlow Condensed (títulos, en mayúsculas) + DM Mono (todo lo demás). Licencia SIL OFL 1.1: fonts/OFL.txt.
+// display 'optional': el texto se pinta enseguida y no salta al cargar la fuente (mejor LCP en mobile).
+export const kosmosDisplay = localFont({
+  src: [
+    { path: './fonts/barlow-condensed-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/barlow-condensed-latin-600-normal.woff2', weight: '600', style: 'normal' },
+  ],
+  variable: '--ks-display',
   display: 'optional',
 });
 
 export const kosmosMono = localFont({
-  src: './fonts/GeistMono-Variable.woff2',
-  variable: '--font-geist-mono',
-  weight: '100 900',
+  src: [
+    { path: './fonts/dm-mono-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/dm-mono-latin-500-normal.woff2', weight: '500', style: 'normal' },
+  ],
+  variable: '--ks-mono',
   display: 'optional',
-  preload: false,
 });
