@@ -112,7 +112,8 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 .ks-t { text-shadow: 0 0 22px rgba(14, 14, 14, 0.95), 0 0 6px rgba(14, 14, 14, 0.9); }
 .ks-t-r { left: auto !important; right: calc(var(--u) * 6); top: 34vh !important; }
 .ks-t-l { top: 28vh !important; }
-.ks-t-c0 { left: calc(50% - var(--u) * 32) !important; width: calc(var(--u) * 64) !important; top: calc(50% + var(--u) * 2) !important; align-items: center; text-align: center; }
+/* 01: centrado en ancho y alto */
+.ks-t-c0 { left: calc(50% - var(--u) * 32) !important; width: calc(var(--u) * 64) !important; top: 0 !important; bottom: 0; height: max-content; margin: auto 0; align-items: center; text-align: center; }
 .ks-t-under { left: calc(50% - var(--u) * 32) !important; width: calc(var(--u) * 64) !important; top: var(--wt, 60vh) !important; align-items: center; text-align: center; gap: 18px; }
 .ks-t-col { display: flex; flex-direction: column; align-items: inherit; gap: 18px; }
 .ks-t-under .ks-body { max-width: 52ch; }
@@ -247,7 +248,7 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   .ks-bar > :nth-child(2) { display: none; }
   .ks-field { left: calc(var(--u) * 2); right: calc(var(--u) * 2); top: calc(var(--hdr) + var(--cell) * 2); bottom: auto; height: 36vh; height: 36svh; }
   .ks-story.is-3d .ks-t { left: calc(var(--u) * 2.5) !important; right: calc(var(--u) * 2.5) !important; width: auto !important; top: auto !important; bottom: calc(var(--u) * 7); gap: 12px; }
-  .ks-t-c0 { align-items: flex-start; text-align: left; }
+  .ks-story.is-3d .ks-t-c0 { top: 0 !important; bottom: 0; left: calc(var(--u) * 5) !important; right: calc(var(--u) * 5) !important; align-items: center; text-align: center; }
   .ks-t-under { align-items: flex-start; text-align: left; gap: 12px; }
   .ks-t-col { gap: 12px; }
   .ks-lead-xl.ks-lead-xl { font-size: 40px; }
@@ -281,3 +282,6 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   .ks-marquee-track { animation: none; }
   .ks-case-img img, .ks-fill .w, .ks-svc a, .ks-hdr { transition: none; }
 }
+
+/* títulos partidos en líneas (una frase por línea) */
+.ks-ln { display: block; }

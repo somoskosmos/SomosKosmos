@@ -29,7 +29,7 @@ check "H1 ES en el HTML" bash -c "grep -o '<h1[^>]*>.*</h1>' $ES | grep -q 'Estu
 check "H1 EN en el HTML" bash -c "grep -o '<h1[^>]*>.*</h1>' $EN | grep -q 'web studio'"
 check "6 escenas ES" bash -c "[ \$(grep -o 'data-scene=\"[0-5]\"' $ES | sort -u | wc -l) -eq 6 ]"
 check "copy escena 02 en el HTML (ES)" grep -q 'Todo empieza con una idea.' "$ES"
-check "copy escena 04 en el HTML (EN)" grep -q 'From ideas to a system. From chaos to Kosmos.' "$EN"
+check "copy escena 04 en el HTML (EN), en dos líneas" bash -c "grep -q 'From ideas to a system.' $EN && grep -q 'From chaos to Kosmos.' $EN"
 check "cierre ES" grep -q 'Tu web tiene que trabajar para tu negocio.' "$ES"
 check "CTA a /brief/" grep -q 'href="/brief/"' "$ES"
 check "secciones servicios/casos/nosotros/contacto ES" bash -c "grep -q 'id=\"servicios\"' $ES && grep -q 'id=\"casos\"' $ES && grep -q 'id=\"nosotros\"' $ES && grep -q 'id=\"contacto\"' $ES"

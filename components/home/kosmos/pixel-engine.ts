@@ -322,18 +322,19 @@ export function buildScenes(layout: Layout): Scenes {
   const L0: Pt[] = [];
   if (layout.title) {
     const t = layout.title;
-    const m = small ? 2 : 3;
-    const H = small ? 2 : 3;
+    const m = small ? 2 : 4;
+    const H = 2;
     const x0 = Math.floor(t.x / cell) - m, x1 = Math.ceil((t.x + t.w) / cell) + m;
     const y0 = Math.floor(t.y / cell) - m, y1 = Math.ceil((t.y + t.h) / cell) + m;
+    // marco fino y quieto, como la selección de Figma
     for (let x = x0; x <= x1; x++) { L0.push({ c: x, r: y0, a: DASH }, { c: x, r: y1, a: DASH }); }
     for (let y = y0 + 1; y < y1; y++) { L0.push({ c: x0, r: y, a: DASH }, { c: x1, r: y, a: DASH }); }
     for (const [hx, hy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]] as const) {
-      for (let dy = 0; dy < H; dy++) for (let dx = 0; dx < H; dx++) L0.push({ c: hx - Math.floor(H / 2) + dx, r: hy - Math.floor(H / 2) + dy, a: 1 });
+      for (let dy = 0; dy < H; dy++) for (let dx = 0; dx < H; dx++) L0.push({ c: hx - Math.floor(H / 2) + dx, r: hy - Math.floor(H / 2) + dy, a: 0.85 });
     }
     const mid = Math.round((x0 + x1) / 2);
     const top = y0 - (small ? 9 : 14);
-    for (let y = top + 3; y < y0; y++) if ((y - top) % 2 === 0) L0.push({ c: mid, r: y, a: 0.6 });
+    for (let y = top + 3; y < y0; y++) L0.push({ c: mid, r: y, a: DASH });
     for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 3; dx++) L0.push({ c: mid - 1 + dx, r: top + dy, a: 1 });
   } else {
     L0.push({ c: Math.floor(cols / 2), r: Math.floor(rows / 2) - (small ? 10 : 6), a: 1 });
@@ -479,8 +480,9 @@ export function drawFrame(
           a *= 1 - 0.45 * Math.pow(0.5 + 0.5 * Math.sin(T * 0.002 + ph * 9.3), 6);
         } else if (k === 0) {
           // el marco punteado "camina" (como una selección activa); lo demás respira
-          if (L.a[i] === DASH) a = o.fade * (((c + r + Math.floor(T / 110)) % 5) < 3 ? 0.9 : 0);
-          else a *= 0.72 + 0.28 * Math.sin(T * 0.003);
+          // el marco queda quieto y tenue; solo el píxel de la idea respira
+          if (L.a[i] === DASH) a = o.fade * 0.32;
+          else if (L.a[i]! > 0.9) a *= 0.72 + 0.28 * Math.sin(T * 0.003);
         }
         else if (k === 2) a *= 0.7 + 0.6 * Math.pow(Math.max(0, Math.sin(T * 0.0032 - (c + r) * 0.32)), 10);
         else if (k === 3) a *= 0.78 + 0.22 * Math.sin(T * 0.0024 - c * 0.22);

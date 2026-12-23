@@ -98,7 +98,7 @@ export function initStage(story: HTMLElement): Cleanup {
     const blockTop = (vh - (wordH + 5 * u + textH)) / 2;
     return [
       { x: vw * 0.03, y: hdr + u, w: vw * 0.94, h: vh - hdr - 3 * u },
-      { x: vw * 0.04, y: vh * 0.15, w: vw * 0.48, h: vh * 0.72 },
+      { x: -vw * 0.02, y: -vh * 0.04, w: vw * 0.56, h: vh * 1.08 }, // la red sale al corte arriba, abajo y a la izquierda
       { x: vw * 0.11, y: Math.max(hdr + u, blockTop), w: vw * 0.78, h: wordH },
       { x: vw * 0.5, y: vh * 0.17, w: vw * 0.42, h: vh * 0.66 },
       { x: vw * 0.56, y: vh * 0.2, w: vw * 0.32, h: vh * 0.58 },

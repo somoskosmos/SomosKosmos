@@ -146,7 +146,9 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
                 <div className="ks-t-col">
                   <p className="ks-num"><Square />{identity!.num} / 05</p>
                   <p className="sr-only">{c.wordmarkSr}</p>
-                  <h2 className="ks-lead">{identity!.title}</h2>
+                  <h2 className="ks-lead">
+                    {(identity!.title ?? '').split(/(?<=\.)\s+/).map((l) => <span key={l} className="ks-ln">{l} </span>)}
+                  </h2>
                 </div>
                 <div className="ks-t-col ks-t-col-b">
                   {identity!.lines.map((l) => <p key={l} className="ks-body">{l}</p>)}
