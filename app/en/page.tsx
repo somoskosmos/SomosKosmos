@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
-import { HomeV4 } from '@/components/home/HomeV4';
+import { HomeKosmos } from '@/components/home/kosmos/HomeKosmos';
 import { JsonLd } from '@/components/JsonLd';
-import { breadcrumbSchema, faqSchema } from '@/lib/schema';
+import { breadcrumbSchema } from '@/lib/schema';
 import { absoluteUrl, pathFor, hreflangFor } from '@/lib/urls';
 import { SITE } from '@/lib/site';
-import { HOME } from '@/content/home';
+import { KOSMOS_HOME } from '@/content/home-kosmos';
 
 const LOCALE = 'en' as const;
 const PATH: string[] = [];
 const CANONICAL = pathFor(LOCALE, PATH);
-const C = HOME[LOCALE];
+const C = KOSMOS_HOME[LOCALE];
 
 export const metadata: Metadata = {
   title: { absolute: C.meta.title },
@@ -32,8 +32,7 @@ export default function HomeEN() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: 'Somos Kosmos', path: CANONICAL }])} />
-      <JsonLd data={faqSchema(C.faq.items, 'en')} />
-      <HomeV4 c={C} />
+      <HomeKosmos c={C} />
     </>
   );
 }

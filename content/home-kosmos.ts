@@ -1,0 +1,290 @@
+import type { Locale } from '@/lib/site';
+import { SITE } from '@/lib/site';
+import { pathFor } from '@/lib/urls';
+import { showPrices } from '@/content/plans';
+import { HOME, type CaseItem } from '@/content/home';
+
+// Textos de la home "Del caos a Kosmos" (scrollytelling, dic 2026). Prompt y decisiones:
+// claude/01-prompt-home-scrollytelling.md del proyecto Kosmos en claude.ai.
+// Copy de las escenas: Coti. Casos y "sobre nosotros": se reutilizan los textos aprobados de content/home.ts.
+// Reglas de copy: no mencionar "hecha en código", IA, ni que las webs se preparan para Google o las IAs.
+
+export interface StoryScene {
+  /** número que se ve en la escena (mono) */
+  num: string;
+  title?: string;
+  lines: string[];
+}
+
+export interface KosmosService {
+  num: string;
+  title: string;
+  text: string;
+  price: string | null;
+  href: string;
+}
+
+export interface KosmosHomeContent {
+  locale: Locale;
+  meta: { title: string; description: string; ogTitle: string; ogDescription: string };
+  header: { h1: string; cta: string; ctaShort: string; switchLang: string; switchAria: string; homeAria: string };
+  hero: { lines: string[]; intro: string; meta: string[]; bar: [string, string, string] };
+  marquee: string;
+  process: { label: string; steps: { label: string; title: string; text: string }[] };
+  scrollHint: string;
+  /** texto accesible de la escena del wordmark (la palabra se dibuja con píxeles) */
+  wordmarkSr: string;
+  scenes: StoryScene[];
+  closing: { statement: string; cta: string; call: string };
+  services: { label: string; h2: string; items: KosmosService[] };
+  work: { label: string; h2: string; items: CaseItem[]; all: string; allHref: string };
+  about: { label: string; h2: string; text: string; more: string };
+  contact: { label: string; h2: string; text: string; cta: string; call: string; emailPrefix: string };
+  footer: { nav: string; talk: string; top: string; services: string; work: string; privacy: string; build: string };
+  ids: { story: string; services: string; plans: string; work: string; about: string; contact: string };
+}
+
+const price = (p: string) => (showPrices ? p : null);
+
+const ES: KosmosHomeContent = {
+  locale: 'es',
+  meta: {
+    title: 'Estudio de branding y diseño web — Somos Kosmos',
+    description:
+      'Somos Kosmos, estudio independiente de estrategia, branding y diseño web. Convertimos ideas sueltas en marcas y webs que trabajan para tu negocio. Webs desde 650 €.',
+    ogTitle: 'Somos Kosmos — Del caos a Kosmos',
+    ogDescription: 'Estudio independiente de estrategia, branding y diseño web. Tu web tiene que trabajar para tu negocio.',
+  },
+  header: {
+    h1: 'Estudio de branding y webs',
+    cta: 'Iniciar un proyecto',
+    ctaShort: 'Iniciar proyecto',
+    switchLang: 'EN',
+    switchAria: 'EN, English version',
+    homeAria: 'Somos Kosmos, inicio',
+  },
+  hero: {
+    lines: ['Estudio de', 'branding y webs'],
+    intro: 'Convertimos ideas sueltas en marcas y webs que trabajan para tu negocio.',
+    meta: ['Estudio independiente', 'Remoto · Europa y Latinoamérica'],
+    bar: ['Bajá para ver ↓', 'Del caos a Kosmos', 'Branding · Web · SEO'],
+  },
+  marquee: 'Tu web tiene que trabajar para tu negocio',
+  process: { label: 'Cómo trabajamos', steps: HOME.es.process.steps },
+  scrollHint: 'Bajá',
+  wordmarkSr: 'Kosmos',
+  scenes: [
+    { num: '01', lines: [] },
+    {
+      num: '02',
+      lines: [
+        'Todo empieza con una idea.',
+        'Después llegan las preguntas, las posibilidades, los objetivos y las decisiones.',
+        'Muchas piezas. Poco orden. Sin una dirección clara.',
+      ],
+    },
+    {
+      num: '03',
+      lines: [
+        'El desafío no es tener más piezas. Es encontrar cómo conectarlas.',
+        'En Kosmos transformamos ideas dispersas en una dirección clara, con estrategia, prioridades y objetivos definidos.',
+      ],
+    },
+    {
+      num: '04',
+      title: 'De las ideas a un sistema. Del caos a Kosmos.',
+      lines: [
+        'Somos un estudio independiente de estrategia, branding y desarrollo web.',
+        'Creamos marcas y experiencias digitales que conectan identidad, diseño y tecnología.',
+      ],
+    },
+    {
+      num: '05',
+      title: 'Pero una marca no termina en su identidad.',
+      lines: [
+        'Diseñamos y desarrollamos sitios web pensados para mucho más que verse bien: comunicar, conectar con las personas correctas y generar oportunidades.',
+        'Con estrategia, diseño y desarrollo, hacemos que tu presencia digital trabaje para tu negocio.',
+      ],
+    },
+  ],
+  closing: {
+    statement: 'Tu web tiene que trabajar para tu negocio.',
+    cta: 'Iniciar un proyecto',
+    call: 'Agendar una llamada de 20 min',
+  },
+  services: {
+    label: 'Servicios',
+    h2: 'Lo que hacemos',
+    items: [
+      {
+        num: '01',
+        title: 'Diseño y desarrollo web',
+        text: 'UX/UI, diseño y desarrollo de sitios rápidos, responsive y hechos a medida, sin plantillas.',
+        price: price('Desde 650 €'),
+        href: pathFor('es', ['services', 'websites']),
+      },
+      {
+        num: '02',
+        title: 'SEO y plan mensual',
+        text: 'Posicionamiento, contenido, ficha de Google, mantenimiento y cambios en tu web todo el año.',
+        price: price('Desde 300 €/mes'),
+        href: `${pathFor('es', ['services', 'websites'])}#pricing`,
+      },
+      {
+        num: '03',
+        title: 'Estrategia y branding',
+        text: 'Posicionamiento, identidad visual y sistemas de comunicación.',
+        price: 'Cotizamos por alcance',
+        href: pathFor('es', ['services', 'branding']),
+      },
+      {
+        num: '04',
+        title: 'Contenido y automatizaciones',
+        text: 'Piezas para redes y flujos que te ahorran tiempo, como respuestas automáticas.',
+        price: 'Cotizamos por alcance',
+        href: pathFor('es', ['services', 'systems-automation']),
+      },
+    ],
+  },
+  work: {
+    label: 'Trabajo seleccionado',
+    h2: 'Proyectos',
+    items: [...HOME.es.cases.featured, ...HOME.es.cases.more],
+    all: 'Ver todos los proyectos',
+    allHref: pathFor('es', ['project']),
+  },
+  about: { label: 'Sobre nosotros', h2: HOME.es.about.h2, text: HOME.es.about.text, more: 'Iniciar un proyecto' },
+  contact: {
+    label: 'Contacto',
+    h2: '¿Empezamos?',
+    text: 'Contanos qué necesitás y te respondemos con una propuesta.',
+    cta: 'Iniciar un proyecto',
+    call: 'Agendar una llamada de 20 min',
+    emailPrefix: 'O escribinos a',
+  },
+  footer: { nav: 'Navegar', talk: 'Hablemos', top: 'Volver arriba', services: 'Servicios', work: 'Proyectos', privacy: 'Privacidad', build: 'versión' },
+  ids: { story: 'historia', services: 'servicios', plans: 'planes', work: 'casos', about: 'nosotros', contact: 'contacto' },
+};
+
+const EN: KosmosHomeContent = {
+  locale: 'en',
+  meta: {
+    title: 'Branding & web design studio — Somos Kosmos',
+    description:
+      'Somos Kosmos is an independent studio for strategy, branding and web design. We turn scattered ideas into brands and websites that work for your business. Websites from €650.',
+    ogTitle: 'Somos Kosmos — From chaos to Kosmos',
+    ogDescription: 'Independent studio for strategy, branding and web design. Your website should work for your business.',
+  },
+  header: {
+    h1: 'Branding & web studio',
+    cta: 'Start a project',
+    ctaShort: 'Start a project',
+    switchLang: 'ES',
+    switchAria: 'ES, versión en español',
+    homeAria: 'Somos Kosmos, home',
+  },
+  hero: {
+    lines: ['Branding &', 'web studio'],
+    intro: 'We turn scattered ideas into brands and websites that work for your business.',
+    meta: ['Independent studio', 'Remote · Europe and Latin America'],
+    bar: ['Scroll to explore ↓', 'From chaos to Kosmos', 'Branding · Web · SEO'],
+  },
+  marquee: 'Your website should work for your business',
+  process: { label: 'How we work', steps: HOME.en.process.steps },
+  scrollHint: 'Scroll',
+  wordmarkSr: 'Kosmos',
+  scenes: [
+    { num: '01', lines: [] },
+    {
+      num: '02',
+      lines: [
+        'Everything starts with an idea.',
+        'Then come the questions, possibilities, goals and decisions.',
+        'Many moving pieces. Little structure. No clear direction.',
+      ],
+    },
+    {
+      num: '03',
+      lines: [
+        "The challenge isn't having more pieces. It's knowing how to connect them.",
+        'At Kosmos, we turn scattered ideas into a clear direction through strategy, priorities and defined goals.',
+      ],
+    },
+    {
+      num: '04',
+      title: 'From ideas to a system. From chaos to Kosmos.',
+      lines: [
+        'We are an independent studio focused on strategy, branding and web development.',
+        'We build brands and digital experiences that bring identity, design and technology together.',
+      ],
+    },
+    {
+      num: '05',
+      title: "But a brand doesn't end with its identity.",
+      lines: [
+        'We design and develop websites built to do more than look good: communicate, connect with the right people and create opportunities.',
+        'Through strategy, design and development, we make your digital presence work for your business.',
+      ],
+    },
+  ],
+  closing: {
+    statement: 'Your website should work for your business.',
+    cta: 'Start a project',
+    call: 'Book a 20-min call',
+  },
+  services: {
+    label: 'Services',
+    h2: 'What we do',
+    items: [
+      {
+        num: '01',
+        title: 'Web design & development',
+        text: 'UX/UI, design and development of fast, responsive, made-to-measure websites. No templates.',
+        price: price('From €650'),
+        href: pathFor('en', ['services', 'websites']),
+      },
+      {
+        num: '02',
+        title: 'SEO & monthly plan',
+        text: 'Search visibility, content, your Google profile, upkeep and changes to your website all year round.',
+        price: price('From €300/month'),
+        href: `${pathFor('en', ['services', 'websites'])}#pricing`,
+      },
+      {
+        num: '03',
+        title: 'Strategy & branding',
+        text: 'Positioning, visual identity and communication systems.',
+        price: 'Quoted by scope',
+        href: pathFor('en', ['services', 'branding']),
+      },
+      {
+        num: '04',
+        title: 'Content & automation',
+        text: 'Social media pieces and workflows that save you time, such as automatic replies.',
+        price: 'Quoted by scope',
+        href: pathFor('en', ['services', 'systems-automation']),
+      },
+    ],
+  },
+  work: {
+    label: 'Selected work',
+    h2: 'Projects',
+    items: [...HOME.en.cases.featured, ...HOME.en.cases.more],
+    all: 'See all projects',
+    allHref: pathFor('en', ['project']),
+  },
+  about: { label: 'About', h2: HOME.en.about.h2, text: HOME.en.about.text, more: 'Start a project' },
+  contact: {
+    label: 'Contact',
+    h2: 'Shall we start?',
+    text: "Tell us what you need and we'll get back to you with a proposal.",
+    cta: 'Start a project',
+    call: 'Book a 20-min call',
+    emailPrefix: 'Or email us at',
+  },
+  footer: { nav: 'Navigate', talk: "Let's talk", top: 'Back to top', services: 'Services', work: 'Work', privacy: 'Privacy', build: 'build' },
+  ids: { story: 'story', services: 'services', plans: 'plans', work: 'work', about: 'about', contact: 'contact' },
+};
+
+export const KOSMOS_HOME: Record<Locale, KosmosHomeContent> = { es: ES, en: EN };
+export const KOSMOS_EMAIL = SITE.email;

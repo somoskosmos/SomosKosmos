@@ -1,0 +1,31 @@
+# Progreso
+
+## 2026-12-22 · Home "Del caos a Kosmos" (rama kosmos/home-scrollytelling)
+Prompt: `01-prompt-home-scrollytelling.md` (proyecto Kosmos en claude.ai).
+
+Hecho:
+- Nueva home ES y EN: header propio (H1 "Estudio de branding y webs" + "Iniciar un proyecto" siempre visibles),
+  historia en 5 escenas con píxeles cuadrados en canvas, cierre con CTA, servicios (4), proyectos, nosotros, contacto, pie.
+- Sistema de píxeles: `components/home/kosmos/pixel-engine.ts` (estados: origen, caos, conexiones, KOSMOS, sistema/web).
+- `scripts/verify.sh`, `CLAUDE.md`, build-id visible en el pie de la home.
+- Home anterior (HomeV4) queda en el repo sin uso.
+
+Pendiente:
+- Color de acento (Coti).
+- Tipografía definitiva (hoy Geist provisoria).
+- Revisión de Coti en el celular.
+
+## 2026-12-22 · Rediseño visual de la home (pedido de Coti)
+- Lenguaje editorial: fondo claro, títulos condensados en mayúsculas, todo lo demás en mono.
+- La historia pasa a una grilla oscura de celdas con caracteres que titilan; los píxeles ocupan celdas y el texto va en
+  ventanas negras. KOSMOS con letras de píxel dibujadas a mano (5 × 7).
+- Nuevas piezas: hero con título gigante, lista de servicios con resaltado al pasar, franja de texto que corre,
+  proyectos en blanco y negro con color al pasar, "nosotros" con relleno palabra por palabra, pie con "¿Empezamos?" gigante.
+- Fuentes: Barlow Condensed + DM Mono (se van Geist y Geist Mono).
+
+## 2026-12-23 · Ajustes de Coti
+- Píxeles más chicos (celdas de 10 px, 8 px en mobile) y fondo más tenue.
+- Google Sans Flex en minúscula para todo el texto (sin mayúsculas forzadas); escala general más chica.
+- Ilustraciones con movimiento sutil: el origen respira, pulsos que viajan por la red, brillo que recorre KOSMOS,
+  línea de lectura que baja por la web. Ventanas de texto que aparecen y se van suave entre escenas.
+- Proyectos en blanco y negro que toman color al pasar el mouse; en el celular, al llegar al centro de la pantalla.
