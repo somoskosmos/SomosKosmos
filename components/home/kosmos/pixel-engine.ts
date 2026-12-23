@@ -14,6 +14,8 @@ export interface Layout {
    *  La del cierre es la ventana del texto final: los píxeles la rodean como un halo. */
   fields: [Rect, Rect, Rect, Rect, Rect];
   small: boolean;
+  /** caja del título del inicio: lo rodea un marco de selección de vector */
+  title?: Rect;
   /** cómo se dibuja la palabra KOSMOS */
   word?: WordStyle;
   fontFamily: string;
@@ -60,6 +62,8 @@ export function rng(seed: number) {
 }
 
 type Pt = { c: number; r: number; a: number; z?: number };
+/** marca de los píxeles punteados del marco de selección (0.5 se guarda exacto en Float32) */
+const DASH = 0.5;
 
 /** Variantes de la palabra: bloques llenos, puntos tipo led, solo contorno, trazo fino, o nodos unidos como la red. */
 export type WordStyle = 'bloque' | 'puntos' | 'contorno' | 'trazo' | 'red';
@@ -230,7 +234,6 @@ export function wordCells(c0: number, r0: number, fc: number, fr: number, small:
 type Zone = { c0: number; r0: number; fc: number; fr: number };
 
 /** Rectángulo en celdas dentro de una zona (x, y, w, h en fracciones de la zona), a la profundidad z. */
-let EDGE = 2; // grosor de los bordes en celdas (más grueso = más brutal)
 function rectIn(pts: Pt[], zn: Zone, x: number, y: number, w: number, h: number, fill: 'none' | 'check' | 'solid', a = 1, z = 0) {
   const X0 = zn.c0 + Math.round(x * zn.fc);
   const Y0 = zn.r0 + Math.round(y * zn.fr);
@@ -238,19 +241,18 @@ function rectIn(pts: Pt[], zn: Zone, x: number, y: number, w: number, h: number,
   const Y1 = zn.r0 + Math.round((y + h) * zn.fr) - 1;
   for (let r = Y0; r <= Y1; r++) {
     for (let c = X0; c <= X1; c++) {
-      const edge = r - Y0 < EDGE || Y1 - r < EDGE || c - X0 < EDGE || X1 - c < EDGE;
+      const edge = r === Y0 || r === Y1 || c === X0 || c === X1;
       if (edge) pts.push({ c, r, a, z });
-      else if (fill === 'solid') pts.push({ c, r, a: 0.9 * a, z });
-      else if (fill === 'check' && (r + c) % 2 === 0) pts.push({ c, r, a: 0.45 * a, z });
+      else if (fill === 'solid') pts.push({ c, r, a: 0.85 * a, z });
+      else if (fill === 'check' && (r + c) % 2 === 0) pts.push({ c, r, a: 0.4 * a, z });
     }
   }
 }
 
 /** La marca en cada lugar: una web, un celular, un posteo, una tarjeta y un ícono, cada pieza a otra profundidad. */
-function piecesCells(zn: Zone, small: boolean): Pt[] {
+function piecesCells(zn: Zone): Pt[] {
   const pts: Pt[] = [];
-  EDGE = small ? 1 : 2;
-  const web = 0, phone = 0, post = 0, card = 0, icon = 0;
+  const web = 40, phone = -140, post = 110, card = -60, icon = -200;
   rectIn(pts, zn, 0, 0.04, 0.66, 0.54, 'none', 1, web);
   rectIn(pts, zn, 0, 0.04, 0.66, 0.07, 'none', 0.6, web);
   rectIn(pts, zn, 0.04, 0.18, 0.28, 0.06, 'solid', 1, web);
@@ -315,8 +317,27 @@ export function buildScenes(layout: Layout): Scenes {
   const rand = rng(20261222);
 
   // 01: un píxel en el centro
+  // 01: la idea es un píxel, y el título queda tomado como un objeto seleccionado en un programa de diseño:
+  // marco punteado con nodos cuadrados en las esquinas y una línea hasta el píxel (como el control de rotación)
   const L0: Pt[] = [];
-  { const oc = Math.floor(cols / 2) - 1, orr = Math.floor(rows / 2) - (small ? 12 : 8); for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) L0.push({ c: oc + x, r: orr + y, a: 1 }); }
+  if (layout.title) {
+    const t = layout.title;
+    const m = small ? 2 : 3;
+    const H = small ? 2 : 3;
+    const x0 = Math.floor(t.x / cell) - m, x1 = Math.ceil((t.x + t.w) / cell) + m;
+    const y0 = Math.floor(t.y / cell) - m, y1 = Math.ceil((t.y + t.h) / cell) + m;
+    for (let x = x0; x <= x1; x++) { L0.push({ c: x, r: y0, a: DASH }, { c: x, r: y1, a: DASH }); }
+    for (let y = y0 + 1; y < y1; y++) { L0.push({ c: x0, r: y, a: DASH }, { c: x1, r: y, a: DASH }); }
+    for (const [hx, hy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]] as const) {
+      for (let dy = 0; dy < H; dy++) for (let dx = 0; dx < H; dx++) L0.push({ c: hx - Math.floor(H / 2) + dx, r: hy - Math.floor(H / 2) + dy, a: 1 });
+    }
+    const mid = Math.round((x0 + x1) / 2);
+    const top = y0 - (small ? 9 : 14);
+    for (let y = top + 3; y < y0; y++) if ((y - top) % 2 === 0) L0.push({ c: mid, r: y, a: 0.6 });
+    for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 3; dx++) L0.push({ c: mid - 1 + dx, r: top + dy, a: 1 });
+  } else {
+    L0.push({ c: Math.floor(cols / 2), r: Math.floor(rows / 2) - (small ? 10 : 6), a: 1 });
+  }
 
   // 02: caos en volumen (los píxeles más cerca se ven más grandes y se mueven más)
   const L1: Pt[] = [];
@@ -329,17 +350,12 @@ export function buildScenes(layout: Layout): Scenes {
     let c: number, r: number;
     if (rand() < 0.72) { c = fChaos.c0 + Math.floor(rand() * fChaos.fc); r = fChaos.r0 + Math.floor(rand() * fChaos.fr); }
     else { const k = clusters[Math.floor(rand() * clusters.length)]!; c = Math.round(k.c + (rand() - 0.5) * k.w); r = Math.round(k.r + (rand() - 0.5) * k.h); }
-    const a = rand() < 0.22 ? 1 : 0.25 + rand() * 0.5;
-    const z = (rand() - 0.5) * 300;
-    const b = rand();
-    const size = b < 0.06 ? 3 : b < 0.2 ? 2 : 1; // algunos píxeles son bloques gruesos
-    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) L1.push({ c: c + x, r: r + y, a, z });
+    L1.push({ c, r, a: rand() < 0.22 ? 1 : 0.25 + rand() * 0.5, z: (rand() - 0.5) * 600 });
   }
 
   // 03: red de nodos (2 × 2) unidos por líneas tenues; los nodos un poco por delante de las líneas
   const { c0, r0, fc, fr } = fNet;
-  const Lg = small ? 7 : 10;
-  const NS = small ? 2 : 3; // nodos de NS × NS
+  const Lg = small ? 5 : 6;
   const gc = Math.floor((fc - 2) / Lg);
   const gr = Math.floor((fr - 2) / Lg);
   const on: boolean[][] = [];
@@ -350,8 +366,8 @@ export function buildScenes(layout: Layout): Scenes {
       const v = rand() < 0.42;
       on[y]!.push(v);
       if (v) {
-        const nc = c0 + x * Lg, nr = r0 + y * Lg;
-        for (let dy = 0; dy < NS; dy++) for (let dx = 0; dx < NS; dx++) L2.push({ c: nc + dx, r: nr + dy, a: 1 });
+        const nc = c0 + x * Lg, nr = r0 + y * Lg, z = -40 + (rand() - 0.5) * 120;
+        L2.push({ c: nc, r: nr, a: 1, z }, { c: nc + 1, r: nr, a: 1, z }, { c: nc, r: nr + 1, a: 1, z }, { c: nc + 1, r: nr + 1, a: 1, z });
       }
     }
   }
@@ -359,10 +375,10 @@ export function buildScenes(layout: Layout): Scenes {
     for (let x = 0; x <= gc; x++) {
       if (!on[y]![x]) continue;
       for (let d = 1; d <= 2 && x + d <= gc; d++) {
-        if (on[y]![x + d]) { for (let c = c0 + x * Lg + NS; c < c0 + (x + d) * Lg; c++) L2.push({ c, r: r0 + y * Lg + 1, a: 0.55 }); break; }
+        if (on[y]![x + d]) { for (let c = c0 + x * Lg + 2; c < c0 + (x + d) * Lg; c++) L2.push({ c, r: r0 + y * Lg, a: 0.4, z: 30 }); break; }
       }
       for (let d = 1; d <= 2 && y + d <= gr; d++) {
-        if (on[y + d]![x]) { for (let r = r0 + y * Lg + NS; r < r0 + (y + d) * Lg; r++) L2.push({ c: c0 + x * Lg + 1, r, a: 0.55 }); break; }
+        if (on[y + d]![x]) { for (let r = r0 + y * Lg + 2; r < r0 + (y + d) * Lg; r++) L2.push({ c: c0 + x * Lg, r, a: 0.4, z: 30 }); break; }
       }
     }
   }
@@ -374,7 +390,7 @@ export function buildScenes(layout: Layout): Scenes {
   const wordBox = { x: wc0 * cell, y: wr0 * cell, w: (wc1 - wc0 + 1) * cell, h: (wr1 - wr0 + 1) * cell };
 
   // 05: la marca en cada pieza · cierre: halo
-  const L4 = piecesCells(fSys, small);
+  const L4 = piecesCells(fSys);
   const cur = cursorCells(fClose);
 
   return { cols, rows, cell, vw, vh, layers: [L0, L1, L2, L3, L4, cur.pts].map((p) => toLayer(p, rand)), wordBox, tip: cur.tip };
@@ -385,20 +401,17 @@ const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 /** Cámara en órbita: `pos` es la escena al frente (con decimales mientras gira); x, y es el leve corrimiento del mouse. */
 export interface Camera { pos: number; x: number; y: number }
 
-/** Órbita: las seis capas están repartidas en un anillo ovalado que se ve desde apenas arriba. La del frente se ve en
- *  tamaño real; las demás siguen el óvalo hacia atrás, giradas como tarjetas. Al scrollear el anillo da una vuelta. */
-export const ORBIT_STEP = (Math.PI * 2) / 6;
+/** Órbita ovalada: cada capa ocupa un lugar en el óvalo; la del frente se ve en tamaño real, la siguiente espera
+ *  atrás y a un costado, y al girar viene adelante mientras la anterior se va hacia el otro lado y hacia atrás. */
+export const ORBIT_STEP = 0.9; // radianes entre capas
 export function orbitPlace(k: number, pos: number, vw: number, vh: number) {
-  let th = (k - pos) * ORBIT_STEP;
-  th = Math.atan2(Math.sin(th), Math.cos(th)); // entre -π y π
-  const back = 1 - Math.cos(th); // 0 al frente, 2 atrás
+  const th = (k - pos) * ORBIT_STEP;
   return {
     th,
-    x: Math.sin(th) * vw * (vw < 768 ? 1.5 : 0.82), // en celular el anillo es más ancho que la pantalla
-    y: -back * vh * 0.17, // lo de atrás se ve más arriba: miramos el anillo desde arriba
-    z: back * 1500,
-    yaw: Math.sin(th) * 0.95, // giro de la tarjeta
-    fade: Math.pow(clamp(1 - (Math.abs(th) - 0.1) / 2.2), 1.9),
+    x: Math.sin(th) * vw * 0.58,
+    y: -Math.sin(th) * vh * 0.06,
+    z: (1 - Math.cos(th)) * 2100,
+    fade: Math.pow(clamp(1 - (Math.abs(th) - 0.12) / (ORBIT_STEP * 1.05)), 1.2),
   };
 }
 
@@ -427,14 +440,11 @@ export function drawFrame(
   ctx.fillStyle = '#f2f2f0';
   const click = reduced ? 0 : Math.max(0, Math.sin(((T % 1800) / 1800) * Math.PI * 2)) ** 6; // el cursor "hace clic"
   const put = (c: number, r: number, z: number, a: number, o: ReturnType<typeof orbitPlace>) => {
-    const lx = (c + 0.5) * sc.cell - cx;
-    const ly = (r + 0.5) * sc.cell - cy;
-    const cyw = Math.cos(o.yaw), syw = Math.sin(o.yaw);
-    const d = FOCAL + o.z + z + lx * syw;
+    const d = FOCAL + o.z + z;
     if (d < 60) return;
     const s = FOCAL / d;
-    let sx = cx + (lx * cyw + o.x - cam.x) * s;
-    let sy = cy + (ly + o.y - cam.y) * s;
+    let sx = cx + ((c + 0.5) * sc.cell - cx + o.x - cam.x) * s;
+    let sy = cy + ((r + 0.5) * sc.cell - cy + o.y - cam.y) * s;
     for (const v of avoid) {
       const qx = sx < v.x ? v.x : sx > v.x + v.w ? v.x + v.w : sx;
       const qy = sy < v.y ? v.y : sy > v.y + v.h ? v.y + v.h : sy;
@@ -442,7 +452,6 @@ export function drawFrame(
       let dist = Math.hypot(dx, dy);
       if (dist === 0) { dx = sx - (v.x + v.w / 2); dy = sy - (v.y + v.h / 2); const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; }
       else { dx /= dist; dy /= dist; }
-      if (dist === 0 && o.fade < 0.8) a *= 0.2; // las capas de atrás casi no se ven detrás del texto
       if (dist < M) {
         const push = (1 - dist / M) * 16 * v.k;
         sx += dx * push; sy += dy * push;
@@ -455,24 +464,7 @@ export function drawFrame(
     ctx.globalAlpha = Math.min(1, a);
     ctx.fillRect(Math.round(sx * dpr - sq / 2), Math.round(sy * dpr - sq / 2), Math.round(sq), Math.round(sq));
   };
-  // el anillo: una pista de píxeles que marca la órbita
-  if (!reduced) {
-    const N = 220;
-    for (let j = 0; j < N; j++) {
-      const o = orbitPlace(cam.pos + (j / N) * 6, cam.pos, sc.vw, sc.vh);
-      const d = FOCAL + o.z;
-      const s = FOCAL / d;
-      const sx = cx + (o.x - cam.x) * s;
-      const sy = cy + (sc.vh * 0.36 + o.y - cam.y) * s;
-      const q = Math.max(1, sc.cell * s * 0.5 * dpr);
-      ctx.globalAlpha = 0.1 + 0.25 * o.fade;
-      ctx.fillRect(Math.round(sx * dpr - q / 2), Math.round(sy * dpr - q / 2), Math.round(q), Math.round(q));
-    }
-  }
-  // de atrás hacia adelante
-  const order = sc.layers.map((_, k) => k).sort((a, b) => orbitPlace(b, cam.pos, sc.vw, sc.vh).z - orbitPlace(a, cam.pos, sc.vw, sc.vh).z);
-  order.forEach((k) => {
-    const L = sc.layers[k]!;
+  sc.layers.forEach((L, k) => {
     const o = orbitPlace(k, cam.pos, sc.vw, sc.vh);
     if (o.fade < 0.02) return;
     for (let i = 0; i < L.n; i++) {
@@ -485,7 +477,11 @@ export function drawFrame(
           c += Math.sin(T * 0.0011 + ph * 6.1) * 1.4;
           r += Math.cos(T * 0.0009 + ph * 4.7) * 1.4;
           a *= 1 - 0.45 * Math.pow(0.5 + 0.5 * Math.sin(T * 0.002 + ph * 9.3), 6);
-        } else if (k === 0) a *= 0.72 + 0.28 * Math.sin(T * 0.003);
+        } else if (k === 0) {
+          // el marco punteado "camina" (como una selección activa); lo demás respira
+          if (L.a[i] === DASH) a = o.fade * (((c + r + Math.floor(T / 110)) % 5) < 3 ? 0.9 : 0);
+          else a *= 0.72 + 0.28 * Math.sin(T * 0.003);
+        }
         else if (k === 2) a *= 0.7 + 0.6 * Math.pow(Math.max(0, Math.sin(T * 0.0032 - (c + r) * 0.32)), 10);
         else if (k === 3) a *= 0.78 + 0.22 * Math.sin(T * 0.0024 - c * 0.22);
         else if (k === 4) {

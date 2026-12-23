@@ -44,6 +44,18 @@ export function initStage(story: HTMLElement): Cleanup {
   let lastFlicker = 0;
   const rand = rng(99);
   const hint = story.querySelector<HTMLElement>('.ks-hint');
+  // saltar intro: va directo a la parte clara, sin recorrer la historia
+  const skip = story.querySelector<HTMLAnchorElement>('[data-skip]');
+  const onSkip = (e: MouseEvent) => {
+    const id = skip?.getAttribute('href')?.slice(1);
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    e.preventDefault();
+    const hdr = cssPx(story, '--hdr', 64);
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - hdr, behavior: 'instant' as ScrollBehavior });
+    target.focus?.({ preventScroll: true });
+  };
+  skip?.addEventListener('click', onSkip);
   const texts = Array.from(story.querySelectorAll<HTMLElement>('.ks-t')).map((el) => ({
     el, k: Number(el.dataset.layer || 0), ox: 0, oy: 0,
   }));
@@ -82,13 +94,13 @@ export function initStage(story: HTMLElement): Cleanup {
     if (small) return [{ x: 2 * u, y: hdr + u, w: vw - 4 * u, h: vh * 0.6 - hdr }, f, f, f, f];
     // KOSMOS + su texto forman un bloque centrado en la pantalla
     const textH = wordText ? wordText.offsetHeight : 160;
-    const wordH = Math.min(vh * 0.38, vw * 0.9 * 0.24);
+    const wordH = Math.min(vh * 0.34, vw * 0.78 * 0.24);
     const blockTop = (vh - (wordH + 5 * u + textH)) / 2;
     return [
       { x: vw * 0.03, y: hdr + u, w: vw * 0.94, h: vh - hdr - 3 * u },
-      { x: vw * 0.03, y: vh * 0.12, w: vw * 0.55, h: vh * 0.78 },
-      { x: vw * 0.05, y: Math.max(hdr + u, blockTop), w: vw * 0.9, h: wordH },
-      { x: vw * 0.46, y: vh * 0.12, w: vw * 0.5, h: vh * 0.76 },
+      { x: vw * 0.04, y: vh * 0.15, w: vw * 0.48, h: vh * 0.72 },
+      { x: vw * 0.11, y: Math.max(hdr + u, blockTop), w: vw * 0.78, h: wordH },
+      { x: vw * 0.5, y: vh * 0.17, w: vw * 0.42, h: vh * 0.66 },
       { x: vw * 0.56, y: vh * 0.2, w: vw * 0.32, h: vh * 0.58 },
     ];
   };
@@ -107,7 +119,9 @@ export function initStage(story: HTMLElement): Cleanup {
     const small = vw < 768;
     measure();
     backdrop = makeBackdrop(vw + 40, vh + 40, cell, dpr, getComputedStyle(mono).fontFamily);
-    scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story) });
+    const t0 = texts.find((t) => t.k === 0)?.el;
+    const title = t0 ? { x: t0.offsetLeft, y: t0.offsetTop, w: t0.offsetWidth, h: t0.offsetHeight } : undefined;
+    scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title });
     // el texto de KOSMOS va centrado justo debajo de la palabra
     if (wordText && !small) {
       const b = scenes.wordBox;
@@ -134,18 +148,19 @@ export function initStage(story: HTMLElement): Cleanup {
       }
       const o = orbitPlace(t.k, pos, vw, vh);
       // el texto solo se lee cuando su capa está al frente; gira con ella y se desvanece antes que los píxeles
-      const op = Math.pow(clamp(1 - Math.abs(o.th) / 0.55), 1.4);
+      const op = Math.pow(clamp(1 - Math.abs(o.th) / (0.9 * 0.55)), 1.4);
       if (op < 0.01) { st.opacity = '0'; st.visibility = 'hidden'; continue; }
       const dNow = FOCAL - TZ + o.z;
       const sc = (FOCAL - TZ) / dNow;
       const sw = FOCAL / dNow;
       st.visibility = '';
       st.opacity = op.toFixed(3);
-      st.transform = `perspective(${FOCAL}px) translate3d(${((o.x - cam.x) * sw).toFixed(1)}px, ${((o.y - cam.y) * sw).toFixed(1)}px, 0) rotateY(${o.yaw.toFixed(4)}rad) scale(${sc.toFixed(4)})`;
+      st.transform = `translate3d(${((o.x - cam.x) * sw).toFixed(1)}px, ${((o.y - cam.y) * sw).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
       st.pointerEvents = op > 0.6 ? '' : 'none';
       if (op > 0.15) avoid.push({ ...rectOf(t.el), k: op });
     }
     if (hint) hint.classList.toggle('is-gone', pos > 0.04);
+    if (skip) skip.classList.toggle('is-gone', pos > 4.6);
   };
   const rectOf = (el: HTMLElement) => {
     const r = el.getBoundingClientRect();
@@ -223,6 +238,7 @@ export function initStage(story: HTMLElement): Cleanup {
     io.disconnect();
     ro.disconnect();
     story.classList.remove('is-3d');
+    skip?.removeEventListener('click', onSkip);
     window.clearTimeout(resizeTimer);
     window.removeEventListener('resize', onResize);
     window.removeEventListener('scroll', onScroll);
@@ -468,6 +484,7 @@ export function initPageFx(root: HTMLElement): Cleanup {
   const fills = Array.from(root.querySelectorAll<HTMLElement>('.ks-fill'));
   const words = fills.map((f) => Array.from(f.querySelectorAll<HTMLElement>('.w')));
   const marquee = root.querySelector<HTMLElement>('.ks-marquee-move');
+  const speeds = Array.from(root.querySelectorAll<HTMLElement>('[data-speed]'));
 
   // textos que aparecen al entrar en pantalla (solo si hay movimiento; sin JS se ven siempre)
   let rio: IntersectionObserver | null = null;
@@ -501,6 +518,16 @@ export function initPageFx(root: HTMLElement): Cleanup {
       const on = Math.round(list.length * p);
       list.forEach((w, i) => w.classList.toggle('on', i < on));
     });
+    // parallax de los casos: cada uno se corre según su distancia al centro de la pantalla
+    if (motion && window.innerWidth >= 768) {
+      for (const el of speeds) {
+        const k = Number(el.dataset.speed || 0);
+        if (!k) continue;
+        const r = el.parentElement!.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) continue;
+        el.style.transform = `translate3d(0, ${((r.top + r.height / 2 - vh / 2) * -k).toFixed(1)}px, 0)`;
+      }
+    }
     // la franja que corre se empuja con el scroll
     if (marquee && motion) {
       const half = marquee.scrollWidth / 3;

@@ -119,6 +119,10 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
           {/* escenario sticky: lienzo de capas + textos flotando cada uno a su profundidad (sin JS: texto corrido) */}
           <div className="ks-stage">
             <PixelStage />
+            <a href={`#${c.ids.services}`} className="ks-skip" data-skip="">
+              <Square />
+              {c.skipIntro} <span aria-hidden="true">↓</span>
+            </a>
             <div className="ks-layers">
               <div className="ks-t ks-t-c0" data-layer="0">
                 <p className="ks-num"><Square />{origin!.num} / 05</p>
@@ -221,7 +225,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
           <ul className="ks-work">
             {c.work.items.map((p, i) => (
               <li key={p.slug} data-reveal="" className="ks-rv-case" style={{ '--d': i % 3 } as React.CSSProperties}>
-                <Link href={pathFor(c.locale, ['project', p.slug])} className="ks-case">
+                <Link href={pathFor(c.locale, ['project', p.slug])} className="ks-case" data-speed={[0, 0.08, -0.05, 0.06, -0.04, 0.05][i % 6]}>
                   <span className="ks-case-name">{p.name}</span>
                   <span className="ks-case-img">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

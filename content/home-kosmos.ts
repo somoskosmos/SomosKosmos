@@ -32,6 +32,8 @@ export interface KosmosHomeContent {
   marquee: string;
   process: { label: string; steps: { label: string; title: string; text: string }[] };
   scrollHint: string;
+  /** botón para saltear la historia e ir directo a los servicios */
+  skipIntro: string;
   /** texto accesible de la escena del wordmark (la palabra se dibuja con píxeles) */
   wordmarkSr: string;
   scenes: StoryScene[];
@@ -72,6 +74,7 @@ const ES: KosmosHomeContent = {
   marquee: 'Tu web tiene que trabajar para tu negocio',
   process: { label: 'Cómo trabajamos', steps: HOME.es.process.steps },
   scrollHint: 'Bajá',
+  skipIntro: 'Saltar intro',
   wordmarkSr: 'Kosmos',
   scenes: [
     { num: '01', lines: ['Todo empieza con una idea.'] },
@@ -191,6 +194,7 @@ const EN: KosmosHomeContent = {
   marquee: 'Your website should work for your business',
   process: { label: 'How we work', steps: HOME.en.process.steps },
   scrollHint: 'Scroll',
+  skipIntro: 'Skip intro',
   wordmarkSr: 'Kosmos',
   scenes: [
     { num: '01', lines: ['Everything starts with an idea.'] },

@@ -127,6 +127,11 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 .ks-statement { font-size: clamp(40px, 4vw, 64px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 430; }
 .ks-hint { position: absolute; left: 50%; bottom: calc(var(--u) * 4); transform: translateX(-50%); align-items: center; font-size: 13px; color: #bdbdba; transition: opacity 0.4s, transform 0.4s; }
 .ks-hint.is-gone { opacity: 0; transform: translate(-50%, 12px); }
+/* saltar intro: siempre a mano mientras dura la historia */
+.ks-skip { display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 0 14px; margin: 0 var(--pad); font-size: 14px; color: #f2f2f0; border: 1px solid rgba(242, 242, 240, 0.35); width: max-content; transition: background 0.25s, color 0.25s, opacity 0.4s; }
+.ks-skip:hover { background: #f2f2f0; color: var(--ks-ink); }
+.ks-skip.is-gone { opacity: 0; pointer-events: none; }
+.ks-story.is-3d .ks-skip { position: absolute; right: var(--pad); bottom: calc(var(--u) * 4); margin: 0; z-index: 3; }
 
 /* ——— Cursor: rastro de píxeles sobre toda la web (blanco en diferencia: tinta sobre claro, claro sobre oscuro) ——— */
 .ks-cursor { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60; pointer-events: none; mix-blend-mode: difference; }
@@ -160,7 +165,21 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 .ks-mq-sq { display: inline-block; width: 0.14em; height: 0.14em; background: currentColor; vertical-align: 0.28em; margin: 0 0.3em; }
 @keyframes ks-mq { to { transform: translateX(-33.3333%); } }
 
-.ks-work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 20px; }
+.ks-work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 72px; align-items: start; }
+/* casos desestructurados: tamaños, proporciones y alturas distintas (y cada uno se mueve a su ritmo con el scroll) */
+.ks-work > li:nth-child(6n + 1) { grid-column: 1 / 8; }
+.ks-work > li:nth-child(6n + 2) { grid-column: 9 / 13; margin-top: 200px; }
+.ks-work > li:nth-child(6n + 3) { grid-column: 2 / 6; margin-top: -40px; }
+.ks-work > li:nth-child(6n + 4) { grid-column: 7 / 12; margin-top: 140px; }
+.ks-work > li:nth-child(6n + 5) { grid-column: 1 / 5; margin-top: 40px; }
+.ks-work > li:nth-child(6n + 6) { grid-column: 6 / 13; margin-top: 220px; }
+.ks-work > li:nth-child(6n + 1) .ks-case-img { aspect-ratio: 16 / 10; }
+.ks-work > li:nth-child(6n + 2) .ks-case-img { aspect-ratio: 4 / 5; }
+.ks-work > li:nth-child(6n + 3) .ks-case-img { aspect-ratio: 1 / 1; }
+.ks-work > li:nth-child(6n + 4) .ks-case-img { aspect-ratio: 16 / 10; }
+.ks-work > li:nth-child(6n + 5) .ks-case-img { aspect-ratio: 4 / 5; }
+.ks-work > li:nth-child(6n + 6) .ks-case-img { aspect-ratio: 16 / 9; }
+.ks-case { will-change: transform; }
 .ks-case { display: flex; flex-direction: column; gap: 12px; }
 .ks-case-name { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; }
 .ks-case-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #e7e7e5; }
@@ -207,7 +226,8 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 @media (max-width: 1100px) {
   .ks-field { left: calc(var(--u) * 50); }
   .ks-story.is-3d .ks-t { width: calc(var(--u) * 44); }
-  .ks-work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ks-work > li:nth-child(n) { grid-column: span 6; margin-top: 0; }
+  .ks-work > li:nth-child(2n) { margin-top: 120px; }
   .ks-cols { margin-left: 0; }
 }
 
@@ -217,6 +237,8 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   .ks-only-sm { display: inline; }
   .ks-only-lg { display: none; }
   .ks-hdr-r { gap: 14px; }
+  .ks-story.is-3d .ks-hint { display: none; }
+  .ks-story.is-3d .ks-skip { top: calc(var(--hdr) + 6px); bottom: auto; min-height: 34px; font-size: 13px; padding: 0 10px; }
   .ks-hero { padding-top: calc(var(--hdr) + 8vh); }
   .ks-hero-title { font-size: 12.4vw; }
   .ks-hero-copy { padding: 28px 0 24px; gap: 14px; }
@@ -242,7 +264,10 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   .ks-svc-name { font-size: 28px; }
   .ks-marquee { padding: 64px 0; }
   .ks-marquee-track { font-size: 48px; }
-  .ks-work { grid-template-columns: 1fr; gap: 40px; }
+  .ks-work { grid-template-columns: 1fr; row-gap: 56px; }
+  .ks-work > li:nth-child(n) { grid-column: 1; margin-top: 0; width: 86%; }
+  .ks-work > li:nth-child(2n) { margin-left: auto; width: 74%; }
+  .ks-work > li:nth-child(3n) { width: 100%; }
   .ks-fill { font-size: 32px; }
   .ks-cols { grid-template-columns: 1fr; margin-top: 40px; gap: 32px; }
   .ks-foot { padding-top: 72px; }
