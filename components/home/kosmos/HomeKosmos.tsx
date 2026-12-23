@@ -116,16 +116,50 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
           data-dark=""
           aria-label={c.locale === 'es' ? 'Del caos a Kosmos' : 'From chaos to Kosmos'}
         >
-          <PixelStage />
-
-          {/* 01: un solo píxel en el centro y la primera frase (con el h1 de la página) */}
-          <div className="ks-scene ks-scene-origin" data-scene="0">
-            <div className="ks-scene-in">
-              <div className="ks-win ks-win-c0" data-enter="pixel">
+          {/* escenario sticky: lienzo de capas + textos flotando cada uno a su profundidad (sin JS: texto corrido) */}
+          <div className="ks-stage">
+            <PixelStage />
+            <div className="ks-layers">
+              <div className="ks-t ks-t-c0" data-layer="0">
                 <p className="ks-num"><Square />{origin!.num} / 05</p>
                 <h1 className="ks-kicker">{c.hero.lines.join(' ')}</h1>
                 <p className="ks-lead ks-lead-xl">{origin!.lines[0]}</p>
               </div>
+
+              <div className="ks-t ks-t-tl" data-layer="1">
+                <p className="ks-num"><Square />{chaos!.num} / 05</p>
+                <h2 className="ks-lead">{chaos!.lines[0]}</h2>
+                {chaos!.lines.slice(1).map((l) => <p key={l} className="ks-body">{l}</p>)}
+              </div>
+
+              <div className="ks-t ks-t-r" data-layer="2">
+                <p className="ks-num"><Square />{links!.num} / 05</p>
+                <h2 className="ks-lead">{links!.lines[0]}</h2>
+                {links!.lines.slice(1).map((l) => <p key={l} className="ks-body">{l}</p>)}
+              </div>
+
+              <div className="ks-t ks-t-under" data-layer="3">
+                <div className="ks-t-col">
+                  <p className="ks-num"><Square />{identity!.num} / 05</p>
+                  <p className="sr-only">{c.wordmarkSr}</p>
+                  <h2 className="ks-lead">{identity!.title}</h2>
+                </div>
+                <div className="ks-t-col ks-t-col-b">
+                  {identity!.lines.map((l) => <p key={l} className="ks-body">{l}</p>)}
+                </div>
+              </div>
+
+              <div className="ks-t ks-t-l" data-layer="4">
+                <p className="ks-num"><Square />{expansion!.num} / 05</p>
+                <h2 className="ks-lead">{expansion!.title}</h2>
+                {expansion!.lines.map((l) => <p key={l} className="ks-body">{l}</p>)}
+              </div>
+
+              <div className="ks-t ks-t-c" data-layer="5">
+                <p className="ks-statement">{c.closing.statement}</p>
+                <Ctas locale={c.locale} start={c.closing.cta} call={c.closing.call} light />
+              </div>
+
               <p className="ks-hint" aria-hidden="true">
                 <Square />
                 {c.scrollHint} ↓
@@ -133,63 +167,11 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
             </div>
           </div>
 
-          {/* 02: los píxeles se dispersan por toda la pantalla */}
-          <div className="ks-scene" data-scene="1">
-            <div className="ks-scene-in">
-              <div className="ks-win ks-win-tl" data-enter="left">
-                <p className="ks-num"><Square />{chaos!.num} / 05</p>
-                <h2 className="ks-lead">{chaos!.lines[0]}</h2>
-                {chaos!.lines.slice(1).map((l) => <p key={l} className="ks-body">{l}</p>)}
-              </div>
-            </div>
-          </div>
-
-          {/* 03: se conectan en una red (a la izquierda) */}
-          <div className="ks-scene" data-scene="2">
-            <div className="ks-scene-in">
-              <div className="ks-win ks-win-r" data-enter="right">
-                <p className="ks-num"><Square />{links!.num} / 05</p>
-                <h2 className="ks-lead">{links!.lines[0]}</h2>
-                {links!.lines.slice(1).map((l) => <p key={l} className="ks-body">{l}</p>)}
-              </div>
-            </div>
-          </div>
-
-          {/* 04: KOSMOS al centro y el texto debajo, del ancho de la palabra */}
-          <div className="ks-scene" data-scene="3">
-            <div className="ks-scene-in">
-              <div className="ks-win ks-win-under" data-enter="wipe">
-                <div className="ks-win-col">
-                  <p className="ks-num"><Square />{identity!.num} / 05</p>
-                  <p className="sr-only">{c.wordmarkSr}</p>
-                  <h2 className="ks-lead">{identity!.title}</h2>
-                </div>
-                <div className="ks-win-col ks-win-col-b">
-                  {identity!.lines.map((l) => <p key={l} className="ks-body">{l}</p>)}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* 05: la marca en cada lugar (web, celular, posteo, tarjeta, ícono) a la derecha */}
-          <div className="ks-scene" data-scene="4">
-            <div className="ks-scene-in">
-              <div className="ks-win ks-win-l" data-enter="up">
-                <p className="ks-num"><Square />{expansion!.num} / 05</p>
-                <h2 className="ks-lead">{expansion!.title}</h2>
-                {expansion!.lines.map((l) => <p key={l} className="ks-body">{l}</p>)}
-              </div>
-            </div>
-          </div>
-
-          {/* cierre: la ventana al centro, rodeada por un halo de píxeles */}
-          <div className="ks-scene ks-closing" data-scene="5">
-            <div className="ks-scene-in">
-              <div className="ks-win ks-win-c" data-enter="pixel">
-                <p className="ks-statement">{c.closing.statement}</p>
-                <Ctas locale={c.locale} start={c.closing.cta} call={c.closing.call} light />
-              </div>
-            </div>
+          {/* recorrido: cada escena es un tramo de scroll */}
+          <div className="ks-track" aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="ks-scene" data-scene={i} />
+            ))}
           </div>
         </section>
 

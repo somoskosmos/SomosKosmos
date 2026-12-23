@@ -2,13 +2,14 @@
 // Todo es decorativo: el texto ya está completo en el HTML y se lee sin JS y con movimiento reducido.
 // Los píxeles siempre son cuadrados (fillRect).
 import {
-  buildScenes, drawFrame, flicker, makeBackdrop, rng, STATE_COUNT, WORD_STYLES,
-  type Backdrop, type Rect, type Scenes, type WordStyle,
+  buildScenes, drawFrame, flicker, makeBackdrop, rng, FOCAL, GAP, STATE_COUNT, WORD_STYLES,
+  type Backdrop, type Camera, type Rect, type Scenes, type WordStyle,
 } from './pixel-engine';
 
 type Cleanup = () => void;
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const reducedNow = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cssPx = (el: Element, name: string, fallback: number) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || fallback;
 
@@ -20,14 +21,15 @@ function wordStyle(el: HTMLElement): WordStyle {
   return WORD_STYLES.includes(v) ? v : 'puntos';
 }
 
-/* ————— Historia: lienzo sticky con las cinco escenas ————— */
+/* ————— Historia: capas a distintas profundidades y una cámara que avanza con el scroll ————— */
 
 export function initStage(story: HTMLElement): Cleanup {
-  const canvas = story.querySelector<HTMLCanvasElement>('.ks-stage canvas');
+  const canvas = story.querySelector<HTMLCanvasElement>('.ks-canvas canvas');
   const fieldEl = story.querySelector<HTMLElement>('.ks-field');
   const mono = story.querySelector<HTMLElement>('.ks-probe-mono');
   const ctx = canvas?.getContext('2d');
   if (!canvas || !fieldEl || !mono || !ctx) return () => {};
+  story.classList.add('is-3d');
 
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = mq.matches;
@@ -38,55 +40,27 @@ export function initStage(story: HTMLElement): Cleanup {
   let dpr = 1;
   let raf = 0;
   let visible = false;
-  let lastS = -1;
-  let smoothS = 0;
-  let moving = false;
+  let smoothS = -1;
   let lastFlicker = 0;
   const rand = rng(99);
   const hint = story.querySelector<HTMLElement>('.ks-hint');
+  const texts = Array.from(story.querySelectorAll<HTMLElement>('.ks-t')).map((el) => ({
+    el, k: Number(el.dataset.layer || 0), ox: 0, oy: 0,
+  }));
+  const cam: Camera = { z: -FOCAL, x: 0, y: 0 };
+  let tmx = 0, tmy = 0, mx = 0, my = 0;
 
-  let wins: { el: HTMLElement; i: number; enter: string; kids: HTMLElement[] }[] = [];
-  const measureScenes = () => {
+  const measure = () => {
     const els = Array.from(story.querySelectorAll<HTMLElement>('[data-scene]'));
     tops = els.map((el) => el.getBoundingClientRect().top + window.scrollY);
     heights = els.map((el) => el.offsetHeight);
-    wins = els.flatMap((el, i) => {
-      const w = el.querySelector<HTMLElement>('.ks-win');
-      return w ? [{ el: w, i, enter: w.dataset.enter || 'up', kids: Array.from(w.children) as HTMLElement[] }] : [];
-    });
-  };
-
-  // cada ventana entra a su manera (desde un lado, de abajo, como cortina o desde un píxel)
-  // y sus líneas aparecen una detrás de otra; se va con un fundido antes de que cambien los píxeles
-  const fadeWins = () => {
-    const y = window.scrollY;
-    if (hint) hint.classList.toggle('is-gone', y > (tops[0] ?? 0) + 24);
-    for (const { el, i, enter, kids } of wins) {
-      if (reduced) {
-        el.style.opacity = ''; el.style.transform = ''; el.style.clipPath = '';
-        kids.forEach((k) => { k.style.opacity = ''; k.style.transform = ''; });
-        continue;
-      }
-      const f = (y - tops[i]!) / Math.max(1, heights[i]!);
-      // la primera ventana ya está a la vista al cargar
-      const inP = i === 0 ? 1 : easeOut(clamp((f + 0.08) / 0.2));
-      const outP = clamp((f - 0.3) / 0.12);
-      const rest = 100 * (1 - inP);
-      let tr = '';
-      let clip = '';
-      if (enter === 'left') { tr = `translateX(${(-(1 - inP) * 56 - outP * 24).toFixed(1)}px)`; clip = `inset(0 ${rest.toFixed(1)}% 0 0)`; }
-      else if (enter === 'right') { tr = `translateX(${((1 - inP) * 56 + outP * 24).toFixed(1)}px)`; clip = `inset(0 0 0 ${rest.toFixed(1)}%)`; }
-      else if (enter === 'wipe') { tr = `translateY(${(-outP * 20).toFixed(1)}px)`; clip = `inset(0 0 ${rest.toFixed(1)}% 0)`; }
-      else if (enter === 'pixel') { const h = (rest / 2).toFixed(1); tr = `scale(${(1 - outP * 0.04).toFixed(3)})`; clip = `inset(${h}% ${h}% ${h}% ${h}%)`; }
-      else { tr = `translateY(${((1 - inP) * 48 - outP * 24).toFixed(1)}px)`; clip = `inset(${rest.toFixed(1)}% 0 0 0)`; }
-      el.style.opacity = (1 - outP).toFixed(3);
-      el.style.transform = tr;
-      el.style.clipPath = clip;
-      kids.forEach((k, j) => {
-        const p = easeOut(clamp((inP - 0.25 - j * 0.12) / 0.45));
-        k.style.opacity = p.toFixed(3);
-        k.style.transform = `translateY(${((1 - p) * 14).toFixed(1)}px)`;
-      });
+    // cada texto escala alrededor del centro de la pantalla (el punto de fuga)
+    const vw = window.innerWidth;
+    const vh = canvas.getBoundingClientRect().height || window.innerHeight;
+    for (const t of texts) {
+      t.ox = vw / 2 - t.el.offsetLeft;
+      t.oy = vh / 2 - t.el.offsetTop;
+      t.el.style.transformOrigin = `${t.ox}px ${t.oy}px`;
     }
   };
 
@@ -99,23 +73,22 @@ export function initStage(story: HTMLElement): Cleanup {
     return 0;
   };
 
-  // zona de cada escena: el caos ocupa toda la pantalla, la red va a la izquierda, la palabra al centro
-  // y la web a la derecha (en mobile, todo arriba y el texto abajo)
-  const closeWin = story.querySelector<HTMLElement>('.ks-closing .ks-win');
-  const wordWin = story.querySelector<HTMLElement>('.ks-win-under');
+  // zonas de cada capa (cómo se ve al detenerse): caos en toda la pantalla, red a la izquierda, KOSMOS arriba al centro,
+  // piezas a la derecha; el halo rodea el texto final
+  const closeText = story.querySelector<HTMLElement>('.ks-t-c');
+  const wordText = story.querySelector<HTMLElement>('.ks-t-under');
   const fieldsFor = (vw: number, vh: number, small: boolean, f: Rect): [Rect, Rect, Rect, Rect, Rect] => {
     const hdr = cssPx(story, '--hdr', 64);
     const u = cssPx(story, '--u', 10);
-    // la ventana final está en una capa sticky del alto de la pantalla: su offset es su lugar en pantalla
-    const close = closeWin
-      ? { x: closeWin.offsetLeft, y: closeWin.offsetTop, w: closeWin.offsetWidth, h: closeWin.offsetHeight }
+    const close = closeText
+      ? { x: closeText.offsetLeft - 2 * u, y: closeText.offsetTop - 2 * u, w: closeText.offsetWidth + 4 * u, h: closeText.offsetHeight + 4 * u }
       : { x: vw * 0.3, y: vh * 0.35, w: vw * 0.4, h: vh * 0.3 };
     if (small) return [{ x: 2 * u, y: hdr + u, w: vw - 4 * u, h: vh * 0.6 - hdr }, f, f, f, close];
     return [
       { x: vw * 0.03, y: hdr + u, w: vw * 0.94, h: vh - hdr - 3 * u },
       { x: vw * 0.04, y: vh * 0.15, w: vw * 0.48, h: vh * 0.72 },
       { x: vw * 0.11, y: vh * 0.12, w: vw * 0.78, h: vh * 0.44 },
-      { x: vw * 0.5, y: vh * 0.16, w: vw * 0.45, h: vh * 0.7 },
+      { x: vw * 0.5, y: vh * 0.17, w: vw * 0.42, h: vh * 0.66 },
       close,
     ];
   };
@@ -132,43 +105,74 @@ export function initStage(story: HTMLElement): Cleanup {
     const f = fieldEl.getBoundingClientRect();
     const field = { x: f.left - rect.left, y: f.top - rect.top, w: f.width, h: f.height };
     const small = vw < 768;
-    backdrop = makeBackdrop(vw, vh, cell, dpr, getComputedStyle(mono).fontFamily);
+    measure();
+    backdrop = makeBackdrop(vw + 40, vh + 40, cell, dpr, getComputedStyle(mono).fontFamily);
     scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story) });
-    // la ventana de la escena KOSMOS toma el ancho exacto de la palabra y va justo debajo
-    if (wordWin) {
+    // el texto de KOSMOS toma el ancho exacto de la palabra y va justo debajo
+    if (wordText && !small) {
       const b = scenes.wordBox;
       const u = cssPx(story, '--u', 10);
-      wordWin.style.setProperty('--wl', `${b.x}px`);
-      wordWin.style.setProperty('--ww', `${b.w}px`);
-      wordWin.style.setProperty('--wt', `${b.y + b.h + 4 * u}px`);
+      wordText.style.setProperty('--wl', `${b.x}px`);
+      wordText.style.setProperty('--ww', `${b.w}px`);
+      wordText.style.setProperty('--wt', `${b.y + b.h + 4 * u}px`);
+      measure();
     }
-    measureScenes();
-    lastS = -1;
+  };
+
+  const TZ = 220; // los textos flotan por delante de su capa: con el movimiento se separan de los píxeles
+  const placeTexts = (s: number) => {
+    const iNow = Math.round(s);
+    for (const t of texts) {
+      const st = t.el.style;
+      if (reduced) {
+        const on = t.k === Math.min(STATE_COUNT - 1, Math.floor(s + 0.4));
+        st.transform = ''; st.opacity = on ? '1' : '0'; st.visibility = on ? '' : 'hidden';
+        continue;
+      }
+      const dNow = t.k * GAP - TZ - cam.z;
+      const dHold = FOCAL - TZ;
+      // se va rápido cuando la cámara lo pasa y el siguiente aparece recién en la segunda mitad del viaje
+      const op = dNow < 40 ? 0 : clamp((dNow - 300) / 250) * clamp(1 - (dNow - dHold) / (GAP * 0.55));
+      if (op < 0.01) { st.opacity = '0'; st.visibility = 'hidden'; continue; }
+      const sc = dHold / dNow;
+      const sw = FOCAL / dNow;
+      st.visibility = '';
+      st.opacity = op.toFixed(3);
+      st.transform = `translate3d(${(-cam.x * sw).toFixed(1)}px, ${(-cam.y * sw).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+      st.pointerEvents = op > 0.6 && t.k === iNow ? '' : 'none';
+    }
+    if (hint) hint.classList.toggle('is-gone', s > 0.04);
   };
 
   const frame = (time: number) => {
     raf = 0;
     if (!scenes || !backdrop) return;
-    // el lienzo sigue al scroll con un poco de inercia: los cambios se ven continuos aunque la rueda salte
+    // inercia: la cámara sigue al scroll con suavidad aunque la rueda salte
     const target = progress();
-    if (lastS < 0 || reduced) smoothS = target;
-    else smoothS += (target - smoothS) * 0.12;
-    if (Math.abs(target - smoothS) < 0.0005) smoothS = target;
+    if (smoothS < 0 || reduced) smoothS = target;
+    else smoothS += (target - smoothS) * 0.09;
+    if (Math.abs(target - smoothS) < 0.0004) smoothS = target;
     const s = smoothS;
-    let dirty = s !== lastS || moving || s !== target;
-    if (!reduced && time - lastFlicker > 90) {
-      flicker(backdrop, 0.012, rand);
-      lastFlicker = time;
-      dirty = true;
-    }
-    fadeWins();
-    if (dirty) {
-      moving = drawFrame(ctx, scenes, backdrop, s, time, dpr, reduced);
-      lastS = s;
-    }
+    const i0 = Math.min(STATE_COUNT - 1, Math.floor(s));
+    const f = s - i0;
+    // en cada escena la cámara se queda (avanza apenas) y después viaja hasta la capa siguiente
+    const move = reduced ? 0 : i0 >= STATE_COUNT - 1 ? 0 : easeInOut(clamp((f - 0.42) / 0.58));
+    cam.z = (i0 + move) * GAP - FOCAL + (reduced ? 0 : (1 - move) * f * 90);
+    // mouse (o una deriva suave en pantallas táctiles): las capas cercanas se corren más que las lejanas
+    if (!reduced) {
+      const sm = scenes.vw < 768;
+      const drift = touch ? Math.sin(time * 0.0004) * (sm ? 7 : 20) : 0;
+      mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
+      cam.x = mx * (sm ? 16 : 70) + drift;
+      cam.y = my * (sm ? 10 : 40) + (touch ? Math.cos(time * 0.0003) * (sm ? 5 : 12) : 0);
+    } else { cam.x = 0; cam.y = 0; }
+    if (!reduced && time - lastFlicker > 90) { flicker(backdrop, 0.012, rand); lastFlicker = time; }
+    drawFrame(ctx, scenes, backdrop, cam, time, dpr, reduced);
+    placeTexts(s);
     if (visible && !document.hidden && (!reduced || s !== target)) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
+  const touch = window.matchMedia('(hover: none)').matches;
 
   build();
   visible = true;
@@ -185,28 +189,35 @@ export function initStage(story: HTMLElement): Cleanup {
   let resizeTimer = 0;
   let lastW = window.innerWidth;
   const onResize = () => {
-    // en mobile la barra del navegador cambia el alto al scrollear: solo se rearma si cambia el ancho
-    if (window.innerWidth === lastW && window.innerWidth < 768) { measureScenes(); return; }
+    if (window.innerWidth === lastW && window.innerWidth < 768) { measure(); return; }
     lastW = window.innerWidth;
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => { build(); kick(); }, 120);
   };
+  const onMove = (e: PointerEvent) => {
+    if (e.pointerType === 'touch') return;
+    tmx = e.clientX / window.innerWidth - 0.5;
+    tmy = e.clientY / window.innerHeight - 0.5;
+  };
   const onScroll = () => kick();
-  const onMotion = () => { reduced = mq.matches; lastS = -1; kick(); };
+  const onMotion = () => { reduced = mq.matches; smoothS = -1; kick(); };
   window.addEventListener('resize', onResize);
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('pointermove', onMove, { passive: true });
   document.addEventListener('visibilitychange', onScroll);
   mq.addEventListener?.('change', onMotion);
-  const ro = new ResizeObserver(() => measureScenes());
+  const ro = new ResizeObserver(() => measure());
   ro.observe(story);
 
   return () => {
     if (raf) cancelAnimationFrame(raf);
     io.disconnect();
     ro.disconnect();
+    story.classList.remove('is-3d');
     window.clearTimeout(resizeTimer);
     window.removeEventListener('resize', onResize);
     window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('pointermove', onMove);
     document.removeEventListener('visibilitychange', onScroll);
     mq.removeEventListener?.('change', onMotion);
   };

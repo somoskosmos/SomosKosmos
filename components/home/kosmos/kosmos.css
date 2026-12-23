@@ -86,47 +86,44 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 .ks-bar { background: var(--ks-bg); }
 .ks-bar > :nth-child(3) { text-align: right; color: var(--ks-grey); }
 
-/* ——— Historia: grilla oscura ——— */
+/* ——— Historia: capas a distintas profundidades ———
+   Sin JS (o antes de arrancar) es texto corrido sobre fondo oscuro. Con JS (.is-3d) el escenario queda fijo,
+   el lienzo dibuja las capas y cada texto flota a su profundidad, sin recuadro. */
 .ks-story { position: relative; background: var(--ks-dark); color: #f2f2f0; }
-.ks-stage {
-  position: sticky; top: 0; height: 100vh; height: 100svh;
-  pointer-events: none; z-index: 0; overflow: hidden; background: var(--ks-dark);
-}
-/* el lienzo ocupa su lugar real (así no se sale de la sección) y la primera escena se sube encima */
-.ks-stage + .ks-scene { margin-top: -100vh; margin-top: -100svh; }
-.ks-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ks-canvas, .ks-track, .ks-story .ks-hint { display: none; }
+.ks-layers { display: flex; flex-direction: column; gap: 96px; padding: calc(var(--hdr) + 80px) var(--pad) 120px; }
+.ks-t { display: flex; flex-direction: column; gap: 18px; max-width: 46ch; }
 .ks-field { position: absolute; left: calc(var(--u) * 54); right: calc(var(--u) * 4); top: calc(var(--u) * 11); bottom: calc(var(--u) * 6); visibility: hidden; }
 .ks-probe { position: absolute; visibility: hidden; font-size: 10px; }
 .ks-probe-mono { font-family: var(--ks-mono), ui-monospace, monospace; }
 
-.ks-scene { position: relative; z-index: 1; height: 170vh; height: 170svh; }
-.ks-scene-origin { height: 130vh; height: 130svh; }
-.ks-closing { height: 120vh; height: 120svh; }
-.ks-scene-in { position: sticky; top: 0; height: 100vh; height: 100svh; }
-/* ventana negra apoyada en la grilla: alineada a celdas a izquierda y arriba */
-.ks-win {
-  position: absolute; left: calc(var(--u) * 4); top: calc(var(--u) * 15); width: calc(var(--u) * 48);
-  background: #000; padding: calc(var(--u) * 2.8); display: flex; flex-direction: column; gap: 16px;
-  will-change: opacity, transform;
-}
-/* cada escena apoya su ventana en un lugar distinto: arriba a la izquierda, a la derecha, abajo, al centro */
-.ks-win-r { left: auto; right: calc(var(--u) * 4); top: 34vh; }
-.ks-win-l { top: 28vh; }
-/* 01: debajo del píxel del centro */
-.ks-win-c0 { left: calc(50% - var(--u) * 28); width: calc(var(--u) * 56); top: calc(50% + var(--u) * 6); align-items: center; text-align: center; }
-/* 04: del ancho de KOSMOS y justo debajo (kosmos-fx pone --wl, --ww y --wt); dos columnas */
-.ks-win-under { left: var(--wl, calc(50% - var(--u) * 40)); width: var(--ww, calc(var(--u) * 80)); top: var(--wt, 60vh); flex-direction: row; gap: calc(var(--u) * 4); }
-.ks-win-col { flex: 1 1 0; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.ks-win-col-b { padding-top: 30px; }
-.ks-win-c { left: calc(50% - var(--u) * 28); width: calc(var(--u) * 56); top: calc(50% - 140px); }
+.ks-story.is-3d .ks-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; z-index: 1; }
+.ks-story.is-3d .ks-canvas { display: block; position: absolute; inset: 0; pointer-events: none; }
+.ks-story.is-3d .ks-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ks-story.is-3d .ks-layers { display: block; position: absolute; inset: 0; padding: 0; pointer-events: none; }
+.ks-story.is-3d .ks-track { display: block; margin-top: -100vh; margin-top: -100svh; }
+.ks-story.is-3d .ks-hint { display: inline-flex; }
+.ks-story.is-3d .ks-t { position: absolute; left: calc(var(--u) * 6); top: calc(var(--u) * 15); width: calc(var(--u) * 50); max-width: none; opacity: 0; will-change: transform, opacity; }
+.ks-story.is-3d .ks-t a { pointer-events: auto; }
+.ks-scene { height: 170vh; height: 170svh; }
+.ks-scene:last-child { height: 120vh; height: 120svh; }
+
+/* sin recuadro: el texto se despega de los píxeles con una sombra del color del fondo */
+.ks-t { text-shadow: 0 0 22px rgba(14, 14, 14, 0.95), 0 0 6px rgba(14, 14, 14, 0.9); }
+.ks-t-r { left: auto !important; right: calc(var(--u) * 6); top: 34vh !important; }
+.ks-t-l { top: 28vh !important; }
+.ks-t-c0 { left: calc(50% - var(--u) * 32) !important; width: calc(var(--u) * 64) !important; top: calc(50% + var(--u) * 2) !important; align-items: center; text-align: center; }
+.ks-t-under { left: var(--wl, calc(50% - var(--u) * 40)) !important; width: var(--ww, calc(var(--u) * 80)) !important; top: var(--wt, 60vh) !important; flex-direction: row; gap: calc(var(--u) * 5); }
+.ks-t-col { flex: 1 1 0; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.ks-t-col-b { padding-top: 34px; }
+.ks-t-c { left: calc(50% - var(--u) * 30) !important; width: calc(var(--u) * 60) !important; top: calc(50% - 130px) !important; gap: 30px; }
 .ks-kicker.ks-kicker { font-size: 15px; line-height: 1.3; letter-spacing: 0; font-weight: 450; color: #bdbdba; }
 .ks-num { color: #8a8a8a; font-size: 13px; display: inline-flex; align-items: center; }
-.ks-lead.ks-lead { font-size: clamp(28px, 2.5vw, 38px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 430; }
-.ks-body { font-size: 16px; line-height: 1.5; color: #bdbdba; }
-.ks-lead-xl.ks-lead-xl { font-size: clamp(40px, 4vw, 64px); line-height: 1; letter-spacing: -0.045em; }
-.ks-statement { font-size: clamp(36px, 3.4vw, 54px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 430; }
-.ks-closing .ks-win { gap: 26px; }
-.ks-hint { position: absolute; left: 50%; bottom: calc(var(--u) * 4); transform: translateX(-50%); display: inline-flex; align-items: center; background: #000; padding: 9px 14px; font-size: 13px; transition: opacity 0.4s, transform 0.4s; }
+.ks-lead.ks-lead { font-size: clamp(32px, 3vw, 46px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 430; }
+.ks-lead-xl.ks-lead-xl { font-size: clamp(44px, 4.6vw, 76px); line-height: 0.98; letter-spacing: -0.045em; }
+.ks-body { font-size: 17px; line-height: 1.5; color: #c9c9c6; max-width: 44ch; }
+.ks-statement { font-size: clamp(40px, 4vw, 64px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 430; }
+.ks-hint { position: absolute; left: 50%; bottom: calc(var(--u) * 4); transform: translateX(-50%); align-items: center; font-size: 13px; color: #bdbdba; transition: opacity 0.4s, transform 0.4s; }
 .ks-hint.is-gone { opacity: 0; transform: translate(-50%, 12px); }
 
 /* ——— Cursor: rastro de píxeles sobre toda la web (blanco en diferencia: tinta sobre claro, claro sobre oscuro) ——— */
@@ -207,7 +204,7 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 /* ——— Tablet ——— */
 @media (max-width: 1100px) {
   .ks-field { left: calc(var(--u) * 50); }
-  .ks-win, .ks-win-l, .ks-win-r { width: calc(var(--u) * 42); }
+  .ks-story.is-3d .ks-t { width: calc(var(--u) * 44); }
   .ks-work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ks-cols { margin-left: 0; }
 }
@@ -225,17 +222,18 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   .ks-bar { grid-template-columns: 1fr 1fr; font-size: 12px; }
   .ks-bar > :nth-child(2) { display: none; }
   .ks-field { left: calc(var(--u) * 2); right: calc(var(--u) * 2); top: calc(var(--hdr) + var(--cell) * 2); bottom: auto; height: 36vh; height: 36svh; }
-  .ks-win, .ks-win-l, .ks-win-r, .ks-win-c0, .ks-win-under, .ks-win-c { left: calc(var(--u) * 2); right: calc(var(--u) * 2); width: auto; top: auto; bottom: calc(var(--u) * 3); padding: 20px; gap: 12px; }
-  .ks-win-c0 { align-items: flex-start; text-align: left; }
-  .ks-win-under { flex-direction: column; gap: 12px; }
-  .ks-win-col { gap: 12px; }
-  .ks-win-col-b { padding-top: 0; }
-  .ks-lead-xl.ks-lead-xl { font-size: 36px; }
+  .ks-story.is-3d .ks-t { left: calc(var(--u) * 2.5) !important; right: calc(var(--u) * 2.5) !important; width: auto !important; top: auto !important; bottom: calc(var(--u) * 7); gap: 12px; }
+  .ks-t-c0 { align-items: flex-start; text-align: left; }
+  .ks-t-under { flex-direction: column; gap: 12px; }
+  .ks-t-col { gap: 12px; }
+  .ks-t-col-b { padding-top: 0; }
+  .ks-lead-xl.ks-lead-xl { font-size: 40px; }
+  .ks-layers { gap: 72px; }
+  .ks-t-under, .ks-t-c0, .ks-t-c { width: auto !important; }
   .ks-band { height: 18vh; min-height: 110px; }
-  .ks-lead.ks-lead { font-size: 25px; }
-  .ks-body { font-size: 15px; }
-  .ks-statement { font-size: 32px; }
-  .ks-closing .ks-win { gap: 20px; }
+  .ks-lead.ks-lead { font-size: 28px; }
+  .ks-body { font-size: 16px; }
+  .ks-statement { font-size: 34px; }
   .ks-sec { padding: 112px var(--pad); }
   .ks-grid { grid-template-columns: 1fr; gap: 24px; }
   .ks-svc a { grid-template-columns: 32px minmax(0, 1fr); row-gap: 10px; }

@@ -35,7 +35,7 @@ check "CTA a /brief/" grep -q 'href="/brief/"' "$ES"
 check "secciones servicios/casos/nosotros/contacto ES" bash -c "grep -q 'id=\"servicios\"' $ES && grep -q 'id=\"casos\"' $ES && grep -q 'id=\"nosotros\"' $ES && grep -q 'id=\"contacto\"' $ES"
 check "ancla #planes sigue existiendo" grep -q 'id="planes"' "$ES"
 check "grilla oscura marcada para el header" grep -q 'data-dark=""' "$ES"
-check "canvas decorativo (aria-hidden)" grep -q 'class="ks-stage" aria-hidden="true"' "$ES"
+check "canvas decorativo (aria-hidden)" grep -q 'class="ks-canvas" aria-hidden="true"' "$ES"
 check "build-id visible" grep -q 'data-build-id="' "$ES"
 
 echo "== reglas"
