@@ -82,13 +82,13 @@ export function initStage(story: HTMLElement): Cleanup {
     if (small) return [{ x: 2 * u, y: hdr + u, w: vw - 4 * u, h: vh * 0.6 - hdr }, f, f, f, f];
     // KOSMOS + su texto forman un bloque centrado en la pantalla
     const textH = wordText ? wordText.offsetHeight : 160;
-    const wordH = Math.min(vh * 0.34, vw * 0.78 * 0.24);
+    const wordH = Math.min(vh * 0.38, vw * 0.9 * 0.24);
     const blockTop = (vh - (wordH + 5 * u + textH)) / 2;
     return [
       { x: vw * 0.03, y: hdr + u, w: vw * 0.94, h: vh - hdr - 3 * u },
-      { x: vw * 0.04, y: vh * 0.15, w: vw * 0.48, h: vh * 0.72 },
-      { x: vw * 0.11, y: Math.max(hdr + u, blockTop), w: vw * 0.78, h: wordH },
-      { x: vw * 0.5, y: vh * 0.17, w: vw * 0.42, h: vh * 0.66 },
+      { x: vw * 0.03, y: vh * 0.12, w: vw * 0.55, h: vh * 0.78 },
+      { x: vw * 0.05, y: Math.max(hdr + u, blockTop), w: vw * 0.9, h: wordH },
+      { x: vw * 0.46, y: vh * 0.12, w: vw * 0.5, h: vh * 0.76 },
       { x: vw * 0.56, y: vh * 0.2, w: vw * 0.32, h: vh * 0.58 },
     ];
   };
@@ -134,14 +134,14 @@ export function initStage(story: HTMLElement): Cleanup {
       }
       const o = orbitPlace(t.k, pos, vw, vh);
       // el texto solo se lee cuando su capa está al frente; gira con ella y se desvanece antes que los píxeles
-      const op = Math.pow(clamp(1 - Math.abs(o.th) / (0.9 * 0.55)), 1.4);
+      const op = Math.pow(clamp(1 - Math.abs(o.th) / 0.55), 1.4);
       if (op < 0.01) { st.opacity = '0'; st.visibility = 'hidden'; continue; }
       const dNow = FOCAL - TZ + o.z;
       const sc = (FOCAL - TZ) / dNow;
       const sw = FOCAL / dNow;
       st.visibility = '';
       st.opacity = op.toFixed(3);
-      st.transform = `translate3d(${((o.x - cam.x) * sw).toFixed(1)}px, ${((o.y - cam.y) * sw).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+      st.transform = `perspective(${FOCAL}px) translate3d(${((o.x - cam.x) * sw).toFixed(1)}px, ${((o.y - cam.y) * sw).toFixed(1)}px, 0) rotateY(${o.yaw.toFixed(4)}rad) scale(${sc.toFixed(4)})`;
       st.pointerEvents = op > 0.6 ? '' : 'none';
       if (op > 0.15) avoid.push({ ...rectOf(t.el), k: op });
     }
