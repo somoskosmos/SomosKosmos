@@ -102,39 +102,13 @@ function Ctas({ locale, start, call, light = false }: { locale: KosmosHomeConten
 }
 
 export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
-  const [, chaos, links, identity, expansion] = c.scenes;
+  const [origin, chaos, links, identity, expansion] = c.scenes;
   return (
     <div id="top" className={`ks ${kosmosSans.variable} ${kosmosMono.variable}`}>
       <KosmosHeader c={c} />
       <KosmosFx />
 
       <main>
-        {/* ——— Hero claro ——— */}
-        <section className="ks-hero" aria-labelledby="ks-h1">
-          <h1 id="ks-h1" className="ks-hero-title">
-            {c.hero.lines.map((l, i) => (
-              <span key={l} className="ks-line">
-                <span style={{ animationDelay: `${0.1 + i * 0.12}s` }}>{l}</span>
-              </span>
-            ))}
-          </h1>
-          <div className="ks-hero-copy">
-            <p data-scramble="">{c.hero.intro}</p>
-            <p>
-              {c.hero.meta.map((m) => (
-                <span key={m} className="block">{m}</span>
-              ))}
-            </p>
-          </div>
-          <div className="ks-bar">
-            <a href={`#${c.ids.story}`}>{c.hero.bar[0]}</a>
-            <span>{c.hero.bar[1]}</span>
-            <span>{c.hero.bar[2]}</span>
-          </div>
-        </section>
-
-        <Band from="#f7f7f7" to="#0e0e0e" />
-
         {/* ——— Historia en la grilla oscura ——— */}
         <section
           id={c.ids.story}
@@ -144,8 +118,14 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
         >
           <PixelStage />
 
+          {/* 01: un solo píxel en el centro y la primera frase (con el h1 de la página) */}
           <div className="ks-scene ks-scene-origin" data-scene="0">
             <div className="ks-scene-in">
+              <div className="ks-win ks-win-c0" data-enter="pixel">
+                <p className="ks-num"><Square />{origin!.num} / 05</p>
+                <h1 className="ks-kicker">{c.hero.lines.join(' ')}</h1>
+                <p className="ks-lead ks-lead-xl">{origin!.lines[0]}</p>
+              </div>
               <p className="ks-hint" aria-hidden="true">
                 <Square />
                 {c.scrollHint} ↓
@@ -153,36 +133,57 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
             </div>
           </div>
 
-          {[chaos!, links!].map((sc, i) => (
-            <div key={sc.num} className="ks-scene" data-scene={i + 1}>
-              <div className="ks-scene-in">
-                <div className={`ks-win ${i === 0 ? 'ks-win-tl' : 'ks-win-r'}`} data-enter={i === 0 ? 'left' : 'right'}>
-                  <p className="ks-num"><Square />{sc.num} / 05</p>
-                  <h2 className="ks-lead">{sc.lines[0]}</h2>
-                  {sc.lines.slice(1).map((l) => (
-                    <p key={l} className="ks-body">{l}</p>
-                  ))}
+          {/* 02: los píxeles se dispersan por toda la pantalla */}
+          <div className="ks-scene" data-scene="1">
+            <div className="ks-scene-in">
+              <div className="ks-win ks-win-tl" data-enter="left">
+                <p className="ks-num"><Square />{chaos!.num} / 05</p>
+                <h2 className="ks-lead">{chaos!.lines[0]}</h2>
+                {chaos!.lines.slice(1).map((l) => <p key={l} className="ks-body">{l}</p>)}
+              </div>
+            </div>
+          </div>
+
+          {/* 03: se conectan en una red (a la izquierda) */}
+          <div className="ks-scene" data-scene="2">
+            <div className="ks-scene-in">
+              <div className="ks-win ks-win-r" data-enter="right">
+                <p className="ks-num"><Square />{links!.num} / 05</p>
+                <h2 className="ks-lead">{links!.lines[0]}</h2>
+                {links!.lines.slice(1).map((l) => <p key={l} className="ks-body">{l}</p>)}
+              </div>
+            </div>
+          </div>
+
+          {/* 04: KOSMOS al centro y el texto debajo, del ancho de la palabra */}
+          <div className="ks-scene" data-scene="3">
+            <div className="ks-scene-in">
+              <div className="ks-win ks-win-under" data-enter="wipe">
+                <div className="ks-win-col">
+                  <p className="ks-num"><Square />{identity!.num} / 05</p>
+                  <p className="sr-only">{c.wordmarkSr}</p>
+                  <h2 className="ks-lead">{identity!.title}</h2>
+                </div>
+                <div className="ks-win-col ks-win-col-b">
+                  {identity!.lines.map((l) => <p key={l} className="ks-body">{l}</p>)}
                 </div>
               </div>
             </div>
-          ))}
+          </div>
 
-          {[identity!, expansion!].map((sc, i) => (
-            <div key={sc.num} className="ks-scene" data-scene={i + 3}>
-              <div className="ks-scene-in">
-                <div className={`ks-win ${i === 0 ? 'ks-win-br' : 'ks-win-bl'}`} data-enter={i === 0 ? 'wipe' : 'up'}>
-                  <p className="ks-num"><Square />{sc.num} / 05</p>
-                  {i === 0 ? <p className="sr-only">{c.wordmarkSr}</p> : null}
-                  <h2 className="ks-lead">{sc.title}</h2>
-                  {sc.lines.map((l) => (
-                    <p key={l} className="ks-body">{l}</p>
-                  ))}
-                </div>
+          {/* 05: la marca en cada lugar (web, celular, posteo, tarjeta, ícono) a la derecha */}
+          <div className="ks-scene" data-scene="4">
+            <div className="ks-scene-in">
+              <div className="ks-win ks-win-l" data-enter="up">
+                <p className="ks-num"><Square />{expansion!.num} / 05</p>
+                <h2 className="ks-lead">{expansion!.title}</h2>
+                {expansion!.lines.map((l) => <p key={l} className="ks-body">{l}</p>)}
               </div>
             </div>
-          ))}
+          </div>
 
-          <div className="ks-scene ks-closing">
+          {/* cierre: la ventana al centro, rodeada por un halo de píxeles */}
+          <div className="ks-scene ks-closing" data-scene="5">
             <div className="ks-scene-in">
               <div className="ks-win ks-win-c" data-enter="pixel">
                 <p className="ks-statement">{c.closing.statement}</p>
@@ -278,7 +279,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
         </section>
       </main>
 
-      <Band from="#f7f7f7" to="#0d0d0d" />
+      <Band from="#f7f7f7" to="#0e0e0e" />
 
       {/* ——— Contacto + pie (oscuro, con la grilla y la palabra que se arma) ——— */}
       <footer id={c.ids.contact} className="ks-foot" data-dark="">
@@ -305,7 +306,6 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
             <Link href={pathFor(c.locale, ['privacidad'])}>{c.footer.privacy}</Link>
           </nav>
         </div>
-        <div className="ks-foot-word" aria-hidden="true" />
         <p className="ks-mono-p ks-muted ks-build">
           © {new Date().getFullYear()} Somos Kosmos · {c.footer.build} <span data-build-id={BUILD}>{BUILD}</span>
         </p>

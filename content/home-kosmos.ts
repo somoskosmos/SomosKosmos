@@ -74,11 +74,10 @@ const ES: KosmosHomeContent = {
   scrollHint: 'Bajá',
   wordmarkSr: 'Kosmos',
   scenes: [
-    { num: '01', lines: [] },
+    { num: '01', lines: ['Todo empieza con una idea.'] },
     {
       num: '02',
       lines: [
-        'Todo empieza con una idea.',
         'Después llegan las preguntas, las posibilidades, los objetivos y las decisiones.',
         'Muchas piezas. Poco orden. Sin una dirección clara.',
       ],
@@ -86,7 +85,7 @@ const ES: KosmosHomeContent = {
     {
       num: '03',
       lines: [
-        'El desafío no es tener más piezas. Es encontrar cómo conectarlas.',
+        'El desafío es conectar ideas, propósito y objetivos.',
         'En Kosmos transformamos ideas dispersas en una dirección clara, con estrategia, prioridades y objetivos definidos.',
       ],
     },
@@ -100,10 +99,10 @@ const ES: KosmosHomeContent = {
     },
     {
       num: '05',
-      title: 'Pero una marca no termina en su identidad.',
+      title: 'Una marca no termina en su identidad.',
       lines: [
-        'Diseñamos y desarrollamos sitios web pensados para mucho más que verse bien: comunicar, conectar con las personas correctas y generar oportunidades.',
-        'Con estrategia, diseño y desarrollo, hacemos que tu presencia digital trabaje para tu negocio.',
+        'Vive en tu web, en tus redes, en cada pieza y en cada contacto con tus clientes.',
+        'Diseñamos y desarrollamos todo como un solo sistema, para que tu presencia digital trabaje para tu negocio.',
       ],
     },
   ],
@@ -194,11 +193,10 @@ const EN: KosmosHomeContent = {
   scrollHint: 'Scroll',
   wordmarkSr: 'Kosmos',
   scenes: [
-    { num: '01', lines: [] },
+    { num: '01', lines: ['Everything starts with an idea.'] },
     {
       num: '02',
       lines: [
-        'Everything starts with an idea.',
         'Then come the questions, possibilities, goals and decisions.',
         'Many moving pieces. Little structure. No clear direction.',
       ],
@@ -206,7 +204,7 @@ const EN: KosmosHomeContent = {
     {
       num: '03',
       lines: [
-        "The challenge isn't having more pieces. It's knowing how to connect them.",
+        'The challenge is connecting ideas, purpose and goals.',
         'At Kosmos, we turn scattered ideas into a clear direction through strategy, priorities and defined goals.',
       ],
     },
@@ -220,10 +218,10 @@ const EN: KosmosHomeContent = {
     },
     {
       num: '05',
-      title: "But a brand doesn't end with its identity.",
+      title: "A brand doesn't end with its identity.",
       lines: [
-        'We design and develop websites built to do more than look good: communicate, connect with the right people and create opportunities.',
-        'Through strategy, design and development, we make your digital presence work for your business.',
+        'It lives on your website, your social media, every piece and every touchpoint with your clients.',
+        'We design and develop all of it as one system, so your digital presence works for your business.',
       ],
     },
   ],

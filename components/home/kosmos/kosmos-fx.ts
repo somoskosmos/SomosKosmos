@@ -2,7 +2,7 @@
 // Todo es decorativo: el texto ya está completo en el HTML y se lee sin JS y con movimiento reducido.
 // Los píxeles siempre son cuadrados (fillRect).
 import {
-  buildScenes, drawFrame, flicker, makeBackdrop, rng, STATE_COUNT, WORD_STYLES, wordCells,
+  buildScenes, drawFrame, flicker, makeBackdrop, rng, STATE_COUNT, WORD_STYLES,
   type Backdrop, type Rect, type Scenes, type WordStyle,
 } from './pixel-engine';
 
@@ -68,7 +68,8 @@ export function initStage(story: HTMLElement): Cleanup {
         continue;
       }
       const f = (y - tops[i]!) / Math.max(1, heights[i]!);
-      const inP = easeOut(clamp((f + 0.08) / 0.2));
+      // la primera ventana ya está a la vista al cargar
+      const inP = i === 0 ? 1 : easeOut(clamp((f + 0.08) / 0.2));
       const outP = clamp((f - 0.3) / 0.12);
       const rest = 100 * (1 - inP);
       let tr = '';
@@ -100,15 +101,22 @@ export function initStage(story: HTMLElement): Cleanup {
 
   // zona de cada escena: el caos ocupa toda la pantalla, la red va a la izquierda, la palabra al centro
   // y la web a la derecha (en mobile, todo arriba y el texto abajo)
-  const fieldsFor = (vw: number, vh: number, small: boolean, f: Rect): [Rect, Rect, Rect, Rect] => {
+  const closeWin = story.querySelector<HTMLElement>('.ks-closing .ks-win');
+  const wordWin = story.querySelector<HTMLElement>('.ks-win-under');
+  const fieldsFor = (vw: number, vh: number, small: boolean, f: Rect): [Rect, Rect, Rect, Rect, Rect] => {
     const hdr = cssPx(story, '--hdr', 64);
     const u = cssPx(story, '--u', 10);
-    if (small) return [{ x: 2 * u, y: hdr + u, w: vw - 4 * u, h: vh * 0.6 - hdr }, f, f, f];
+    // la ventana final está en una capa sticky del alto de la pantalla: su offset es su lugar en pantalla
+    const close = closeWin
+      ? { x: closeWin.offsetLeft, y: closeWin.offsetTop, w: closeWin.offsetWidth, h: closeWin.offsetHeight }
+      : { x: vw * 0.3, y: vh * 0.35, w: vw * 0.4, h: vh * 0.3 };
+    if (small) return [{ x: 2 * u, y: hdr + u, w: vw - 4 * u, h: vh * 0.6 - hdr }, f, f, f, close];
     return [
       { x: vw * 0.03, y: hdr + u, w: vw * 0.94, h: vh - hdr - 3 * u },
       { x: vw * 0.04, y: vh * 0.15, w: vw * 0.48, h: vh * 0.72 },
-      { x: vw * 0.11, y: vh * 0.1, w: vw * 0.78, h: vh * 0.8 },
-      { x: vw * 0.49, y: vh * 0.15, w: vw * 0.46, h: vh * 0.72 },
+      { x: vw * 0.11, y: vh * 0.12, w: vw * 0.78, h: vh * 0.44 },
+      { x: vw * 0.5, y: vh * 0.16, w: vw * 0.45, h: vh * 0.7 },
+      close,
     ];
   };
 
@@ -126,6 +134,14 @@ export function initStage(story: HTMLElement): Cleanup {
     const small = vw < 768;
     backdrop = makeBackdrop(vw, vh, cell, dpr, getComputedStyle(mono).fontFamily);
     scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story) });
+    // la ventana de la escena KOSMOS toma el ancho exacto de la palabra y va justo debajo
+    if (wordWin) {
+      const b = scenes.wordBox;
+      const u = cssPx(story, '--u', 10);
+      wordWin.style.setProperty('--wl', `${b.x}px`);
+      wordWin.style.setProperty('--ww', `${b.w}px`);
+      wordWin.style.setProperty('--wt', `${b.y + b.h + 4 * u}px`);
+    }
     measureScenes();
     lastS = -1;
   };
@@ -207,7 +223,7 @@ export function initBands(root: ParentNode = document): Cleanup {
     const ctx = canvas.getContext('2d');
     if (!ctx) return [];
     band.classList.add('is-live');
-    return [{ band, canvas, ctx, noise: new Float32Array(0), cols: 0, rows: 0, size: 18, dpr: 1, p: -1, shown: -1 }];
+    return [{ band, canvas, ctx, noise: new Float32Array(0), cols: 0, rows: 0, size: 18, dpr: 1, p: -1, shown: -1, bd: null as Backdrop | null }];
   });
   if (!items.length) return () => {};
   const reduced = reducedNow();
@@ -226,17 +242,30 @@ export function initBands(root: ParentNode = document): Cleanup {
       it.noise = new Float32Array(it.cols * it.rows);
       for (let i = 0; i < it.noise.length; i++) it.noise[i] = rand();
       it.shown = -1;
+      // la parte oscura lleva la misma trama de caracteres que la grilla
+      const mono = document.querySelector<HTMLElement>('.ks-probe-mono');
+      it.bd = makeBackdrop(r.width, r.height, it.size / 3, it.dpr, mono ? getComputedStyle(mono).fontFamily : 'monospace');
     }
+  };
+  const isDark = (hex: string) => {
+    const v = parseInt(hex.replace('#', ''), 16);
+    return ((v >> 16) & 255) + ((v >> 8) & 255) + (v & 255) < 200;
   };
 
   const draw = (it: (typeof items)[number]) => {
     const { ctx, canvas, cols, rows, size, dpr } = it;
     const from = it.band.dataset.from || '#f7f7f7';
     const to = it.band.dataset.to || '#0e0e0e';
+    const bd = it.bd;
+    const toDark = isDark(to) && bd;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = from;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (isDark(from) && bd) ctx.drawImage(bd.canvas, 0, 0);
+    else { ctx.fillStyle = from; ctx.fillRect(0, 0, canvas.width, canvas.height); }
     ctx.fillStyle = to;
+    const block = (x: number, y: number, w: number, h: number) => {
+      if (toDark && bd) ctx.drawImage(bd.canvas, x, y, w, h, x, y, w, h);
+      else ctx.fillRect(x, y, w, h);
+    };
     // cada bloque se enciende cuando el umbral (que baja con el scroll) pasa por debajo de su altura + ruido
     const T = 1.08 - it.p * 1.1;
     const s = size * dpr;
@@ -244,12 +273,13 @@ export function initBands(root: ParentNode = document): Cleanup {
       const rf = (r + 1) / rows;
       for (let c = 0; c < cols; c++) {
         if (rf + (it.noise[r * cols + c]! - 0.5) * 0.7 > T) {
-          ctx.fillRect(Math.round(c * s), Math.round(r * s), Math.ceil(s), Math.ceil(s));
+          block(Math.round(c * s), Math.round(r * s), Math.ceil(s), Math.ceil(s));
         }
       }
     }
     // la última fila siempre llena: empalma sin corte con la sección siguiente
-    ctx.fillRect(0, Math.round((rows - 1) * s), canvas.width, canvas.height);
+    const lastY = Math.round((rows - 1) * s);
+    block(0, lastY, canvas.width, canvas.height - lastY);
     it.shown = it.p;
   };
 
@@ -281,189 +311,110 @@ export function initBands(root: ParentNode = document): Cleanup {
   };
 }
 
-/* ————— Hero: píxeles sueltos que flotan, siguen un poco al mouse y caen hacia la grilla al bajar ————— */
+/* ————— Cursor: rastro de píxeles en toda la web. Blanco en modo diferencia: tinta sobre claro, claro sobre oscuro ————— */
 
-export function initHeroPixels(hero: HTMLElement): Cleanup {
-  if (reducedNow()) return () => {};
+export function initCursor(root: HTMLElement): Cleanup {
+  if (reducedNow() || window.matchMedia('(hover: none)').matches) return () => {};
   const canvas = document.createElement('canvas');
-  canvas.className = 'ks-hero-px';
+  canvas.className = 'ks-cursor';
   canvas.setAttribute('aria-hidden', 'true');
-  hero.prepend(canvas);
+  root.appendChild(canvas);
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => {};
-  const rand = rng(7);
-  let W = 0, H = 0, dpr = 1, cell = 6, raf = 0, visible = true;
-  let mx = 0.5, my = 0.5, tmx = 0.5, tmy = 0.5;
-  type P = { x: number; y: number; s: number; z: number; ph: number; fall: number; a: number };
-  let ps: P[] = [];
-
+  let cols = 0, rows = 0, cell = 6, dpr = 1, raf = 0;
+  let trail = new Float32Array(0);
+  let live = 0;
   const build = () => {
-    const r = hero.getBoundingClientRect();
-    W = r.width; H = r.height;
     dpr = Math.min(2, window.devicePixelRatio || 1);
-    cell = cssPx(hero, '--cell', 6);
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    const small = W < 768;
-    const n = small ? 46 : 110;
-    ps = Array.from({ length: n }, () => {
-      // más densos a la derecha y abajo, donde no está el título
-      const x = small ? rand() : Math.pow(rand(), 0.55);
-      const y = small ? 0.45 + rand() * 0.5 : 0.15 + Math.pow(rand(), 0.7) * 0.8;
-      const big = rand();
-      return {
-        x: x * W, y: y * H,
-        s: big < 0.7 ? 1 : big < 0.93 ? 2 : 3,
-        z: 0.3 + rand() * 0.9, ph: rand() * 100, fall: 0.5 + rand() * 0.9, a: 0.35 + rand() * 0.65,
-      };
-    });
+    cell = cssPx(root, '--cell', 6);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    cols = Math.ceil(window.innerWidth / cell);
+    rows = Math.ceil(window.innerHeight / cell);
+    trail = new Float32Array(cols * rows);
   };
-
-  const frame = (t: number) => {
+  const frame = () => {
     raf = 0;
-    mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
-    const p = clamp(window.scrollY / Math.max(1, H));
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const q of ps) {
-      const x = q.x + Math.sin(t * 0.00035 + q.ph) * 10 * q.z + (mx - 0.5) * -40 * q.z;
-      const y = q.y + Math.cos(t * 0.0003 + q.ph * 1.3) * 8 * q.z + (my - 0.5) * -24 * q.z + p * p * H * 0.9 * q.fall;
-      const s = cell * q.s;
-      // ajusta a la grilla para que siempre se lean como píxeles de la misma trama
-      const X = Math.round(x / cell) * cell;
-      const Y = Math.round(y / cell) * cell;
-      ctx.fillStyle = `rgba(13,13,13,${(q.a * (0.55 + 0.45 * Math.sin(t * 0.0012 + q.ph))).toFixed(3)})`;
-      ctx.fillRect(X * dpr, Y * dpr, (s - 1) * dpr, (s - 1) * dpr);
-    }
-    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
-  };
-  const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
-  const onMove = (e: PointerEvent) => { tmx = e.clientX / window.innerWidth; tmy = e.clientY / window.innerHeight; };
-  const io = new IntersectionObserver((en) => {
-    visible = en.some((e) => e.isIntersecting);
-    if (visible) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; }
-  });
-  io.observe(hero);
-  build();
-  kick();
-  const onResize = () => build();
-  window.addEventListener('pointermove', onMove, { passive: true });
-  window.addEventListener('resize', onResize);
-  document.addEventListener('visibilitychange', kick);
-  return () => {
-    if (raf) cancelAnimationFrame(raf);
-    io.disconnect();
-    canvas.remove();
-    window.removeEventListener('pointermove', onMove);
-    window.removeEventListener('resize', onResize);
-    document.removeEventListener('visibilitychange', kick);
-  };
-}
-
-/* ————— Pie: grilla oscura con rastro del mouse y la palabra KOSMOS que se arma al llegar ————— */
-
-export function initFootGrid(foot: HTMLElement): Cleanup {
-  const canvas = foot.querySelector<HTMLCanvasElement>('.ks-foot-canvas');
-  const wordEl = foot.querySelector<HTMLElement>('.ks-foot-word');
-  const mono = document.querySelector<HTMLElement>('.ks-probe-mono');
-  const ctx = canvas?.getContext('2d');
-  if (!canvas || !wordEl || !ctx) return () => {};
-  const reduced = reducedNow();
-  const rand = rng(31);
-  let bd: Backdrop | null = null;
-  let trail = new Float32Array(0);
-  let cols = 0, rows = 0, cell = 6, dpr = 1, raf = 0, visible = false, lastFlicker = 0;
-  let pts: { c: number; r: number; sc: number; sr: number; d: number }[] = [];
-  let p = 0;
-
-  const build = () => {
-    const r = foot.getBoundingClientRect();
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    cell = cssPx(foot, '--cell', 6);
-    canvas.width = Math.round(r.width * dpr);
-    canvas.height = Math.round(r.height * dpr);
-    cols = Math.ceil(r.width / cell);
-    rows = Math.ceil(r.height / cell);
-    bd = makeBackdrop(r.width, r.height, cell, dpr, mono ? getComputedStyle(mono).fontFamily : 'monospace');
-    trail = new Float32Array(cols * rows);
-    const w = wordEl.getBoundingClientRect();
-    const c0 = Math.ceil((w.left - r.left) / cell);
-    const r0 = Math.ceil((w.top - r.top) / cell);
-    const fc = Math.floor(w.width / cell);
-    const fr = Math.floor(w.height / cell);
-    const word = wordCells(c0, r0, fc, fr, false, wordStyle(foot));
-    // cada píxel de la palabra sale de un lugar al azar del pie
-    pts = word.map((q) => ({ c: q.c, r: q.r, sc: Math.floor(rand() * cols), sr: Math.floor(rand() * rows * 0.7), d: rand() }));
-  };
-
-  const draw = (t: number) => {
-    if (!bd) return;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.drawImage(bd.canvas, 0, 0);
     const s = cell * dpr;
     const inset = Math.max(1, Math.round(dpr));
     const size = Math.round(s) - inset * 2;
-    // rastro del mouse
+    live = 0;
     for (let i = 0; i < trail.length; i++) {
       const a = trail[i]!;
-      if (a < 0.02) continue;
-      ctx.fillStyle = `rgba(242,242,240,${(a * 0.85).toFixed(3)})`;
+      if (a < 0.02) { trail[i] = 0; continue; }
+      live++;
+      ctx.fillStyle = `rgba(255,255,255,${(a * 0.9).toFixed(3)})`;
       ctx.fillRect(Math.round((i % cols) * s) + inset, Math.round(Math.floor(i / cols) * s) + inset, size, size);
-      trail[i] = a * 0.93;
+      trail[i] = a * 0.92;
     }
-    // la palabra se arma con el scroll (y respira apenas cuando está armada)
-    for (const q of pts) {
-      const k = reduced ? 1 : easeOut(clamp((p - q.d * 0.35) / 0.65));
-      const c = q.sc + (q.c - q.sc) * k;
-      const r = q.sr + (q.r - q.sr) * k;
-      const a = (0.25 + 0.75 * k) * (reduced ? 1 : 0.86 + 0.14 * Math.sin(t * 0.002 - q.c * 0.15));
-      ctx.fillStyle = `rgba(242,242,240,${a.toFixed(3)})`;
-      ctx.fillRect(Math.round(c * s) + inset, Math.round(r * s) + inset, size, size);
-    }
+    if (live) raf = requestAnimationFrame(frame);
   };
-
-  const frame = (t: number) => {
-    raf = 0;
-    const r = foot.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const target = clamp((vh - r.top) / Math.min(r.height, vh * 1.1));
-    p += (target - p) * 0.08;
-    if (bd && !reduced && t - lastFlicker > 90) { flicker(bd, 0.012, rand); lastFlicker = t; }
-    draw(t);
-    if (visible && !document.hidden && !reduced) raf = requestAnimationFrame(frame);
-  };
-  const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
   const onMove = (e: PointerEvent) => {
-    if (reduced || !cols) return;
-    const r = foot.getBoundingClientRect();
-    const c = Math.floor((e.clientX - r.left) / cell);
-    const rr = Math.floor((e.clientY - r.top) / cell);
+    if (e.pointerType === 'touch' || !cols) return;
+    const c = Math.floor(e.clientX / cell);
+    const r = Math.floor(e.clientY / cell);
     for (let dy = -2; dy <= 2; dy++) {
       for (let dx = -2; dx <= 2; dx++) {
-        const cc = c + dx, ry = rr + dy;
-        if (cc < 0 || ry < 0 || cc >= cols || ry >= rows || dx * dx + dy * dy > 5) continue;
-        const i = ry * cols + cc;
+        const cc = c + dx, rr = r + dy;
+        if (cc < 0 || rr < 0 || cc >= cols || rr >= rows || dx * dx + dy * dy > 5) continue;
+        const i = rr * cols + cc;
         trail[i] = Math.max(trail[i]!, 1 - (dx * dx + dy * dy) / 7);
       }
     }
-    kick();
+    if (!raf) raf = requestAnimationFrame(frame);
+  };
+  build();
+  window.addEventListener('pointermove', onMove, { passive: true });
+  window.addEventListener('resize', build);
+  return () => {
+    if (raf) cancelAnimationFrame(raf);
+    canvas.remove();
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('resize', build);
+  };
+}
+
+/* ————— Pie: la misma grilla oscura de caracteres que titilan ————— */
+
+export function initFootGrid(foot: HTMLElement): Cleanup {
+  const canvas = foot.querySelector<HTMLCanvasElement>('.ks-foot-canvas');
+  const mono = document.querySelector<HTMLElement>('.ks-probe-mono');
+  const ctx = canvas?.getContext('2d');
+  if (!canvas || !ctx) return () => {};
+  const reduced = reducedNow();
+  const rand = rng(31);
+  let bd: Backdrop | null = null;
+  let raf = 0, visible = false, lastFlicker = 0;
+  const build = () => {
+    const r = foot.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+    bd = makeBackdrop(r.width, r.height, cssPx(foot, '--cell', 6), dpr, mono ? getComputedStyle(mono).fontFamily : 'monospace');
+    draw();
+  };
+  const draw = () => { if (bd) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bd.canvas, 0, 0); } };
+  const frame = (t: number) => {
+    raf = 0;
+    if (bd && t - lastFlicker > 90) { flicker(bd, 0.012, rand); lastFlicker = t; draw(); }
+    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
   };
   const io = new IntersectionObserver((en) => {
     visible = en.some((e) => e.isIntersecting);
-    if (visible) { if (reduced) { p = 1; draw(0); } else kick(); }
-    else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (visible && !reduced && !raf) raf = requestAnimationFrame(frame);
+    else if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
   });
   build();
   io.observe(foot);
-  document.fonts?.ready.then(() => { build(); if (reduced) draw(0); }).catch(() => {});
+  document.fonts?.ready.then(build).catch(() => {});
   let rt = 0;
-  const onResize = () => { window.clearTimeout(rt); rt = window.setTimeout(() => { build(); kick(); if (reduced) draw(0); }, 150); };
-  foot.addEventListener('pointermove', onMove, { passive: true });
+  const onResize = () => { window.clearTimeout(rt); rt = window.setTimeout(build, 150); };
   window.addEventListener('resize', onResize);
   return () => {
     if (raf) cancelAnimationFrame(raf);
     io.disconnect();
-    foot.removeEventListener('pointermove', onMove);
     window.removeEventListener('resize', onResize);
   };
 }
@@ -496,7 +447,6 @@ export function initPageFx(root: HTMLElement): Cleanup {
   const darks = Array.from(root.querySelectorAll<HTMLElement>('[data-dark]'));
   const fills = Array.from(root.querySelectorAll<HTMLElement>('.ks-fill'));
   const words = fills.map((f) => Array.from(f.querySelectorAll<HTMLElement>('.w')));
-  const heroHint = root.querySelector<HTMLElement>('.ks-bar a');
   const marquee = root.querySelector<HTMLElement>('.ks-marquee-move');
 
   // textos que aparecen al entrar en pantalla (solo si hay movimiento; sin JS se ven siempre)
@@ -523,7 +473,6 @@ export function initPageFx(root: HTMLElement): Cleanup {
       });
       header.classList.toggle('is-dark', dark);
     }
-    heroHint?.classList.toggle('is-gone', y > 30);
     const vh = window.innerHeight;
     fills.forEach((f, k) => {
       const r = f.getBoundingClientRect();
@@ -576,10 +525,9 @@ export function initPageFx(root: HTMLElement): Cleanup {
 export function initHome(root: HTMLElement): Cleanup {
   const offs: Cleanup[] = [initPageFx(root), initBands(root)];
   const story = root.querySelector<HTMLElement>('.ks-story');
-  const hero = root.querySelector<HTMLElement>('.ks-hero');
   const foot = root.querySelector<HTMLElement>('.ks-foot');
   if (story) offs.push(initStage(story));
-  if (hero) offs.push(initHeroPixels(hero));
+  offs.push(initCursor(root));
   if (foot) offs.push(initFootGrid(foot));
   return () => offs.forEach((f) => f());
 }

@@ -9,8 +9,9 @@ export interface Layout {
   vw: number;
   vh: number;
   cell: number;
-  /** zona de los píxeles en cada escena (caos, red, palabra, web), en px: cada escena se apoya en un lugar distinto */
-  fields: [Rect, Rect, Rect, Rect];
+  /** zona de los píxeles en cada escena (caos, red, palabra, piezas, cierre), en px: cada escena usa un lugar distinto.
+   *  La del cierre es la ventana del texto final: los píxeles la rodean como un halo. */
+  fields: [Rect, Rect, Rect, Rect, Rect];
   small: boolean;
   /** cómo se dibuja la palabra KOSMOS */
   word?: WordStyle;
@@ -31,9 +32,11 @@ export interface Scenes {
   states: PixelState[];
   delay: Float32Array;
   phase: Float32Array;
+  /** caja de la palabra KOSMOS en px (para alinear su ventana de texto con la palabra) */
+  wordBox: Rect;
 }
 
-export const STATE_COUNT = 5;
+export const STATE_COUNT = 6;
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@*+=?!<>/';
 
 export function rng(seed: number) {
@@ -229,35 +232,70 @@ export function wordCells(c0: number, r0: number, fc: number, fr: number, small:
   return pts;
 }
 
-/** Esquema de una página web en celdas: barra, bloque de texto con botón, imagen, tres tarjetas y pie. */
-function systemCells(c0: number, r0: number, fc: number, fr: number): Pt[] {
-  const pts: Pt[] = [];
-  const rect = (x: number, y: number, w: number, h: number, fill: 'none' | 'check' | 'solid', a = 1) => {
-    const X0 = c0 + Math.round(x * fc);
-    const Y0 = r0 + Math.round(y * fr);
-    const X1 = c0 + Math.round((x + w) * fc) - 1;
-    const Y1 = r0 + Math.round((y + h) * fr) - 1;
-    for (let r = Y0; r <= Y1; r++) {
-      for (let c = X0; c <= X1; c++) {
-        const edge = r === Y0 || r === Y1 || c === X0 || c === X1;
-        if (edge) pts.push({ c, r, a });
-        else if (fill === 'solid') pts.push({ c, r, a: 0.85 });
-        else if (fill === 'check' && (r + c) % 2 === 0) pts.push({ c, r, a: 0.45 });
-      }
+/** Rectángulo en celdas dentro de una zona (x, y, w, h en fracciones de la zona). */
+function rectIn(pts: Pt[], z: Zone, x: number, y: number, w: number, h: number, fill: 'none' | 'check' | 'solid', a = 1) {
+  const X0 = z.c0 + Math.round(x * z.fc);
+  const Y0 = z.r0 + Math.round(y * z.fr);
+  const X1 = z.c0 + Math.round((x + w) * z.fc) - 1;
+  const Y1 = z.r0 + Math.round((y + h) * z.fr) - 1;
+  for (let r = Y0; r <= Y1; r++) {
+    for (let c = X0; c <= X1; c++) {
+      const edge = r === Y0 || r === Y1 || c === X0 || c === X1;
+      if (edge) pts.push({ c, r, a });
+      else if (fill === 'solid') pts.push({ c, r, a: 0.85 * a });
+      else if (fill === 'check' && (r + c) % 2 === 0) pts.push({ c, r, a: 0.4 * a });
     }
-  };
-  rect(0, 0, 1, 0.08, 'none');
-  rect(0, 0.15, 0.53, 0.37, 'none');
-  rect(0.05, 0.22, 0.38, 0.05, 'solid', 0.85);
-  rect(0.05, 0.3, 0.28, 0.05, 'solid', 0.85);
-  rect(0.05, 0.41, 0.15, 0.06, 'solid', 1);
-  rect(0.58, 0.15, 0.42, 0.37, 'check');
-  rect(0, 0.6, 0.3, 0.26, 'none');
-  rect(0.35, 0.6, 0.3, 0.26, 'none');
-  rect(0.7, 0.6, 0.3, 0.26, 'none');
-  rect(0, 0.93, 1, 0.07, 'none');
+  }
+}
+
+/** La marca en cada lugar: una web, un celular, un posteo, una tarjeta y un ícono, armados con la misma trama. */
+function piecesCells(z: Zone): Pt[] {
+  const pts: Pt[] = [];
+  // web
+  rectIn(pts, z, 0, 0.04, 0.66, 0.54, 'none');
+  rectIn(pts, z, 0, 0.04, 0.66, 0.07, 'none', 0.6);
+  rectIn(pts, z, 0.04, 0.18, 0.28, 0.06, 'solid');
+  rectIn(pts, z, 0.04, 0.28, 0.2, 0.035, 'solid', 0.6);
+  rectIn(pts, z, 0.04, 0.33, 0.24, 0.035, 'solid', 0.6);
+  rectIn(pts, z, 0.04, 0.43, 0.1, 0.06, 'solid');
+  rectIn(pts, z, 0.37, 0.16, 0.25, 0.36, 'check');
+  // celular
+  rectIn(pts, z, 0.73, 0, 0.27, 0.64, 'none');
+  rectIn(pts, z, 0.82, 0.03, 0.09, 0.02, 'solid', 0.6);
+  rectIn(pts, z, 0.76, 0.08, 0.21, 0.2, 'check');
+  rectIn(pts, z, 0.76, 0.32, 0.17, 0.035, 'solid', 0.7);
+  rectIn(pts, z, 0.76, 0.37, 0.13, 0.035, 'solid', 0.5);
+  rectIn(pts, z, 0.76, 0.5, 0.21, 0.07, 'solid');
+  // posteo
+  rectIn(pts, z, 0, 0.66, 0.3, 0.34, 'check');
+  // tarjeta
+  rectIn(pts, z, 0.36, 0.7, 0.3, 0.2, 'none');
+  rectIn(pts, z, 0.39, 0.74, 0.04, 0.045, 'solid');
+  rectIn(pts, z, 0.39, 0.83, 0.15, 0.025, 'solid', 0.6);
+  // ícono
+  rectIn(pts, z, 0.77, 0.74, 0.16, 0.18, 'solid', 0.9);
   return pts;
 }
+
+/** Cierre: halo de píxeles alrededor de la ventana final, más denso pegado al borde y más suelto hacia afuera. */
+function haloCells(z: Zone, cols: number, rows: number, rand: () => number): Pt[] {
+  const pts: Pt[] = [];
+  const D = 14;
+  const x0 = z.c0, y0 = z.r0, x1 = z.c0 + z.fc, y1 = z.r0 + z.fr;
+  for (let r = Math.max(0, y0 - D); r < Math.min(rows, y1 + D); r++) {
+    for (let c = Math.max(0, x0 - D); c < Math.min(cols, x1 + D); c++) {
+      const dx = c < x0 ? x0 - c : c >= x1 ? c - x1 + 1 : 0;
+      const dy = r < y0 ? y0 - r : r >= y1 ? r - y1 + 1 : 0;
+      const d = Math.max(dx, dy);
+      if (d === 0) continue;
+      const k = 1 - d / D;
+      if (k > 0 && rand() < Math.pow(k, 1.7)) pts.push({ c, r, a: 0.25 + 0.75 * k });
+    }
+  }
+  return pts;
+}
+
+type Zone = { c0: number; r0: number; fc: number; fr: number };
 
 export function buildScenes(layout: Layout): Scenes {
   const { vw, vh, cell, small } = layout;
@@ -271,6 +309,7 @@ export function buildScenes(layout: Layout): Scenes {
   const zChaos = zone(layout.fields[0]);
   const zWord = zone(layout.fields[2]);
   const zSys = zone(layout.fields[3]);
+  const zClose = zone(layout.fields[4]);
   const { c0, r0, fc, fr } = zone(layout.fields[1]);
   const rand = rng(20261222);
 
@@ -314,8 +353,9 @@ export function buildScenes(layout: Layout): Scenes {
   const pts2 = [...nodePts, ...links];
   const word = wordCells(zWord.c0, zWord.r0, zWord.fc, zWord.fr, small, layout.word ?? 'bloque');
   const pts3 = word.length ? word : nodePts;
-  const pts4 = systemCells(zSys.c0, zSys.r0, zSys.fc, zSys.fr);
-  const n = Math.min(small ? 2200 : 4200, Math.max(pts2.length, pts3.length, pts4.length, small ? 160 : 320));
+  const pts4 = piecesCells(zSys);
+  const pts5 = haloCells(zClose, cols, rows, rand);
+  const n = Math.min(small ? 2200 : 4200, Math.max(pts2.length, pts3.length, pts4.length, pts5.length, small ? 160 : 320));
 
   const s0 = make(n);
   const cc = Math.floor(cols / 2);
@@ -348,6 +388,10 @@ export function buildScenes(layout: Layout): Scenes {
   const s2 = assign(s1, pts2, n, rand);
   const s3 = assign(s2, pts3, n, rand);
   const s4 = assign(s3, pts4, n, rand);
+  const s5 = assign(s4, pts5.length ? pts5 : pts4, n, rand);
+  let wc0 = Infinity, wc1 = -Infinity, wr0 = Infinity, wr1 = -Infinity;
+  for (const q of word) { wc0 = Math.min(wc0, q.c); wc1 = Math.max(wc1, q.c); wr0 = Math.min(wr0, q.r); wr1 = Math.max(wr1, q.r); }
+  const wordBox = { x: wc0 * cell, y: wr0 * cell, w: (wc1 - wc0 + 1) * cell, h: (wr1 - wr0 + 1) * cell };
 
   const delay = new Float32Array(n);
   const phase = new Float32Array(n);
@@ -355,7 +399,7 @@ export function buildScenes(layout: Layout): Scenes {
     delay[i] = rand();
     phase[i] = rand() * 1000;
   }
-  return { n, cols, rows, cell, states: [s0, s1, s2, s3, s4], delay, phase };
+  return { n, cols, rows, cell, states: [s0, s1, s2, s3, s4, s5], delay, phase, wordBox };
 }
 
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -425,6 +469,7 @@ export function drawFrame(
           const dist = Math.abs(r - scan);
           return 0.72 + (dist < 3 ? 0.28 * (1 - dist / 3) : 0) + 0.08 * Math.sin(T * 0.004 + c * 0.5);
         }
+        if (k === 5) return 0.75 + 0.25 * Math.sin(T * 0.003 - (c + r) * 0.08);
         return 1;
       };
       a *= idle(i0) * wA + idle(Math.min(last, i0 + 1)) * wB;
