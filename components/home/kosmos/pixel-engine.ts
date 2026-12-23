@@ -16,6 +16,10 @@ export interface Layout {
   small: boolean;
   /** caja del título del inicio: lo rodea un marco de selección de vector */
   title?: Rect;
+  /** otros marcos de selección del inicio (objetos que el equipo está editando) */
+  frames?: Rect[];
+  /** KOSMOS en dos líneas (KOS / MOS): celular y pantallas angostas o verticales */
+  wordTwoLines?: boolean;
   /** cómo se dibuja la palabra KOSMOS */
   word?: WordStyle;
   fontFamily: string;
@@ -339,6 +343,23 @@ export function buildScenes(layout: Layout): Scenes {
   } else {
     L0.push({ c: Math.floor(cols / 2), r: Math.floor(rows / 2) - (small ? 10 : 6), a: 1 });
   }
+  // marcos chicos: un objeto "imagen" (relleno en damero) y uno "texto" (dos barras), tenues
+  (layout.frames ?? []).forEach((f, fi) => {
+    const x0 = Math.round(f.x / cell), x1 = Math.round((f.x + f.w) / cell);
+    const y0 = Math.round(f.y / cell), y1 = Math.round((f.y + f.h) / cell);
+    for (let x = x0 + 2; x <= x1 - 2; x++) { L0.push({ c: x, r: y0, a: DASH }, { c: x, r: y1, a: DASH }); }
+    for (let y = y0 + 2; y <= y1 - 2; y++) { L0.push({ c: x0, r: y, a: DASH }, { c: x1, r: y, a: DASH }); }
+    for (const [hx, hy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]] as const) {
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) L0.push({ c: hx + dx, r: hy + dy, a: 0.6 });
+    }
+    if (fi % 2 === 0) {
+      for (let y = y0 + 3; y <= y1 - 3; y++) for (let x = x0 + 3; x <= x1 - 3; x++) if ((x + y) % 2 === 0) L0.push({ c: x, r: y, a: 0.22 });
+    } else {
+      const mid = Math.round((y0 + y1) / 2);
+      for (let x = x0 + 3; x <= x1 - 3; x++) L0.push({ c: x, r: mid - 1, a: 0.5 });
+      for (let x = x0 + 3; x <= x0 + Math.round((x1 - x0) * 0.6); x++) L0.push({ c: x, r: mid + 1, a: 0.35 });
+    }
+  });
 
   // 02: caos en volumen (los píxeles más cerca se ven más grandes y se mueven más)
   const L1: Pt[] = [];
@@ -385,7 +406,7 @@ export function buildScenes(layout: Layout): Scenes {
   }
 
   // 04: KOSMOS
-  const L3 = wordCells(fWord.c0, fWord.r0, fWord.fc, fWord.fr, small, layout.word ?? 'puntos');
+  const L3 = wordCells(fWord.c0, fWord.r0, fWord.fc, fWord.fr, layout.wordTwoLines ?? small, layout.word ?? 'puntos');
   let wc0 = Infinity, wc1 = -Infinity, wr0 = Infinity, wr1 = -Infinity;
   for (const q of L3) { wc0 = Math.min(wc0, q.c); wc1 = Math.max(wc1, q.c); wr0 = Math.min(wr0, q.r); wr1 = Math.max(wr1, q.r); }
   const wordBox = { x: wc0 * cell, y: wr0 * cell, w: (wc1 - wc0 + 1) * cell, h: (wr1 - wr0 + 1) * cell };

@@ -119,9 +119,16 @@ export function initStage(story: HTMLElement): Cleanup {
     const small = vw < 768;
     measure();
     backdrop = makeBackdrop(vw + 40, vh + 40, cell, dpr, getComputedStyle(mono).fontFamily);
-    const t0 = texts.find((t) => t.k === 0)?.el;
+    const t0 = story.querySelector<HTMLElement>('.ks-t-c0');
     const title = t0 ? { x: t0.offsetLeft, y: t0.offsetTop, w: t0.offsetWidth, h: t0.offsetHeight } : undefined;
-    scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title });
+    // dos marcos más en el inicio: un objeto "imagen" y uno "texto" que el equipo está editando
+    const hdr = cssPx(story, '--hdr', 64);
+    const frames = small
+      ? [{ x: vw * 0.08, y: hdr + vh * 0.12, w: vw * 0.3, h: vh * 0.09 }, { x: vw * 0.56, y: vh * 0.74, w: vw * 0.34, h: vh * 0.06 }]
+      : [{ x: vw * 0.1, y: vh * 0.6, w: vw * 0.1, h: vh * 0.15 }, { x: vw * 0.74, y: vh * 0.2, w: vw * 0.13, h: vh * 0.07 }];
+    const wordTwoLines = small || vw < 900 || vh > vw;
+    scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title, frames, wordTwoLines });
+    if (title) collabPaths(title, frames, vw, vh, small);
     // el texto de KOSMOS va centrado justo debajo de la palabra
     if (wordText && !small) {
       const b = scenes.wordBox;
@@ -143,7 +150,7 @@ export function initStage(story: HTMLElement): Cleanup {
       if (reduced) {
         const on = t.k === front;
         st.transform = ''; st.opacity = on ? '1' : '0'; st.visibility = on ? '' : 'hidden';
-        if (on) avoid.push({ ...rectOf(t.el), k: 1 });
+        if (on && t.el.dataset.noavoid === undefined) avoid.push({ ...rectOf(t.el), k: 1 });
         continue;
       }
       const o = orbitPlace(t.k, pos, vw, vh);
@@ -159,7 +166,7 @@ export function initStage(story: HTMLElement): Cleanup {
       st.opacity = op.toFixed(3);
       st.transform = `translate3d(${((o.x - cam.x) * sw).toFixed(1)}px, ${((o.y - cam.y) * sw).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
       st.pointerEvents = op > 0.6 ? '' : 'none';
-      if (op > 0.15) avoid.push({ ...rectOf(t.el), k: op });
+      if (op > 0.15 && t.el.dataset.noavoid === undefined) avoid.push({ ...rectOf(t.el), k: op });
     }
     if (hint) hint.classList.toggle('is-gone', pos > 0.04);
     if (skip) skip.classList.toggle('is-gone', pos > 4.6);
@@ -168,6 +175,81 @@ export function initStage(story: HTMLElement): Cleanup {
     const r = el.getBoundingClientRect();
     const top = canvas.getBoundingClientRect().top;
     return { x: r.left, y: r.top - top, w: r.width, h: r.height };
+  };
+
+  /* cursores con nombre: recorren el título y los marcos; uno arrastra una selección */
+  const collabEl = story.querySelector<HTMLElement>('.ks-collab');
+  const curs = collabEl ? Array.from(collabEl.querySelectorAll<HTMLElement>('.ks-cur')) : [];
+  const marq = collabEl?.querySelector<HTMLElement>('.ks-marq') ?? null;
+  type WP = { x: number; y: number; drag?: boolean; press?: boolean };
+  let paths: WP[][] = [];
+  const MOVE = 1700, WAIT = 1300;
+  const collabPaths = (T: Rect, F: Rect[], vw: number, vh: number, small: boolean) => {
+    const hdr = cssPx(story, '--hdr', 64);
+    const cl = (p: WP): WP => ({ ...p, x: clamp(p.x, 8, vw - 70), y: clamp(p.y, hdr + 30, vh - 70) });
+    const [F1, F2] = F as [Rect, Rect];
+    paths = [
+      [
+        { x: T.x + T.w + 40, y: T.y + 10 },
+        { x: T.x + T.w + 2, y: T.y + T.h + 4, press: true },
+        { x: F2.x + F2.w * 0.7, y: F2.y + F2.h * 0.6 },
+        { x: T.x + T.w + 70, y: T.y - 36 },
+      ],
+      [
+        { x: T.x - 90, y: T.y + T.h + 50 },
+        { x: F1.x - 6, y: F1.y - 6, press: true },
+        { x: F1.x + F1.w + 6, y: F1.y + F1.h + 6, drag: true },
+        { x: T.x - 30, y: T.y + T.h * 0.45 },
+        { x: T.x + T.w * 0.25, y: T.y + T.h + 44 },
+      ],
+      [
+        { x: T.x + T.w * 0.6, y: T.y - 60 },
+        { x: T.x + T.w * 0.78, y: T.y + T.h * 0.55 },
+        { x: T.x + T.w * 0.42, y: T.y + T.h + 70 },
+        { x: T.x + T.w * 0.9, y: T.y - 24 },
+      ],
+    ].map((p) => p.map(cl));
+    if (small) paths[0] = paths[0]!.map((p, i) => (i === 2 ? cl({ x: F2.x + F2.w * 0.5, y: F2.y + F2.h * 0.5 }) : p));
+  };
+  const updateCollab = (time: number) => {
+    if (!collabEl || !paths.length) return;
+    collabEl.classList.add('on');
+    let marqOn = false;
+    paths.forEach((P, k) => {
+      const el = curs[k];
+      if (!el || !P.length) return;
+      if (reduced) { el.style.transform = `translate3d(${P[0]!.x}px, ${P[0]!.y}px, 0)`; return; }
+      const seg = MOVE + WAIT;
+      const t = (time + k * 1900) % (seg * P.length);
+      const i = Math.floor(t / seg);
+      const f = t - i * seg;
+      const A = P[(i + P.length - 1) % P.length]!;
+      const B = P[i]!;
+      let x: number, y: number;
+      if (f < MOVE) {
+        const e = easeInOut(f / MOVE);
+        // trayectoria apenas curva, como la mano de una persona
+        const bend = Math.sin(e * Math.PI) * 18 * (k % 2 ? 1 : -1);
+        x = A.x + (B.x - A.x) * e - (B.y - A.y) * 0.08 * Math.sin(e * Math.PI) + bend * 0.2;
+        y = A.y + (B.y - A.y) * e + (B.x - A.x) * 0.08 * Math.sin(e * Math.PI);
+      } else {
+        x = B.x + Math.sin(time * 0.003 + k) * 1.5;
+        y = B.y + Math.cos(time * 0.0027 + k) * 1.5;
+      }
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      el.classList.toggle('is-down', (B.press || B.drag) === true && f >= MOVE && f < MOVE + 260 || (B.drag === true && f < MOVE));
+      if (B.drag && marq) {
+        const hold = f < MOVE + WAIT * 0.7;
+        if (hold) {
+          marqOn = true;
+          const x0 = Math.min(A.x, x), y0 = Math.min(A.y, y);
+          marq.style.transform = `translate3d(${x0.toFixed(1)}px, ${y0.toFixed(1)}px, 0)`;
+          marq.style.width = `${Math.abs(x - A.x).toFixed(1)}px`;
+          marq.style.height = `${Math.abs(y - A.y).toFixed(1)}px`;
+        }
+      }
+    });
+    if (marq) marq.style.opacity = marqOn ? '1' : '0';
   };
 
   const frame = (time: number) => {
@@ -194,6 +276,7 @@ export function initStage(story: HTMLElement): Cleanup {
     } else { cam.x = 0; cam.y = 0; }
     if (!reduced && time - lastFlicker > 90) { flicker(backdrop, 0.012, rand); lastFlicker = time; }
     placeTexts(cam.pos);
+    if (cam.pos < 1.05) updateCollab(time);
     drawFrame(ctx, scenes, backdrop, cam, time, dpr, reduced, avoid);
     if (visible && !document.hidden && (!reduced || s !== target)) raf = requestAnimationFrame(frame);
   };

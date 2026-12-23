@@ -53,6 +53,36 @@ function Band({ from, to }: { from: string; to: string }) {
   return <div className="ks-band" data-from={from} data-to={to} aria-hidden="true" style={{ background: `linear-gradient(${from} 50%, ${to} 50%)` }} />;
 }
 
+// Cursor de píxel (la misma flecha del cierre), dibujado con cuadrados de 2 px. X borde, o relleno.
+const CURSOR = [
+  'X.........', 'XX........', 'XoX.......', 'XooX......', 'XoooX.....', 'XooooX....', 'XoooooX...',
+  'XooooooX..', 'XoooooooX.', 'XooooXXXXX', 'XooXoX....', 'XoX.XoX...', 'XX..XoX...', 'X....XoX..', '.....XX...',
+];
+function PixelCursor() {
+  return (
+    <svg className="ks-cur-arrow" width={20} height={30} viewBox="0 0 10 15" shapeRendering="crispEdges" aria-hidden="true">
+      {CURSOR.flatMap((row, y) =>
+        [...row].map((v, x) => (v === '.' ? null : <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} className={v === 'X' ? 'b' : 'f'} />)),
+      )}
+    </svg>
+  );
+}
+
+/** Cursores con nombre en el inicio, como si el equipo estuviera editando la página en vivo (decorativo). */
+function Collab({ you }: { you: string }) {
+  return (
+    <div className="ks-t ks-collab" data-layer="0" data-noavoid="" aria-hidden="true">
+      <div className="ks-marq" />
+      {['Coti', 'Fede', you].map((n, i) => (
+        <div key={n} className={`ks-cur ks-cur-${i}`} data-cur={i}>
+          <PixelCursor />
+          <span className="ks-cur-tag">{n}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Square() {
   return <span className="ks-sq" aria-hidden="true" />;
 }
@@ -124,6 +154,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
               {c.skipIntro} <span aria-hidden="true">↓</span>
             </a>
             <div className="ks-layers">
+              <Collab you={c.collabYou} />
               <div className="ks-t ks-t-c0" data-layer="0">
                 <p className="ks-num"><Square />{origin!.num} / 05</p>
                 <h1 className="ks-kicker">{c.hero.lines.join(' ')}</h1>
