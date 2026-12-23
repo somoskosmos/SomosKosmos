@@ -9,9 +9,11 @@ export interface Layout {
   vw: number;
   vh: number;
   cell: number;
-  /** zona donde viven los píxeles (la define CSS con .ks-field), en px */
-  field: Rect;
+  /** zona de los píxeles en cada escena (caos, red, palabra, web), en px: cada escena se apoya en un lugar distinto */
+  fields: [Rect, Rect, Rect, Rect];
   small: boolean;
+  /** cómo se dibuja la palabra KOSMOS */
+  word?: WordStyle;
   fontFamily: string;
 }
 
@@ -45,6 +47,10 @@ export function rng(seed: number) {
 }
 
 type Pt = { c: number; r: number; a: number };
+
+/** Variantes de la palabra: bloques llenos, puntos tipo led, solo contorno, trazo fino, o nodos unidos como la red. */
+export type WordStyle = 'bloque' | 'puntos' | 'contorno' | 'trazo' | 'red';
+export const WORD_STYLES: WordStyle[] = ['bloque', 'puntos', 'contorno', 'trazo', 'red'];
 
 /* ————— Fondo ASCII ————— */
 
@@ -161,30 +167,63 @@ const GLYPHS: Record<string, string[]> = {
   M: ['1...1', '11.11', '1.1.1', '1.1.1', '1...1', '1...1', '1...1'],
 };
 
-/** La palabra KOSMOS en celdas. Escritorio: una línea a todo el ancho, arriba. Mobile: dos líneas (KOS / MOS) en la zona. */
-function wordCells(cols: number, c0: number, r0: number, fc: number, fr: number, small: boolean): Pt[] {
+/** La palabra KOSMOS en celdas, centrada en su zona (a lo ancho y a lo alto). Mobile: dos líneas (KOS / MOS). */
+export function wordCells(c0: number, r0: number, fc: number, fr: number, small: boolean, style: WordStyle): Pt[] {
   const lines = small ? ['KOS', 'MOS'] : ['KOSMOS'];
   const maxLen = Math.max(...lines.map((l) => l.length));
-  const availC = small ? fc : Math.floor(cols * 0.62);
-  const availR = small ? fr : Math.max(7, fr * 0.6);
+  const gapC = (k: number) => Math.max(1, Math.round(k * 0.9));
+  const gapR = (k: number) => Math.max(2, k * 2);
+  const W = (k: number) => 5 * k * maxLen + (maxLen - 1) * gapC(k);
+  const H = (k: number) => 7 * k * lines.length + (lines.length - 1) * gapR(k);
   let k = 1;
-  while ((k + 1) * 5 * maxLen + (maxLen - 1) <= availC && (k + 1) * 7 * lines.length + (lines.length - 1) * 2 <= availR) k++;
-  const wordW = 5 * k * maxLen + (maxLen - 1);
-  const wordH = 7 * k * lines.length + (lines.length - 1) * 2;
-  const left = small ? c0 + Math.floor((fc - wordW) / 2) : Math.floor((cols - wordW) / 2);
-  const top = small ? r0 + Math.floor((fr - wordH) / 2) : r0;
+  while (W(k + 1) <= fc && H(k + 1) <= fr) k++;
+  const left = c0 + Math.floor((fc - W(k)) / 2);
+  const top = r0 + Math.floor((fr - H(k)) / 2);
   const pts: Pt[] = [];
+  const on = (g: string[], x: number, y: number) => y >= 0 && y < 7 && x >= 0 && x < 5 && g[y]![x] === '1';
   lines.forEach((line, li) => {
     [...line].forEach((ch, gi) => {
       const g = GLYPHS[ch]!;
-      const gx = left + gi * (5 * k + 1);
-      const gy = top + li * (7 * k + 2);
-      g.forEach((row, ry) => {
-        [...row].forEach((v, rx) => {
-          if (v !== '1') return;
-          for (let dy = 0; dy < k; dy++) for (let dx = 0; dx < k; dx++) pts.push({ c: gx + rx * k + dx, r: gy + ry * k + dy, a: 1 });
-        });
-      });
+      const gx = left + gi * (5 * k + gapC(k));
+      const gy = top + li * (7 * k + gapR(k));
+      const mid = Math.floor(k / 2);
+      for (let ry = 0; ry < 7; ry++) {
+        for (let rx = 0; rx < 5; rx++) {
+          if (!on(g, rx, ry)) continue;
+          const bx = gx + rx * k;
+          const by = gy + ry * k;
+          if (style === 'trazo' || style === 'red') {
+            // centro del bloque y líneas hacia los vecinos encendidos (también en diagonal)
+            const cx = bx + mid;
+            const cy = by + mid;
+            if (style === 'red') {
+              for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) pts.push({ c: cx + dx, r: cy + dy, a: 1 });
+            } else pts.push({ c: cx, r: cy, a: 1 });
+            for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [-1, 1]] as const) {
+              if (!on(g, rx + dx, ry + dy)) continue;
+              if (dx !== 0 && dy !== 0 && (on(g, rx + dx, ry) || on(g, rx, ry + dy))) continue;
+              for (let s = 1; s < k; s++) {
+                const a = style === 'red' ? 0.45 : 1;
+                if (style === 'red' && s < 2) continue;
+                pts.push({ c: cx + dx * s, r: cy + dy * s, a });
+              }
+            }
+            continue;
+          }
+          for (let dy = 0; dy < k; dy++) {
+            for (let dx = 0; dx < k; dx++) {
+              if (style === 'puntos' && (dx % 2 || dy % 2)) continue;
+              if (style === 'contorno') {
+                const edge =
+                  (dx === 0 && !on(g, rx - 1, ry)) || (dx === k - 1 && !on(g, rx + 1, ry)) ||
+                  (dy === 0 && !on(g, rx, ry - 1)) || (dy === k - 1 && !on(g, rx, ry + 1));
+                if (!edge) continue;
+              }
+              pts.push({ c: bx + dx, r: by + dy, a: 1 });
+            }
+          }
+        }
+      }
     });
   });
   return pts;
@@ -221,13 +260,18 @@ function systemCells(c0: number, r0: number, fc: number, fr: number): Pt[] {
 }
 
 export function buildScenes(layout: Layout): Scenes {
-  const { vw, vh, cell, field, small } = layout;
+  const { vw, vh, cell, small } = layout;
   const cols = Math.ceil(vw / cell);
   const rows = Math.ceil(vh / cell);
-  const c0 = Math.ceil(field.x / cell);
-  const r0 = Math.ceil(field.y / cell);
-  const fc = Math.max(8, Math.floor((field.x + field.w) / cell) - c0);
-  const fr = Math.max(6, Math.floor((field.y + field.h) / cell) - r0);
+  const zone = (f: Rect) => {
+    const c0 = Math.ceil(f.x / cell);
+    const r0 = Math.ceil(f.y / cell);
+    return { c0, r0, fc: Math.max(8, Math.floor((f.x + f.w) / cell) - c0), fr: Math.max(6, Math.floor((f.y + f.h) / cell) - r0) };
+  };
+  const zChaos = zone(layout.fields[0]);
+  const zWord = zone(layout.fields[2]);
+  const zSys = zone(layout.fields[3]);
+  const { c0, r0, fc, fr } = zone(layout.fields[1]);
   const rand = rng(20261222);
 
   // destinos de las escenas 2 a 4 primero: N sale del más grande
@@ -268,9 +312,9 @@ export function buildScenes(layout: Layout): Scenes {
     }
   }
   const pts2 = [...nodePts, ...links];
-  const word = wordCells(cols, c0, r0, fc, fr, small);
+  const word = wordCells(zWord.c0, zWord.r0, zWord.fc, zWord.fr, small, layout.word ?? 'bloque');
   const pts3 = word.length ? word : nodePts;
-  const pts4 = systemCells(c0, r0, fc, fr);
+  const pts4 = systemCells(zSys.c0, zSys.r0, zSys.fc, zSys.fr);
   const n = Math.min(small ? 2200 : 4200, Math.max(pts2.length, pts3.length, pts4.length, small ? 160 : 320));
 
   const s0 = make(n);
@@ -282,22 +326,23 @@ export function buildScenes(layout: Layout): Scenes {
     s0.a[i] = i === 0 ? 1 : 0;
   }
 
-  // caos: parte uniforme en la zona y parte en racimos rectangulares superpuestos
+  // caos: disperso por toda la pantalla, con algunos racimos sueltos
   const s1 = make(n);
-  const clusters = Array.from({ length: small ? 4 : 6 }, () => ({
-    c: c0 + fc * (0.12 + rand() * 0.76), r: r0 + fr * (0.12 + rand() * 0.76),
-    w: fc * (0.15 + rand() * 0.2), h: fr * (0.12 + rand() * 0.2),
+  const Z = zChaos;
+  const clusters = Array.from({ length: small ? 4 : 7 }, () => ({
+    c: Z.c0 + Z.fc * (0.08 + rand() * 0.84), r: Z.r0 + Z.fr * (0.1 + rand() * 0.8),
+    w: Z.fc * (0.1 + rand() * 0.16), h: Z.fr * (0.1 + rand() * 0.18),
   }));
   for (let i = 0; i < n; i++) {
-    if (rand() < 0.55) {
-      s1.c[i] = c0 + Math.floor(rand() * fc);
-      s1.r[i] = r0 + Math.floor(rand() * fr);
+    if (rand() < 0.72) {
+      s1.c[i] = Z.c0 + Math.floor(rand() * Z.fc);
+      s1.r[i] = Z.r0 + Math.floor(rand() * Z.fr);
     } else {
       const k = clusters[Math.floor(rand() * clusters.length)]!;
       s1.c[i] = Math.round(k.c + (rand() - 0.5) * k.w);
       s1.r[i] = Math.round(k.r + (rand() - 0.5) * k.h);
     }
-    s1.a[i] = rand() < 0.3 ? 1 : 0.25 + rand() * 0.5;
+    s1.a[i] = rand() < 0.22 ? 1 : 0.18 + rand() * 0.5;
   }
 
   const s2 = assign(s1, pts2, n, rand);

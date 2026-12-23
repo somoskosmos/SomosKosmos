@@ -1,4 +1,5 @@
 import './kosmos.css';
+import type React from 'react';
 import Link from 'next/link';
 import { SITE } from '@/lib/site';
 import { pathFor } from '@/lib/urls';
@@ -13,19 +14,43 @@ import { KosmosFx } from './KosmosFx';
 
 const BUILD = process.env.NEXT_PUBLIC_BUILD_ID ?? 'dev';
 
-/** Parte un texto en palabras envueltas, para el relleno palabra por palabra (.ks-fill). */
+/** Parte un texto en palabras envueltas (relleno palabra por palabra y aparición escalonada). */
 function Words({ text }: { text: string }) {
   const parts = text.split(' ');
   return (
     <>
       {parts.map((w, i) => (
-        <span key={i} className="w">
-          {w}
+        <span key={i}>
+          <span className="w" style={{ '--i': i } as React.CSSProperties}>{w}</span>
           {i < parts.length - 1 ? ' ' : ''}
         </span>
       ))}
     </>
   );
+}
+
+/** Letra por letra, para el título grande del pie. Las palabras no se cortan. */
+function Chars({ text }: { text: string }) {
+  let n = 0;
+  return (
+    <>
+      {text.split(' ').map((w, wi, all) => (
+        <span key={wi}>
+          <span className="ks-word">
+            {[...w].map((ch, ci) => (
+              <span key={ci} className="ch" style={{ '--i': n++ } as React.CSSProperties}>{ch}</span>
+            ))}
+          </span>
+          {wi < all.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** Paso entre secciones: bloques de píxel que van tapando con el color siguiente al bajar. */
+function Band({ from, to }: { from: string; to: string }) {
+  return <div className="ks-band" data-from={from} data-to={to} aria-hidden="true" style={{ background: `linear-gradient(${from} 50%, ${to} 50%)` }} />;
 }
 
 function Square() {
@@ -108,6 +133,8 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
           </div>
         </section>
 
+        <Band from="#f7f7f7" to="#0e0e0e" />
+
         {/* ——— Historia en la grilla oscura ——— */}
         <section
           id={c.ids.story}
@@ -129,7 +156,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
           {[chaos!, links!].map((sc, i) => (
             <div key={sc.num} className="ks-scene" data-scene={i + 1}>
               <div className="ks-scene-in">
-                <div className="ks-win">
+                <div className={`ks-win ${i === 0 ? 'ks-win-tl' : 'ks-win-r'}`} data-enter={i === 0 ? 'left' : 'right'}>
                   <p className="ks-num"><Square />{sc.num} / 05</p>
                   <h2 className="ks-lead">{sc.lines[0]}</h2>
                   {sc.lines.slice(1).map((l) => (
@@ -143,7 +170,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
           {[identity!, expansion!].map((sc, i) => (
             <div key={sc.num} className="ks-scene" data-scene={i + 3}>
               <div className="ks-scene-in">
-                <div className={`ks-win${i === 0 ? ' ks-win-low' : ''}`}>
+                <div className={`ks-win ${i === 0 ? 'ks-win-br' : 'ks-win-bl'}`} data-enter={i === 0 ? 'wipe' : 'up'}>
                   <p className="ks-num"><Square />{sc.num} / 05</p>
                   {i === 0 ? <p className="sr-only">{c.wordmarkSr}</p> : null}
                   <h2 className="ks-lead">{sc.title}</h2>
@@ -157,7 +184,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
 
           <div className="ks-scene ks-closing">
             <div className="ks-scene-in">
-              <div className="ks-win ks-win-wide">
+              <div className="ks-win ks-win-c" data-enter="pixel">
                 <p className="ks-statement">{c.closing.statement}</p>
                 <Ctas locale={c.locale} start={c.closing.cta} call={c.closing.call} light />
               </div>
@@ -165,14 +192,16 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
           </div>
         </section>
 
+        <Band from="#0e0e0e" to="#f7f7f7" />
+
         {/* ——— Servicios ——— */}
         <section id={c.ids.services} className="ks-sec" aria-labelledby="ks-services-h">
           <span id={c.ids.plans} className="ks-anchor" aria-hidden="true" />
           <div className="ks-grid">
-            <h2 className="ks-label" id="ks-services-h"><Square />{c.services.label}</h2>
+            <h2 className="ks-label" id="ks-services-h" data-reveal=""><Square />{c.services.label}</h2>
             <ul className="ks-svc">
-              {c.services.items.map((s) => (
-                <li key={s.num}>
+              {c.services.items.map((s, i) => (
+                <li key={s.num} data-reveal="" style={{ '--d': i } as React.CSSProperties}>
                   <a href={s.href}>
                     <span className="ks-svc-num">{s.num}</span>
                     <span className="ks-svc-name">{s.title}</span>
@@ -189,24 +218,26 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
 
         {/* ——— Franja que corre ——— */}
         <div className="ks-marquee" aria-hidden="true">
+          <div className="ks-marquee-move">
           <div className="ks-marquee-track">
-            {[0, 1].map((k) => (
+            {[0, 1, 2].map((k) => (
               <span key={k}>
                 {c.marquee} <span className="ks-mq-sq" /> {c.marquee} <span className="ks-mq-sq" />{' '}
               </span>
             ))}
+          </div>
           </div>
         </div>
 
         {/* ——— Proyectos ——— */}
         <section id={c.ids.work} className="ks-sec" aria-labelledby="ks-work-h">
           <div className="ks-sec-top">
-            <h2 id="ks-work-h" className="ks-label"><Square />{c.work.label}</h2>
-            <Link href={c.work.allHref} className="ks-tlink">{c.work.all} →</Link>
+            <h2 id="ks-work-h" className="ks-label" data-reveal=""><Square />{c.work.label}</h2>
+            <Link href={c.work.allHref} className="ks-tlink" data-reveal="">{c.work.all} →</Link>
           </div>
           <ul className="ks-work">
-            {c.work.items.map((p) => (
-              <li key={p.slug}>
+            {c.work.items.map((p, i) => (
+              <li key={p.slug} data-reveal="" className="ks-rv-case" style={{ '--d': i % 3 } as React.CSSProperties}>
                 <Link href={pathFor(c.locale, ['project', p.slug])} className="ks-case">
                   <span className="ks-case-name">{p.name}</span>
                   <span className="ks-case-img">
@@ -225,11 +256,11 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
 
         {/* ——— Nosotros ——— */}
         <section id={c.ids.about} className="ks-sec" aria-labelledby="ks-about-h">
-          <p className="ks-label ks-label-solo"><Square />{c.about.label}</p>
+          <p className="ks-label ks-label-solo" data-reveal=""><Square />{c.about.label}</p>
           <h2 id="ks-about-h" className="ks-fill"><Words text={c.about.h2} /></h2>
           <div className="ks-cols">
-            <p className="ks-mono-p">{c.about.text}</p>
-            <div>
+            <p className="ks-mono-p" data-reveal="">{c.about.text}</p>
+            <div data-reveal="" style={{ '--d': 2 } as React.CSSProperties}>
               <p className="ks-mono-p ks-muted">{c.process.label}</p>
               <ol className="ks-steps">
                 {c.process.steps.map((s) => (
@@ -247,30 +278,34 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
         </section>
       </main>
 
-      {/* ——— Contacto + pie ——— */}
-      <footer id={c.ids.contact} className="ks-foot">
+      <Band from="#f7f7f7" to="#0d0d0d" />
+
+      {/* ——— Contacto + pie (oscuro, con la grilla y la palabra que se arma) ——— */}
+      <footer id={c.ids.contact} className="ks-foot" data-dark="">
+        <canvas className="ks-foot-canvas" aria-hidden="true" />
         <div className="ks-sec-top">
-          <p className="ks-label"><Square />{c.footer.nav}</p>
-          <p className="ks-label">{c.contact.label}</p>
+          <p className="ks-label" data-reveal=""><Square />{c.footer.nav}</p>
+          <p className="ks-label" data-reveal="">{c.contact.label}</p>
         </div>
-        <h2 className="ks-foot-big">{c.contact.h2}</h2>
+        <h2 className="ks-foot-big" data-reveal=""><Chars text={c.contact.h2} /></h2>
         <div className="ks-foot-grid">
-          <div className="ks-foot-col">
+          <div className="ks-foot-col" data-reveal="">
             <p className="ks-mono-p">{c.contact.text}</p>
-            <Ctas locale={c.locale} start={c.contact.cta} call={c.contact.call} />
+            <Ctas locale={c.locale} start={c.contact.cta} call={c.contact.call} light />
           </div>
-          <div className="ks-foot-col ks-mono-p">
+          <div className="ks-foot-col ks-mono-p" data-reveal="" style={{ '--d': 1 } as React.CSSProperties}>
             <p>{c.footer.talk}</p>
             <p>
               <a href={`mailto:${SITE.email}`} data-cta="email" data-event="email_click">{SITE.email}</a>
             </p>
           </div>
-          <nav aria-label={c.locale === 'es' ? 'Enlaces del pie' : 'Footer links'} className="ks-foot-col ks-mono-p ks-foot-nav">
+          <nav aria-label={c.locale === 'es' ? 'Enlaces del pie' : 'Footer links'} className="ks-foot-col ks-mono-p ks-foot-nav" data-reveal="" style={{ '--d': 2 } as React.CSSProperties}>
             <a href={`#${c.ids.services}`}>{c.footer.services}</a>
             <a href={`#${c.ids.work}`}>{c.footer.work}</a>
             <Link href={pathFor(c.locale, ['privacidad'])}>{c.footer.privacy}</Link>
           </nav>
         </div>
+        <div className="ks-foot-word" aria-hidden="true" />
         <p className="ks-mono-p ks-muted ks-build">
           © {new Date().getFullYear()} Somos Kosmos · {c.footer.build} <span data-build-id={BUILD}>{BUILD}</span>
         </p>
