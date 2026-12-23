@@ -12,12 +12,12 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const reducedNow = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cssPx = (el: Element, name: string, fallback: number) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || fallback;
 
-/** Variante de la palabra: ?k=puntos en la dirección (para comparar) o data-word en la sección. */
+/** Variante de la palabra (elegida por Coti: puntos): ?k=puntos en la dirección (para comparar) o data-word en la sección. */
 function wordStyle(el: HTMLElement): WordStyle {
   let q: string | null = null;
   try { q = new URLSearchParams(window.location.search).get('k'); } catch { /* sin dirección */ }
-  const v = (q || el.dataset.word || 'bloque') as WordStyle;
-  return WORD_STYLES.includes(v) ? v : 'bloque';
+  const v = (q || el.dataset.word || 'puntos') as WordStyle;
+  return WORD_STYLES.includes(v) ? v : 'puntos';
 }
 
 /* ————— Historia: lienzo sticky con las cinco escenas ————— */
