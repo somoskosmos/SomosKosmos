@@ -2,8 +2,8 @@
 // Todo es decorativo: el texto ya está completo en el HTML y se lee sin JS y con movimiento reducido.
 // Los píxeles siempre son cuadrados (fillRect).
 import {
-  buildScenes, drawFrame, flicker, makeBackdrop, rng, FOCAL, GAP, STATE_COUNT, WORD_STYLES,
-  type Backdrop, type Camera, type Rect, type Scenes, type WordStyle,
+  buildScenes, drawFrame, flicker, makeBackdrop, orbitPlace, rng, FOCAL, STATE_COUNT, WORD_STYLES,
+  type Avoid, type Backdrop, type Camera, type Rect, type Scenes, type WordStyle,
 } from './pixel-engine';
 
 type Cleanup = () => void;
@@ -47,7 +47,7 @@ export function initStage(story: HTMLElement): Cleanup {
   const texts = Array.from(story.querySelectorAll<HTMLElement>('.ks-t')).map((el) => ({
     el, k: Number(el.dataset.layer || 0), ox: 0, oy: 0,
   }));
-  const cam: Camera = { z: -FOCAL, x: 0, y: 0 };
+  const cam: Camera = { pos: 0, x: 0, y: 0 };
   let tmx = 0, tmy = 0, mx = 0, my = 0;
 
   const measure = () => {
@@ -73,23 +73,23 @@ export function initStage(story: HTMLElement): Cleanup {
     return 0;
   };
 
-  // zonas de cada capa (cómo se ve al detenerse): caos en toda la pantalla, red a la izquierda, KOSMOS arriba al centro,
-  // piezas a la derecha; el halo rodea el texto final
-  const closeText = story.querySelector<HTMLElement>('.ks-t-c');
+  // zonas de cada capa (cómo se ve al detenerse): caos en toda la pantalla, red a la izquierda, KOSMOS centrado con su
+  // texto debajo, piezas a la derecha y el cursor del cierre a la derecha del texto final
   const wordText = story.querySelector<HTMLElement>('.ks-t-under');
   const fieldsFor = (vw: number, vh: number, small: boolean, f: Rect): [Rect, Rect, Rect, Rect, Rect] => {
     const hdr = cssPx(story, '--hdr', 64);
     const u = cssPx(story, '--u', 10);
-    const close = closeText
-      ? { x: closeText.offsetLeft - 2 * u, y: closeText.offsetTop - 2 * u, w: closeText.offsetWidth + 4 * u, h: closeText.offsetHeight + 4 * u }
-      : { x: vw * 0.3, y: vh * 0.35, w: vw * 0.4, h: vh * 0.3 };
-    if (small) return [{ x: 2 * u, y: hdr + u, w: vw - 4 * u, h: vh * 0.6 - hdr }, f, f, f, close];
+    if (small) return [{ x: 2 * u, y: hdr + u, w: vw - 4 * u, h: vh * 0.6 - hdr }, f, f, f, f];
+    // KOSMOS + su texto forman un bloque centrado en la pantalla
+    const textH = wordText ? wordText.offsetHeight : 160;
+    const wordH = Math.min(vh * 0.34, vw * 0.78 * 0.24);
+    const blockTop = (vh - (wordH + 5 * u + textH)) / 2;
     return [
       { x: vw * 0.03, y: hdr + u, w: vw * 0.94, h: vh - hdr - 3 * u },
       { x: vw * 0.04, y: vh * 0.15, w: vw * 0.48, h: vh * 0.72 },
-      { x: vw * 0.11, y: vh * 0.12, w: vw * 0.78, h: vh * 0.44 },
+      { x: vw * 0.11, y: Math.max(hdr + u, blockTop), w: vw * 0.78, h: wordH },
       { x: vw * 0.5, y: vh * 0.17, w: vw * 0.42, h: vh * 0.66 },
-      close,
+      { x: vw * 0.56, y: vh * 0.2, w: vw * 0.32, h: vh * 0.58 },
     ];
   };
 
@@ -108,40 +108,49 @@ export function initStage(story: HTMLElement): Cleanup {
     measure();
     backdrop = makeBackdrop(vw + 40, vh + 40, cell, dpr, getComputedStyle(mono).fontFamily);
     scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story) });
-    // el texto de KOSMOS toma el ancho exacto de la palabra y va justo debajo
+    // el texto de KOSMOS va centrado justo debajo de la palabra
     if (wordText && !small) {
       const b = scenes.wordBox;
       const u = cssPx(story, '--u', 10);
-      wordText.style.setProperty('--wl', `${b.x}px`);
-      wordText.style.setProperty('--ww', `${b.w}px`);
-      wordText.style.setProperty('--wt', `${b.y + b.h + 4 * u}px`);
+      wordText.style.setProperty('--wt', `${b.y + b.h + 5 * u}px`);
       measure();
     }
   };
 
   const TZ = 220; // los textos flotan por delante de su capa: con el movimiento se separan de los píxeles
-  const placeTexts = (s: number) => {
-    const iNow = Math.round(s);
+  let avoid: Avoid[] = [];
+  const placeTexts = (pos: number) => {
+    avoid = [];
+    const vw = scenes ? scenes.vw : window.innerWidth;
+    const vh = scenes ? scenes.vh : window.innerHeight;
+    const front = Math.round(pos);
     for (const t of texts) {
       const st = t.el.style;
       if (reduced) {
-        const on = t.k === Math.min(STATE_COUNT - 1, Math.floor(s + 0.4));
+        const on = t.k === front;
         st.transform = ''; st.opacity = on ? '1' : '0'; st.visibility = on ? '' : 'hidden';
+        if (on) avoid.push({ ...rectOf(t.el), k: 1 });
         continue;
       }
-      const dNow = t.k * GAP - TZ - cam.z;
-      const dHold = FOCAL - TZ;
-      // se va rápido cuando la cámara lo pasa y el siguiente aparece recién en la segunda mitad del viaje
-      const op = dNow < 40 ? 0 : clamp((dNow - 300) / 250) * clamp(1 - (dNow - dHold) / (GAP * 0.55));
+      const o = orbitPlace(t.k, pos, vw, vh);
+      // el texto solo se lee cuando su capa está al frente; gira con ella y se desvanece antes que los píxeles
+      const op = Math.pow(clamp(1 - Math.abs(o.th) / (0.9 * 0.55)), 1.4);
       if (op < 0.01) { st.opacity = '0'; st.visibility = 'hidden'; continue; }
-      const sc = dHold / dNow;
+      const dNow = FOCAL - TZ + o.z;
+      const sc = (FOCAL - TZ) / dNow;
       const sw = FOCAL / dNow;
       st.visibility = '';
       st.opacity = op.toFixed(3);
-      st.transform = `translate3d(${(-cam.x * sw).toFixed(1)}px, ${(-cam.y * sw).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
-      st.pointerEvents = op > 0.6 && t.k === iNow ? '' : 'none';
+      st.transform = `translate3d(${((o.x - cam.x) * sw).toFixed(1)}px, ${((o.y - cam.y) * sw).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+      st.pointerEvents = op > 0.6 ? '' : 'none';
+      if (op > 0.15) avoid.push({ ...rectOf(t.el), k: op });
     }
-    if (hint) hint.classList.toggle('is-gone', s > 0.04);
+    if (hint) hint.classList.toggle('is-gone', pos > 0.04);
+  };
+  const rectOf = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    const top = canvas.getBoundingClientRect().top;
+    return { x: r.left, y: r.top - top, w: r.width, h: r.height };
   };
 
   const frame = (time: number) => {
@@ -157,7 +166,7 @@ export function initStage(story: HTMLElement): Cleanup {
     const f = s - i0;
     // en cada escena la cámara se queda (avanza apenas) y después viaja hasta la capa siguiente
     const move = reduced ? 0 : i0 >= STATE_COUNT - 1 ? 0 : easeInOut(clamp((f - 0.42) / 0.58));
-    cam.z = (i0 + move) * GAP - FOCAL + (reduced ? 0 : (1 - move) * f * 90);
+    cam.pos = i0 + move;
     // mouse (o una deriva suave en pantallas táctiles): las capas cercanas se corren más que las lejanas
     if (!reduced) {
       const sm = scenes.vw < 768;
@@ -167,8 +176,8 @@ export function initStage(story: HTMLElement): Cleanup {
       cam.y = my * (sm ? 10 : 40) + (touch ? Math.cos(time * 0.0003) * (sm ? 5 : 12) : 0);
     } else { cam.x = 0; cam.y = 0; }
     if (!reduced && time - lastFlicker > 90) { flicker(backdrop, 0.012, rand); lastFlicker = time; }
-    drawFrame(ctx, scenes, backdrop, cam, time, dpr, reduced);
-    placeTexts(s);
+    placeTexts(cam.pos);
+    drawFrame(ctx, scenes, backdrop, cam, time, dpr, reduced, avoid);
     if (visible && !document.hidden && (!reduced || s !== target)) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };

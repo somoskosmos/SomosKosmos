@@ -38,6 +38,8 @@ export interface Scenes {
   layers: PixelLayer[];
   /** caja de la palabra KOSMOS en px (para alinear su texto con la palabra) */
   wordBox: Rect;
+  /** punta del cursor del cierre, en celdas (de ahí salen los clics) */
+  tip: { c: number; r: number; k: number };
 }
 
 /** Distancia entre capas y distancia focal de la cámara (unidades de mundo; a distancia F una capa se ve en tamaño real). */
@@ -164,7 +166,7 @@ const GLYPHS: Record<string, string[]> = {
   M: ['1...1', '11.11', '1.1.1', '1.1.1', '1...1', '1...1', '1...1'],
 };
 // cada letra a una profundidad apenas distinta: con el mouse se nota que están en capas
-const LETTER_Z = [-60, 30, -25, 55, -45, 20];
+const LETTER_Z = [0, 0, 0, 0, 0, 0];
 
 /** La palabra KOSMOS en celdas, centrada en su zona (a lo ancho y a lo alto). Mobile: dos líneas (KOS / MOS). */
 export function wordCells(c0: number, r0: number, fc: number, fr: number, small: boolean, style: WordStyle): Pt[] {
@@ -268,22 +270,34 @@ function piecesCells(zn: Zone): Pt[] {
   return pts;
 }
 
-/** Cierre: halo de píxeles alrededor del texto final, en volumen (cada píxel a otra profundidad). */
-function haloCells(zn: Zone, cols: number, rows: number, rand: () => number): Pt[] {
+// Cursor de píxel (flecha clásica): X borde, o relleno.
+const CURSOR = [
+  'X...........', 'XX..........', 'XoX.........', 'XooX........', 'XoooX.......', 'XooooX......', 'XoooooX.....',
+  'XooooooX....', 'XoooooooX...', 'XooooooooX..', 'XoooooooooX.', 'XooooooXXXXX', 'XoooXooX....', 'XooXXooX....',
+  'XoX..XooX...', 'XX...XooX...', 'X.....XooX..', '......XooX..', '.......XX...',
+];
+
+/** Cierre: un cursor gigante de píxeles, listo para hacer clic. Devuelve también la punta. */
+function cursorCells(zn: Zone): { pts: Pt[]; tip: { c: number; r: number; k: number } } {
+  let k = 1;
+  while ((k + 1) * 12 <= zn.fc && (k + 1) * 19 <= zn.fr) k++;
+  const left = zn.c0 + Math.floor((zn.fc - 12 * k) / 2);
+  const top = zn.r0 + Math.floor((zn.fr - 19 * k) / 2);
   const pts: Pt[] = [];
-  const D = 16;
-  const x0 = zn.c0, y0 = zn.r0, x1 = zn.c0 + zn.fc, y1 = zn.r0 + zn.fr;
-  for (let r = Math.max(0, y0 - D); r < Math.min(rows, y1 + D); r++) {
-    for (let c = Math.max(0, x0 - D); c < Math.min(cols, x1 + D); c++) {
-      const dx = c < x0 ? x0 - c : c >= x1 ? c - x1 + 1 : 0;
-      const dy = r < y0 ? y0 - r : r >= y1 ? r - y1 + 1 : 0;
-      const d = Math.max(dx, dy);
-      if (d === 0) continue;
-      const k = 1 - d / D;
-      if (k > 0 && rand() < Math.pow(k, 1.7) * 0.8) pts.push({ c, r, a: 0.25 + 0.75 * k, z: (rand() - 0.5) * 260 * (1 - k) });
-    }
-  }
-  return pts;
+  CURSOR.forEach((row, ry) => {
+    [...row].forEach((v, rx) => {
+      if (v === '.') return;
+      for (let dy = 0; dy < k; dy++) {
+        for (let dx = 0; dx < k; dx++) {
+          const c = left + rx * k + dx;
+          const r = top + ry * k + dy;
+          if (v === 'X') { if (k < 3 || (dx % 2 === 0 && dy % 2 === 0)) pts.push({ c, r, a: 1 }); }
+          else if ((c + r) % 2 === 0) pts.push({ c, r, a: 0.3 });
+        }
+      }
+    });
+  });
+  return { pts, tip: { c: left, r: top, k } };
 }
 
 export function buildScenes(layout: Layout): Scenes {
@@ -353,20 +367,34 @@ export function buildScenes(layout: Layout): Scenes {
 
   // 05: la marca en cada pieza · cierre: halo
   const L4 = piecesCells(fSys);
-  const L5 = haloCells(fClose, cols, rows, rand);
+  const cur = cursorCells(fClose);
 
-  return { cols, rows, cell, vw, vh, layers: [L0, L1, L2, L3, L4, L5].map((p) => toLayer(p, rand)), wordBox };
+  return { cols, rows, cell, vw, vh, layers: [L0, L1, L2, L3, L4, cur.pts].map((p) => toLayer(p, rand)), wordBox, tip: cur.tip };
 }
 
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 
-export interface Camera { z: number; x: number; y: number }
+/** Cámara en órbita: `pos` es la escena al frente (con decimales mientras gira); x, y es el leve corrimiento del mouse. */
+export interface Camera { pos: number; x: number; y: number }
 
-/**
- * Dibuja el cuadro: el fondo de caracteres y, encima, cada capa proyectada en perspectiva desde la cámara.
- * La capa k está a profundidad k·GAP; se ve en tamaño real cuando la cámara está a FOCAL de ella.
- * Cerca de la cámara los píxeles se desvanecen (pasan de largo) y a lo lejos se pierden en la niebla.
- */
+/** Órbita ovalada: cada capa ocupa un lugar en el óvalo; la del frente se ve en tamaño real, la siguiente espera
+ *  atrás y a un costado, y al girar viene adelante mientras la anterior se va hacia el otro lado y hacia atrás. */
+export const ORBIT_STEP = 0.9; // radianes entre capas
+export function orbitPlace(k: number, pos: number, vw: number, vh: number) {
+  const th = (k - pos) * ORBIT_STEP;
+  return {
+    th,
+    x: Math.sin(th) * vw * 0.58,
+    y: -Math.sin(th) * vh * 0.06,
+    z: (1 - Math.cos(th)) * 2100,
+    fade: Math.pow(clamp(1 - (Math.abs(th) - 0.12) / (ORBIT_STEP * 1.05)), 1.2),
+  };
+}
+
+/** Zonas de texto a esquivar: los píxeles que caen cerca se corren apenas hacia afuera y bajan su brillo. */
+export interface Avoid { x: number; y: number; w: number; h: number; k: number }
+
+/** Dibuja el fondo de caracteres y cada capa proyectada en perspectiva desde su lugar en la órbita. */
 export function drawFrame(
   ctx: CanvasRenderingContext2D,
   sc: Scenes,
@@ -375,54 +403,81 @@ export function drawFrame(
   time: number,
   dpr: number,
   reduced: boolean,
+  avoid: Avoid[] = [],
 ): void {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  // el fondo se corre apenas con el mouse: es la capa más lejana
   const bx = Math.round(-cam.x * 0.04 * dpr) - Math.round(sc.cell * dpr * 0.5);
   const by = Math.round(-cam.y * 0.04 * dpr) - Math.round(sc.cell * dpr * 0.5);
   ctx.drawImage(bd.canvas, bx, by);
   const cx = sc.vw / 2;
   const cy = sc.vh / 2;
   const T = reduced ? 0 : time;
+  const M = 28; // margen alrededor del texto
   ctx.fillStyle = '#f2f2f0';
+  const click = reduced ? 0 : Math.max(0, Math.sin(((T % 1800) / 1800) * Math.PI * 2)) ** 6; // el cursor "hace clic"
+  const put = (c: number, r: number, z: number, a: number, o: ReturnType<typeof orbitPlace>) => {
+    const d = FOCAL + o.z + z;
+    if (d < 60) return;
+    const s = FOCAL / d;
+    let sx = cx + ((c + 0.5) * sc.cell - cx + o.x - cam.x) * s;
+    let sy = cy + ((r + 0.5) * sc.cell - cy + o.y - cam.y) * s;
+    for (const v of avoid) {
+      const qx = sx < v.x ? v.x : sx > v.x + v.w ? v.x + v.w : sx;
+      const qy = sy < v.y ? v.y : sy > v.y + v.h ? v.y + v.h : sy;
+      let dx = sx - qx, dy = sy - qy;
+      let dist = Math.hypot(dx, dy);
+      if (dist === 0) { dx = sx - (v.x + v.w / 2); dy = sy - (v.y + v.h / 2); const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; }
+      else { dx /= dist; dy /= dist; }
+      if (dist < M) {
+        const push = (1 - dist / M) * 16 * v.k;
+        sx += dx * push; sy += dy * push;
+        a *= 1 - 0.5 * (1 - dist / M) * v.k;
+      }
+    }
+    const size = sc.cell * s;
+    const sq = Math.max(1, size * 0.68 * dpr);
+    if (sx < -size || sy < -size || sx > sc.vw + size || sy > sc.vh + size) return;
+    ctx.globalAlpha = Math.min(1, a);
+    ctx.fillRect(Math.round(sx * dpr - sq / 2), Math.round(sy * dpr - sq / 2), Math.round(sq), Math.round(sq));
+  };
   sc.layers.forEach((L, k) => {
-    const Z = k * GAP;
-    if (Z + 700 < cam.z + 40 || Z - 700 - cam.z > GAP * 2.4) return;
+    const o = orbitPlace(k, cam.pos, sc.vw, sc.vh);
+    if (o.fade < 0.02) return;
     for (let i = 0; i < L.n; i++) {
       let c = L.c[i]!;
       let r = L.r[i]!;
       const ph = L.ph[i]!;
-      let a = L.a[i]!;
-      if (k === 1 && !reduced) {
-        c += Math.sin(T * 0.0011 + ph * 6.1) * 1.4;
-        r += Math.cos(T * 0.0009 + ph * 4.7) * 1.4;
-        a *= 1 - 0.45 * Math.pow(0.5 + 0.5 * Math.sin(T * 0.002 + ph * 9.3), 6);
-      } else if (!reduced) {
-        if (k === 0) a *= 0.72 + 0.28 * Math.sin(T * 0.003);
+      let a = L.a[i]! * o.fade;
+      if (!reduced) {
+        if (k === 1) {
+          c += Math.sin(T * 0.0011 + ph * 6.1) * 1.4;
+          r += Math.cos(T * 0.0009 + ph * 4.7) * 1.4;
+          a *= 1 - 0.45 * Math.pow(0.5 + 0.5 * Math.sin(T * 0.002 + ph * 9.3), 6);
+        } else if (k === 0) a *= 0.72 + 0.28 * Math.sin(T * 0.003);
         else if (k === 2) a *= 0.7 + 0.6 * Math.pow(Math.max(0, Math.sin(T * 0.0032 - (c + r) * 0.32)), 10);
         else if (k === 3) a *= 0.78 + 0.22 * Math.sin(T * 0.0024 - c * 0.22);
         else if (k === 4) {
           const scan = ((T * 0.012) % (sc.rows + 30)) - 15;
           const dist = Math.abs(r - scan);
           a *= 0.72 + (dist < 3 ? 0.28 * (1 - dist / 3) : 0) + 0.08 * Math.sin(T * 0.004 + c * 0.5);
-        } else if (k === 5) a *= 0.75 + 0.25 * Math.sin(T * 0.003 - (c + r) * 0.08);
+        } else if (k === 5) { c -= click * sc.tip.k * 0.6; r -= click * sc.tip.k * 0.6; }
       }
-      const d = Z + L.z[i]! - cam.z;
-      if (d < 30) continue;
-      const far = clamp(1 - (d - FOCAL) / (GAP * 0.9));
-      const near = clamp((d - 120) / (FOCAL * 0.45));
-      a *= far * near;
       if (a < 0.02) continue;
-      const s = FOCAL / d;
-      const X = (c + 0.5) * sc.cell - cx;
-      const Y = (r + 0.5) * sc.cell - cy;
-      const sx = cx + (X - cam.x) * s;
-      const sy = cy + (Y - cam.y) * s;
-      const size = sc.cell * s;
-      const sq = Math.max(1, size * 0.68 * dpr);
-      if (sx < -size || sy < -size || sx > sc.vw + size || sy > sc.vh + size) continue;
-      ctx.globalAlpha = Math.min(1, a);
-      ctx.fillRect(Math.round(sx * dpr - sq / 2), Math.round(sy * dpr - sq / 2), Math.round(sq), Math.round(sq));
+      put(c, r, L.z[i]!, a, o);
+    }
+    // clics del cursor: anillos cuadrados que salen de la punta
+    if (k === 5 && !reduced) {
+      const ph = (T % 1800) / 1800;
+      for (let ring = 0; ring < 2; ring++) {
+        const p = (ph + ring * 0.5) % 1;
+        const R = Math.round(2 + p * 16);
+        const aR = (1 - p) * 0.7 * o.fade;
+        if (aR < 0.03) continue;
+        for (let j = -R; j <= R; j += 2) {
+          put(sc.tip.c + j, sc.tip.r - R, 0, aR, o); put(sc.tip.c + j, sc.tip.r + R, 0, aR, o);
+          put(sc.tip.c - R, sc.tip.r + j, 0, aR, o); put(sc.tip.c + R, sc.tip.r + j, 0, aR, o);
+        }
+      }
     }
   });
   ctx.globalAlpha = 1;
