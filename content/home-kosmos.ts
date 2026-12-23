@@ -34,8 +34,8 @@ export interface KosmosHomeContent {
   scrollHint: string;
   /** botón para saltear la historia e ir directo a los servicios */
   skipIntro: string;
-  /** nombre del cursor del visitante en el inicio (los otros son Coti y Fede) */
-  collabYou: string;
+  /** etiquetas de los cursores del inicio: puestos, no nombres */
+  collabRoles: [string, string, string];
   /** texto accesible de la escena del wordmark (la palabra se dibuja con píxeles) */
   wordmarkSr: string;
   scenes: StoryScene[];
@@ -77,7 +77,7 @@ const ES: KosmosHomeContent = {
   process: { label: 'Cómo trabajamos', steps: HOME.es.process.steps },
   scrollHint: 'Bajá',
   skipIntro: 'Saltar intro',
-  collabYou: 'Vos',
+  collabRoles: ['Diseño UX/UI', 'Desarrollo web', 'Estrategia'],
   wordmarkSr: 'Kosmos',
   scenes: [
     { num: '01', lines: ['Todo empieza con una idea.'] },
@@ -198,7 +198,7 @@ const EN: KosmosHomeContent = {
   process: { label: 'How we work', steps: HOME.en.process.steps },
   scrollHint: 'Scroll',
   skipIntro: 'Skip intro',
-  collabYou: 'You',
+  collabRoles: ['UX/UI design', 'Web development', 'Strategy'],
   wordmarkSr: 'Kosmos',
   scenes: [
     { num: '01', lines: ['Everything starts with an idea.'] },

@@ -125,7 +125,12 @@ export function initStage(story: HTMLElement): Cleanup {
     const hdr = cssPx(story, '--hdr', 64);
     const frames = small
       ? [{ x: vw * 0.08, y: hdr + vh * 0.12, w: vw * 0.3, h: vh * 0.09 }, { x: vw * 0.56, y: vh * 0.74, w: vw * 0.34, h: vh * 0.06 }]
-      : [{ x: vw * 0.1, y: vh * 0.6, w: vw * 0.1, h: vh * 0.15 }, { x: vw * 0.74, y: vh * 0.2, w: vw * 0.13, h: vh * 0.07 }];
+      : [
+          { x: vw * 0.1, y: vh * 0.6, w: vw * 0.1, h: vh * 0.15 },
+          { x: vw * 0.74, y: vh * 0.2, w: vw * 0.13, h: vh * 0.07 },
+          { x: vw * 0.7, y: vh * 0.66, w: vw * 0.08, h: vh * 0.12 },
+          { x: vw * 0.12, y: vh * 0.24, w: vw * 0.11, h: vh * 0.05 },
+        ];
     const wordTwoLines = small || vw < 900 || vh > vw;
     scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title, frames, wordTwoLines });
     if (title) collabPaths(title, frames, vw, vh, small);
@@ -186,7 +191,7 @@ export function initStage(story: HTMLElement): Cleanup {
   const MOVE = 1700, WAIT = 1300;
   const collabPaths = (T: Rect, F: Rect[], vw: number, vh: number, small: boolean) => {
     const hdr = cssPx(story, '--hdr', 64);
-    const cl = (p: WP): WP => ({ ...p, x: clamp(p.x, 8, vw - 70), y: clamp(p.y, hdr + 30, vh - 70) });
+    const cl = (p: WP): WP => ({ ...p, x: clamp(p.x, 8, vw - (small ? 130 : 150)), y: clamp(p.y, hdr + 30, vh - 70) }); // que la etiqueta no se corte
     const [F1, F2] = F as [Rect, Rect];
     paths = [
       [

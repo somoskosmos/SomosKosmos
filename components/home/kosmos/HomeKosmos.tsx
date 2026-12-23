@@ -69,11 +69,11 @@ function PixelCursor() {
 }
 
 /** Cursores con nombre en el inicio, como si el equipo estuviera editando la página en vivo (decorativo). */
-function Collab({ you }: { you: string }) {
+function Collab({ roles }: { roles: string[] }) {
   return (
     <div className="ks-t ks-collab" data-layer="0" data-noavoid="" aria-hidden="true">
       <div className="ks-marq" />
-      {['Coti', 'Fede', you].map((n, i) => (
+      {roles.map((n, i) => (
         <div key={n} className={`ks-cur ks-cur-${i}`} data-cur={i}>
           <PixelCursor />
           <span className="ks-cur-tag">{n}</span>
@@ -154,7 +154,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
               {c.skipIntro} <span aria-hidden="true">↓</span>
             </a>
             <div className="ks-layers">
-              <Collab you={c.collabYou} />
+              <Collab roles={c.collabRoles} />
               <div className="ks-t ks-t-c0" data-layer="0">
                 <p className="ks-num"><Square />{origin!.num} / 05</p>
                 <h1 className="ks-kicker">{c.hero.lines.join(' ')}</h1>

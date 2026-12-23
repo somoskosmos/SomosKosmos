@@ -68,6 +68,8 @@ export function rng(seed: number) {
 type Pt = { c: number; r: number; a: number; z?: number };
 /** marca de los píxeles punteados del marco de selección (0.5 se guarda exacto en Float32) */
 const DASH = 0.5;
+/** marca de las líneas de los marcos secundarios (más tenues) */
+const DASH2 = 0.25;
 
 /** Variantes de la palabra: bloques llenos, puntos tipo led, solo contorno, trazo fino, o nodos unidos como la red. */
 export type WordStyle = 'bloque' | 'puntos' | 'contorno' | 'trazo' | 'red';
@@ -347,17 +349,17 @@ export function buildScenes(layout: Layout): Scenes {
   (layout.frames ?? []).forEach((f, fi) => {
     const x0 = Math.round(f.x / cell), x1 = Math.round((f.x + f.w) / cell);
     const y0 = Math.round(f.y / cell), y1 = Math.round((f.y + f.h) / cell);
-    for (let x = x0 + 2; x <= x1 - 2; x++) { L0.push({ c: x, r: y0, a: DASH }, { c: x, r: y1, a: DASH }); }
-    for (let y = y0 + 2; y <= y1 - 2; y++) { L0.push({ c: x0, r: y, a: DASH }, { c: x1, r: y, a: DASH }); }
+    for (let x = x0 + 2; x <= x1 - 2; x++) { L0.push({ c: x, r: y0, a: DASH2 }, { c: x, r: y1, a: DASH2 }); }
+    for (let y = y0 + 2; y <= y1 - 2; y++) { L0.push({ c: x0, r: y, a: DASH2 }, { c: x1, r: y, a: DASH2 }); }
     for (const [hx, hy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]] as const) {
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) L0.push({ c: hx + dx, r: hy + dy, a: 0.6 });
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) L0.push({ c: hx + dx, r: hy + dy, a: 0.16 });
     }
     if (fi % 2 === 0) {
-      for (let y = y0 + 3; y <= y1 - 3; y++) for (let x = x0 + 3; x <= x1 - 3; x++) if ((x + y) % 2 === 0) L0.push({ c: x, r: y, a: 0.22 });
+      for (let y = y0 + 3; y <= y1 - 3; y++) for (let x = x0 + 3; x <= x1 - 3; x++) if ((x + y) % 2 === 0) L0.push({ c: x, r: y, a: 0.1 });
     } else {
       const mid = Math.round((y0 + y1) / 2);
-      for (let x = x0 + 3; x <= x1 - 3; x++) L0.push({ c: x, r: mid - 1, a: 0.5 });
-      for (let x = x0 + 3; x <= x0 + Math.round((x1 - x0) * 0.6); x++) L0.push({ c: x, r: mid + 1, a: 0.35 });
+      for (let x = x0 + 3; x <= x1 - 3; x++) L0.push({ c: x, r: mid - 1, a: 0.22 });
+      for (let x = x0 + 3; x <= x0 + Math.round((x1 - x0) * 0.6); x++) L0.push({ c: x, r: mid + 1, a: 0.15 });
     }
   });
 
@@ -504,6 +506,7 @@ export function drawFrame(
           // el marco punteado "camina" (como una selección activa); lo demás respira
           // el marco queda quieto y tenue; solo el píxel de la idea respira
           if (L.a[i] === DASH) a = o.fade * 0.32;
+          else if (L.a[i] === DASH2) a = o.fade * 0.13;
           else if (L.a[i]! > 0.9) a *= 0.72 + 0.28 * Math.sin(T * 0.003);
         }
         else if (k === 2) a *= 0.7 + 0.6 * Math.pow(Math.max(0, Math.sin(T * 0.0032 - (c + r) * 0.32)), 10);
