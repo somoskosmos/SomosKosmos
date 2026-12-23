@@ -323,18 +323,18 @@ export function buildScenes(layout: Layout): Scenes {
   if (layout.title) {
     const t = layout.title;
     const m = small ? 2 : 4;
-    const H = 2;
+    const H = 3; // nodos impares: la línea pasa justo por el centro de cada esquina
     const x0 = Math.floor(t.x / cell) - m, x1 = Math.ceil((t.x + t.w) / cell) + m;
     const y0 = Math.floor(t.y / cell) - m, y1 = Math.ceil((t.y + t.h) / cell) + m;
     // marco fino y quieto, como la selección de Figma
-    for (let x = x0; x <= x1; x++) { L0.push({ c: x, r: y0, a: DASH }, { c: x, r: y1, a: DASH }); }
-    for (let y = y0 + 1; y < y1; y++) { L0.push({ c: x0, r: y, a: DASH }, { c: x1, r: y, a: DASH }); }
+    for (let x = x0 + 2; x <= x1 - 2; x++) { L0.push({ c: x, r: y0, a: DASH }, { c: x, r: y1, a: DASH }); }
+    for (let y = y0 + 2; y <= y1 - 2; y++) { L0.push({ c: x0, r: y, a: DASH }, { c: x1, r: y, a: DASH }); }
     for (const [hx, hy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]] as const) {
-      for (let dy = 0; dy < H; dy++) for (let dx = 0; dx < H; dx++) L0.push({ c: hx - Math.floor(H / 2) + dx, r: hy - Math.floor(H / 2) + dy, a: 0.85 });
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) L0.push({ c: hx + dx, r: hy + dy, a: 0.85 });
     }
     const mid = Math.round((x0 + x1) / 2);
     const top = y0 - (small ? 9 : 14);
-    for (let y = top + 3; y < y0; y++) L0.push({ c: mid, r: y, a: DASH });
+    for (let y = top + 3; y <= y0 - 1; y++) L0.push({ c: mid, r: y, a: DASH });
     for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 3; dx++) L0.push({ c: mid - 1 + dx, r: top + dy, a: 1 });
   } else {
     L0.push({ c: Math.floor(cols / 2), r: Math.floor(rows / 2) - (small ? 10 : 6), a: 1 });
@@ -440,13 +440,14 @@ export function drawFrame(
   const M = 28; // margen alrededor del texto
   ctx.fillStyle = '#f2f2f0';
   const click = reduced ? 0 : Math.max(0, Math.sin(((T % 1800) / 1800) * Math.PI * 2)) ** 6; // el cursor "hace clic"
-  const put = (c: number, r: number, z: number, a: number, o: ReturnType<typeof orbitPlace>) => {
+  const put = (c: number, r: number, z: number, a: number, o: ReturnType<typeof orbitPlace>, fixed = false) => {
     const d = FOCAL + o.z + z;
     if (d < 60) return;
     const s = FOCAL / d;
     let sx = cx + ((c + 0.5) * sc.cell - cx + o.x - cam.x) * s;
     let sy = cy + ((r + 0.5) * sc.cell - cy + o.y - cam.y) * s;
-    for (const v of avoid) {
+    // el marco del inicio abraza su texto: no se aparta (si no, los nodos se deforman)
+    if (!fixed) for (const v of avoid) {
       const qx = sx < v.x ? v.x : sx > v.x + v.w ? v.x + v.w : sx;
       const qy = sy < v.y ? v.y : sy > v.y + v.h ? v.y + v.h : sy;
       let dx = sx - qx, dy = sy - qy;
@@ -493,7 +494,7 @@ export function drawFrame(
         } else if (k === 5) { c -= click * sc.tip.k * 0.6; r -= click * sc.tip.k * 0.6; }
       }
       if (a < 0.02) continue;
-      put(c, r, L.z[i]!, a, o);
+      put(c, r, L.z[i]!, a, o, k === 0);
     }
     // clics del cursor: anillos cuadrados que salen de la punta
     if (k === 5 && !reduced) {

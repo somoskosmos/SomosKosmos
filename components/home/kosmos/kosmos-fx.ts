@@ -150,8 +150,10 @@ export function initStage(story: HTMLElement): Cleanup {
       // el texto solo se lee cuando su capa está al frente; gira con ella y se desvanece antes que los píxeles
       const op = Math.pow(clamp(1 - Math.abs(o.th) / (0.9 * 0.55)), 1.4);
       if (op < 0.01) { st.opacity = '0'; st.visibility = 'hidden'; continue; }
-      const dNow = FOCAL - TZ + o.z;
-      const sc = (FOCAL - TZ) / dNow;
+      // el texto del inicio va pegado a su capa (su marco de selección lo rodea siempre exacto)
+      const tz = t.k === 0 ? 0 : TZ;
+      const dNow = FOCAL - tz + o.z;
+      const sc = (FOCAL - tz) / dNow;
       const sw = FOCAL / dNow;
       st.visibility = '';
       st.opacity = op.toFixed(3);
