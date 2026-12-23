@@ -1,21 +1,18 @@
 import localFont from 'next/font/local';
 
-// Barlow Condensed (títulos, en mayúsculas) + DM Mono (todo lo demás). Licencia SIL OFL 1.1: fonts/OFL.txt.
-// display 'optional': el texto se pinta enseguida y no salta al cargar la fuente (mejor LCP en mobile).
-export const kosmosDisplay = localFont({
-  src: [
-    { path: './fonts/barlow-condensed-latin-500-normal.woff2', weight: '500', style: 'normal' },
-    { path: './fonts/barlow-condensed-latin-600-normal.woff2', weight: '600', style: 'normal' },
-  ],
-  variable: '--ks-display',
+// Google Sans Flex (variable, todo el texto) + DM Mono (solo los caracteres decorativos de la grilla oscura).
+// Licencia SIL OFL 1.1: fonts/OFL.txt. display 'optional': el texto se pinta enseguida y no salta al cargar.
+export const kosmosSans = localFont({
+  src: './fonts/google-sans-flex-latin-wght-normal.woff2',
+  weight: '100 1000',
+  variable: '--ks-sans',
   display: 'optional',
 });
 
 export const kosmosMono = localFont({
-  src: [
-    { path: './fonts/dm-mono-latin-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/dm-mono-latin-500-normal.woff2', weight: '500', style: 'normal' },
-  ],
+  src: './fonts/dm-mono-latin-400-normal.woff2',
+  weight: '400',
   variable: '--ks-mono',
   display: 'optional',
+  preload: false,
 });

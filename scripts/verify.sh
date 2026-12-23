@@ -42,6 +42,7 @@ echo "== reglas"
 check "píxeles solo cuadrados: sin arc/ellipse en el motor" bash -c "! grep -nE '\\.(arc|ellipse|arcTo|roundRect)\\(' $ENG"
 check "home sin Syne ni Space Grotesk" bash -c "! grep -rniE 'syne|space.?grotesk' components/home/kosmos content/home-kosmos.ts"
 check "copy sin 'código', IA ni Google/IAs" bash -c "! grep -vE '^\\s*//' content/home-kosmos.ts | grep -niE 'en código|hand-coded| IA[ s.,]|\\bAI\\b|ChatGPT|las IAs'"
+check "home sin mayúsculas forzadas" bash -c "! grep -q 'text-transform: *uppercase' components/home/kosmos/kosmos.css"
 check "sin lorem" bash -c "! grep -rqi 'lorem' components/home/kosmos content/home-kosmos.ts"
 
 echo

@@ -36,10 +36,30 @@ export function PixelStage() {
     let lastFlicker = 0;
     const rand = rng(99);
 
+    let wins: { el: HTMLElement; i: number }[] = [];
     const measureScenes = () => {
       const els = Array.from(story.querySelectorAll<HTMLElement>('[data-scene]'));
       tops = els.map((el) => el.getBoundingClientRect().top + window.scrollY);
       heights = els.map((el) => el.offsetHeight);
+      wins = els.flatMap((el, i) => {
+        const w = el.querySelector<HTMLElement>('.ks-win');
+        return w ? [{ el: w, i }] : [];
+      });
+    };
+
+    // cambio suave entre escenas: la ventana de texto aparece al llegar y se va (con un leve desplazamiento)
+    // antes de que los píxeles empiecen a transformarse en la escena siguiente
+    const fadeWins = () => {
+      const y = window.scrollY;
+      for (const { el, i } of wins) {
+        if (reduced) { el.style.opacity = ''; el.style.transform = ''; continue; }
+        const f = (y - tops[i]!) / Math.max(1, heights[i]!);
+        const inP = Math.min(1, Math.max(0, (f + 0.06) / 0.16));
+        const outP = Math.min(1, Math.max(0, (f - 0.28) / 0.12));
+        const o = Math.min(inP, 1 - outP);
+        el.style.opacity = o.toFixed(3);
+        el.style.transform = `translateY(${((1 - inP) * 16 - outP * 16).toFixed(1)}px)`;
+      }
     };
 
     const progress = () => {
@@ -78,6 +98,7 @@ export function PixelStage() {
         lastFlicker = time;
         dirty = true;
       }
+      if (s !== lastS) fadeWins();
       if (dirty) {
         moving = drawFrame(ctx, scenes, backdrop, s, time, dpr, reduced);
         lastS = s;

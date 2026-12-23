@@ -22,3 +22,10 @@ Pendiente:
 - Nuevas piezas: hero con título gigante, lista de servicios con resaltado al pasar, franja de texto que corre,
   proyectos en blanco y negro con color al pasar, "nosotros" con relleno palabra por palabra, pie con "¿Empezamos?" gigante.
 - Fuentes: Barlow Condensed + DM Mono (se van Geist y Geist Mono).
+
+## 2026-12-23 · Ajustes de Coti
+- Píxeles más chicos (celdas de 10 px, 8 px en mobile) y fondo más tenue.
+- Google Sans Flex en minúscula para todo el texto (sin mayúsculas forzadas); escala general más chica.
+- Ilustraciones con movimiento sutil: el origen respira, pulsos que viajan por la red, brillo que recorre KOSMOS,
+  línea de lectura que baja por la web. Ventanas de texto que aparecen y se van suave entre escenas.
+- Proyectos en blanco y negro que toman color al pasar el mouse; en el celular, al llegar al centro de la pantalla.

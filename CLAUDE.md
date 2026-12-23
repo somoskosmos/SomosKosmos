@@ -28,10 +28,13 @@ exportado como HTML estático (`output: 'export'`). Deploy: GitHub Pages con cad
 - Todo el texto va en el HTML (server components). Las animaciones son decorativas y el contenido se lee sin JS
   y con `prefers-reduced-motion`.
 - Home: los píxeles son SIEMPRE cuadrados (`fillRect`); nunca círculos, arcos ni sprites redondos. Sin imaginería espacial.
-- Home: lenguaje editorial (dic 2026, pedido de Coti): fondo claro #f7f7f7, títulos condensados y todo en mayúsculas
-  por CSS (el HTML queda en minúscula normal), resto en mono; la historia vive en una grilla oscura de celdas con
-  caracteres que titilan y ventanas negras con el texto. Acento `--ks-accent` definido y sin usar hasta que Coti decida.
-- Home: tipografías Barlow Condensed + DM Mono autoalojadas en `components/home/kosmos/fonts/` (OFL), `display: optional`.
+- Home: lenguaje editorial (dic 2026, pedido de Coti): fondo claro #f7f7f7, escala contenida, todo en minúscula
+  normal (nada de mayúsculas forzadas); la historia vive en una grilla oscura de celdas chicas (10 px, 8 px en mobile)
+  con caracteres que titilan y ventanas negras con el texto. Las ilustraciones se mueven sutilmente y las ventanas
+  aparecen y se van suave. Acento `--ks-accent` definido y sin usar hasta que Coti decida.
+- Home: Google Sans Flex (todo el texto) + DM Mono (solo los caracteres de la grilla), autoalojadas en
+  `components/home/kosmos/fonts/` (OFL), `display: optional`.
+- Proyectos en blanco y negro que toman color al pasar el mouse (en pantallas táctiles, al llegar al centro).
 - Copy: no mencionar "hecha en código", IA, ni que las webs se preparan para Google o las IAs; hablar del resultado.
   No sugerir que en temporada estamos ocupados. No inventar clientes, cifras ni precios: precios en `content/plans.ts`.
 - No cambiar el header/footer compartidos para la home: la home tiene los suyos.

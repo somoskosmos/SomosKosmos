@@ -5,7 +5,8 @@ import { useEffect } from 'react';
 // Efectos chicos de la home, todos decorativos (el texto ya está completo en el HTML):
 // 1. el header se invierte (texto claro) cuando pasa por encima de una sección oscura [data-dark];
 // 2. los títulos .ks-fill se "rellenan" palabra por palabra de gris a tinta según el scroll;
-// 3. los textos [data-scramble] se barajan un instante al entrar en pantalla (solo con movimiento).
+// 3. los textos [data-scramble] se barajan un instante al entrar en pantalla (solo con movimiento);
+// 4. en pantallas táctiles (sin hover) cada proyecto toma color cuando llega al centro de la pantalla.
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@*+=?!';
 
 function scramble(el: HTMLElement) {
@@ -75,8 +76,17 @@ export function KosmosFx() {
       document.querySelectorAll<HTMLElement>('[data-scramble]').forEach((el) => io!.observe(el));
     }
 
+    let caseIo: IntersectionObserver | null = null;
+    if (window.matchMedia('(hover: none)').matches) {
+      caseIo = new IntersectionObserver((entries) => {
+        entries.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting));
+      }, { rootMargin: '-35% 0px -35% 0px' });
+      document.querySelectorAll('.ks-case').forEach((el) => caseIo!.observe(el));
+    }
+
     return () => {
       if (raf) cancelAnimationFrame(raf);
+      caseIo?.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       io?.disconnect();

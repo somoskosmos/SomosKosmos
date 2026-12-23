@@ -60,8 +60,8 @@ export interface Backdrop {
 }
 
 const BG = '#0e0e0e';
-const CHAR_COLOR = '#3f3f3f';
-const BLOCK = '#1d1d1d';
+const CHAR_COLOR = '#353535';
+const BLOCK = '#191919';
 
 function paintCell(b: Backdrop, ctx: CanvasRenderingContext2D, i: number) {
   const { cols, cell, dpr } = b;
@@ -83,7 +83,7 @@ function paintCell(b: Backdrop, ctx: CanvasRenderingContext2D, i: number) {
 
 function pick(rand: () => number): number {
   const v = rand();
-  return v < 0.6 ? 0 : v < 0.75 ? 1 : 2;
+  return v < 0.46 ? 0 : v < 0.56 ? 1 : 2;
 }
 
 export function makeBackdrop(vw: number, vh: number, cell: number, dpr: number, monoFamily: string): Backdrop {
@@ -97,7 +97,7 @@ export function makeBackdrop(vw: number, vh: number, cell: number, dpr: number, 
     canvas, cols, rows, cell, dpr,
     kind: new Uint8Array(cols * rows),
     ch: new Uint8Array(cols * rows),
-    font: `500 ${Math.round(cell * 0.62 * dpr)}px ${monoFamily}`,
+    font: `400 ${Math.round(cell * 0.66 * dpr)}px ${monoFamily}`,
   };
   for (let i = 0; i < cols * rows; i++) {
     b.kind[i] = pick(rand);
@@ -165,7 +165,7 @@ const GLYPHS: Record<string, string[]> = {
 function wordCells(cols: number, c0: number, r0: number, fc: number, fr: number, small: boolean): Pt[] {
   const lines = small ? ['KOS', 'MOS'] : ['KOSMOS'];
   const maxLen = Math.max(...lines.map((l) => l.length));
-  const availC = small ? fc : cols - 4;
+  const availC = small ? fc : Math.floor(cols * 0.62);
   const availR = small ? fr : Math.max(7, fr * 0.6);
   let k = 1;
   while ((k + 1) * 5 * maxLen + (maxLen - 1) <= availC && (k + 1) * 7 * lines.length + (lines.length - 1) * 2 <= availR) k++;
@@ -231,7 +231,7 @@ export function buildScenes(layout: Layout): Scenes {
   const rand = rng(20261222);
 
   // destinos de las escenas 2 a 4 primero: N sale del más grande
-  const L = small ? 3 : 4;
+  const L = small ? 5 : 6;
   const nodes: { c: number; r: number }[] = [];
   const gc = Math.floor((fc - 2) / L);
   const gr = Math.floor((fr - 2) / L);
@@ -340,12 +340,13 @@ export function drawFrame(
   const A = sc.states[i0]!;
   const B = sc.states[Math.min(last, i0 + 1)]!;
   const first = i0 === 0;
-  const span = first ? 0.75 : 0.35;
+  const span = first ? 0.75 : 0.5;
   const cellPx = sc.cell * dpr;
   const inset = Math.max(1, Math.round(dpr));
   const size = Math.round(cellPx) - inset * 2;
   let moving = false;
-  const tick = Math.floor(time / 140);
+  const tick = Math.floor(time / 160);
+  const T = reduced ? 0 : time;
 
   for (let i = 0; i < sc.n; i++) {
     const d = (first ? i / sc.n : sc.delay[i]!) * span;
@@ -358,15 +359,38 @@ export function drawFrame(
       // en el caos los píxeles saltan de celda en celda y titilan
       const h = Math.sin((tick + sc.phase[i]!) * 12.9898) * 43758.5453;
       const jit = h - Math.floor(h);
-      if (jit < 0.18 * chaos) c += jit < 0.09 * chaos ? 1 : -1;
-      else if (jit > 1 - 0.18 * chaos) r += jit > 1 - 0.09 * chaos ? 1 : -1;
-      if ((tick + i) % 23 === 0) a *= 0.4;
+      if (jit < 0.16 * chaos) c += jit < 0.08 * chaos ? 1 : -1;
+      else if (jit > 1 - 0.16 * chaos) r += jit > 1 - 0.08 * chaos ? 1 : -1;
+      if ((tick + i) % 29 === 0) a *= 0.45;
+      moving = true;
+    }
+    if (!reduced) {
+      // movimiento sutil de cada ilustración mientras se muestra (peso = cuánto está presente ese estado)
+      const wA = 1 - ti;
+      const wB = ti;
+      const idle = (k: number) => {
+        if (k === 0) return i === 0 ? 0.72 + 0.28 * Math.sin(T * 0.003) : 1; // el origen respira
+        if (k === 2) {
+          // pulsos que viajan por la red
+          const p = Math.sin(T * 0.0032 - (c + r) * 0.32);
+          return 0.7 + 0.6 * Math.pow(Math.max(0, p), 10);
+        }
+        if (k === 3) return 0.78 + 0.22 * Math.sin(T * 0.0024 - c * 0.22); // brillo que recorre la palabra
+        if (k === 4) {
+          // una línea de lectura que baja por la web
+          const scan = ((T * 0.012) % (sc.rows + 30)) - 15;
+          const dist = Math.abs(r - scan);
+          return 0.72 + (dist < 3 ? 0.28 * (1 - dist / 3) : 0) + 0.08 * Math.sin(T * 0.004 + c * 0.5);
+        }
+        return 1;
+      };
+      a *= idle(i0) * wA + idle(Math.min(last, i0 + 1)) * wB;
       moving = true;
     }
     if (a <= 0.02) continue;
     const X = Math.round(Math.round(c) * cellPx) + inset;
     const Y = Math.round(Math.round(r) * cellPx) + inset;
-    ctx.fillStyle = `rgba(242,242,240,${a.toFixed(3)})`;
+    ctx.fillStyle = `rgba(242,242,240,${Math.min(1, a).toFixed(3)})`;
     ctx.fillRect(X, Y, size, size);
   }
   return moving;

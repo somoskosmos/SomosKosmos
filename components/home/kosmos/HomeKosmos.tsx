@@ -3,14 +3,13 @@ import Link from 'next/link';
 import { SITE } from '@/lib/site';
 import { pathFor } from '@/lib/urls';
 import type { KosmosHomeContent } from '@/content/home-kosmos';
-import { kosmosDisplay, kosmosMono } from './fonts';
+import { kosmosSans, kosmosMono } from './fonts';
 import { PixelStage } from './PixelStage';
 import { KosmosFx } from './KosmosFx';
 
-// Home "Del caos a Kosmos", lenguaje visual editorial: fondo claro, títulos condensados en mayúsculas,
-// todo lo demás en mono, y la historia en una grilla oscura de celdas con caracteres que titilan.
+// Home "Del caos a Kosmos", lenguaje visual editorial: fondo claro, Google Sans Flex en minúscula,
+// y la historia en una grilla oscura de celdas chicas con caracteres que titilan.
 // Server component: todo el texto sale en el HTML exportado. Cliente: el lienzo de píxeles y efectos chicos.
-// Las mayúsculas son de CSS (text-transform): en el HTML el texto queda en minúscula normal.
 
 const BUILD = process.env.NEXT_PUBLIC_BUILD_ID ?? 'dev';
 
@@ -80,7 +79,7 @@ function Ctas({ locale, start, call, light = false }: { locale: KosmosHomeConten
 export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
   const [, chaos, links, identity, expansion] = c.scenes;
   return (
-    <div id="top" className={`ks ${kosmosDisplay.variable} ${kosmosMono.variable}`}>
+    <div id="top" className={`ks ${kosmosSans.variable} ${kosmosMono.variable}`}>
       <KosmosHeader c={c} />
       <KosmosFx />
 
