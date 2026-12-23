@@ -32,6 +32,7 @@ export function PixelStage() {
     let raf = 0;
     let visible = false;
     let lastS = -1;
+    let smoothS = 0;
     let moving = false;
     let lastFlicker = 0;
     const rand = rng(99);
@@ -91,19 +92,24 @@ export function PixelStage() {
     const frame = (time: number) => {
       raf = 0;
       if (!scenes || !backdrop) return;
-      const s = progress();
-      let dirty = s !== lastS || moving;
+      // el lienzo sigue al scroll con un poco de inercia: los cambios se ven continuos aunque la rueda salte
+      const target = progress();
+      if (lastS < 0 || reduced) smoothS = target;
+      else smoothS += (target - smoothS) * 0.12;
+      if (Math.abs(target - smoothS) < 0.0005) smoothS = target;
+      const s = smoothS;
+      let dirty = s !== lastS || moving || s !== target;
       if (!reduced && time - lastFlicker > 90) {
         flicker(backdrop, 0.012, rand);
         lastFlicker = time;
         dirty = true;
       }
-      if (s !== lastS) fadeWins();
+      if (s !== lastS || target !== s) fadeWins();
       if (dirty) {
         moving = drawFrame(ctx, scenes, backdrop, s, time, dpr, reduced);
         lastS = s;
       }
-      if (visible && !document.hidden && !reduced) raf = requestAnimationFrame(frame);
+      if (visible && !document.hidden && (!reduced || s !== target)) raf = requestAnimationFrame(frame);
     };
     const kick = () => {
       if (!raf && visible) raf = requestAnimationFrame(frame);

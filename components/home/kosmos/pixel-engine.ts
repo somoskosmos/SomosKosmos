@@ -271,7 +271,7 @@ export function buildScenes(layout: Layout): Scenes {
   const word = wordCells(cols, c0, r0, fc, fr, small);
   const pts3 = word.length ? word : nodePts;
   const pts4 = systemCells(c0, r0, fc, fr);
-  const n = Math.min(small ? 900 : 1800, Math.max(pts2.length, pts3.length, pts4.length, small ? 160 : 320));
+  const n = Math.min(small ? 2200 : 4200, Math.max(pts2.length, pts3.length, pts4.length, small ? 160 : 320));
 
   const s0 = make(n);
   const cc = Math.floor(cols / 2);
@@ -345,7 +345,6 @@ export function drawFrame(
   const inset = Math.max(1, Math.round(dpr));
   const size = Math.round(cellPx) - inset * 2;
   let moving = false;
-  const tick = Math.floor(time / 160);
   const T = reduced ? 0 : time;
 
   for (let i = 0; i < sc.n; i++) {
@@ -356,12 +355,11 @@ export function drawFrame(
     let a = A.a[i]! + (B.a[i]! - A.a[i]!) * ti;
     const chaos = i0 === 1 ? 1 - ti : i0 === 0 ? ti : 0;
     if (chaos > 0.02 && !reduced) {
-      // en el caos los píxeles saltan de celda en celda y titilan
-      const h = Math.sin((tick + sc.phase[i]!) * 12.9898) * 43758.5453;
-      const jit = h - Math.floor(h);
-      if (jit < 0.16 * chaos) c += jit < 0.08 * chaos ? 1 : -1;
-      else if (jit > 1 - 0.16 * chaos) r += jit > 1 - 0.08 * chaos ? 1 : -1;
-      if ((tick + i) % 29 === 0) a *= 0.45;
+      // en el caos los píxeles flotan suave alrededor de su lugar y titilan despacio
+      const ph = sc.phase[i]!;
+      c += Math.sin(T * 0.0011 + ph * 6.1) * 1.6 * chaos;
+      r += Math.cos(T * 0.0009 + ph * 4.7) * 1.6 * chaos;
+      a *= 1 - 0.45 * chaos * Math.pow(0.5 + 0.5 * Math.sin(T * 0.002 + ph * 9.3), 6);
       moving = true;
     }
     if (!reduced) {
@@ -388,8 +386,8 @@ export function drawFrame(
       moving = true;
     }
     if (a <= 0.02) continue;
-    const X = Math.round(Math.round(c) * cellPx) + inset;
-    const Y = Math.round(Math.round(r) * cellPx) + inset;
+    const X = Math.round(c * cellPx) + inset;
+    const Y = Math.round(r * cellPx) + inset;
     ctx.fillStyle = `rgba(242,242,240,${Math.min(1, a).toFixed(3)})`;
     ctx.fillRect(X, Y, size, size);
   }
