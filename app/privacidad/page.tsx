@@ -11,7 +11,7 @@ const LOCALE = 'es' as const;
 export const metadata: Metadata = {
   title: 'Política de privacidad',
   description:
-    'Qué datos recibimos cuando mandás el formulario de brief, agendás una llamada o nos escribís, dónde se guardan (Netlify y Notion), para qué los usamos y cómo pedir que los borremos.',
+    'Qué datos recibimos cuando mandás el formulario de brief, agendás una llamada o nos escribís, dónde se guardan, para qué los usamos y cómo pedir que los borremos.',
   alternates: { canonical: pathFor(LOCALE, ['privacidad']) },
   robots: { index: true, follow: true },
 };
@@ -67,9 +67,8 @@ export default function PrivacyPage() {
 
           <h2 className="text-2xl mt-10">3. Dónde se procesan y se guardan.</h2>
           <p>
-            Los datos del formulario se envían a <strong>Netlify</strong>, el servicio con el que
-            automatizamos la recepción, y se guardan en <strong>Notion</strong>, donde llevamos las
-            consultas. Los dos son servicios externos con sus propias políticas de privacidad.
+            Usamos servicios externos de alojamiento web y de gestión de consultas para recibir y guardar
+            tus datos.
           </p>
 
           <h2 className="text-2xl mt-10">4. Analítica y cookies.</h2>
