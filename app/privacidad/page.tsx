@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description:
     'Qué datos recibimos cuando mandás el formulario de brief, agendás una llamada o nos escribís, dónde se guardan, para qué los usamos y cómo pedir que los borremos.',
   alternates: { canonical: pathFor(LOCALE, ['privacidad']) },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: true },
 };
 
 function Mail() {
