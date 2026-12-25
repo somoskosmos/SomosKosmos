@@ -16,6 +16,8 @@ export interface Layout {
   small: boolean;
   /** caja del título del inicio: lo rodea un marco de selección de vector */
   title?: Rect;
+  /** zonas donde la red de la escena 03 se vuelve rala (donde va su texto), en px */
+  quiet?: Rect[];
   /** otros marcos de selección del inicio (objetos que el equipo está editando) */
   frames?: Rect[];
   /** KOSMOS en dos líneas (KOS / MOS): celular y pantallas angostas o verticales */
@@ -240,6 +242,7 @@ export function wordCells(c0: number, r0: number, fc: number, fr: number, small:
 type Zone = { c0: number; r0: number; fc: number; fr: number };
 
 /** Rectángulo en celdas dentro de una zona (x, y, w, h en fracciones de la zona), a la profundidad z. */
+let EDGE = 1; // grosor de los bordes en celdas
 function rectIn(pts: Pt[], zn: Zone, x: number, y: number, w: number, h: number, fill: 'none' | 'check' | 'solid', a = 1, z = 0) {
   const X0 = zn.c0 + Math.round(x * zn.fc);
   const Y0 = zn.r0 + Math.round(y * zn.fr);
@@ -247,7 +250,7 @@ function rectIn(pts: Pt[], zn: Zone, x: number, y: number, w: number, h: number,
   const Y1 = zn.r0 + Math.round((y + h) * zn.fr) - 1;
   for (let r = Y0; r <= Y1; r++) {
     for (let c = X0; c <= X1; c++) {
-      const edge = r === Y0 || r === Y1 || c === X0 || c === X1;
+      const edge = r - Y0 < EDGE || Y1 - r < EDGE || c - X0 < EDGE || X1 - c < EDGE;
       if (edge) pts.push({ c, r, a, z });
       else if (fill === 'solid') pts.push({ c, r, a: 0.85 * a, z });
       else if (fill === 'check' && (r + c) % 2 === 0) pts.push({ c, r, a: 0.4 * a, z });
@@ -255,9 +258,32 @@ function rectIn(pts: Pt[], zn: Zone, x: number, y: number, w: number, h: number,
   }
 }
 
-/** La marca en cada lugar: una web, un celular, un posteo, una tarjeta y un ícono, cada pieza a otra profundidad. */
-function piecesCells(zn: Zone): Pt[] {
+/** La marca en cada lugar: una web, un celular, un posteo, una tarjeta y un ícono. */
+function piecesCells(zn: Zone, small: boolean): Pt[] {
   const pts: Pt[] = [];
+  EDGE = small ? 1 : 2;
+  if (!small) {
+    // escritorio: las piezas ocupan toda la pantalla y salen al corte (el texto va a la izquierda)
+    rectIn(pts, zn, 0.44, -0.08, 0.64, 0.56, 'none');
+    rectIn(pts, zn, 0.44, -0.08, 0.64, 0.12, 'none', 0.6);
+    rectIn(pts, zn, 0.48, 0.1, 0.22, 0.06, 'solid');
+    rectIn(pts, zn, 0.48, 0.2, 0.16, 0.03, 'solid', 0.6);
+    rectIn(pts, zn, 0.48, 0.25, 0.19, 0.03, 'solid', 0.6);
+    rectIn(pts, zn, 0.48, 0.34, 0.08, 0.05, 'solid');
+    rectIn(pts, zn, 0.74, 0.08, 0.3, 0.36, 'check');
+    rectIn(pts, zn, 0.8, 0.54, 0.17, 0.56, 'none');
+    rectIn(pts, zn, 0.86, 0.57, 0.05, 0.015, 'solid', 0.6);
+    rectIn(pts, zn, 0.82, 0.62, 0.13, 0.17, 'check');
+    rectIn(pts, zn, 0.82, 0.83, 0.1, 0.03, 'solid', 0.7);
+    rectIn(pts, zn, 0.82, 0.88, 0.07, 0.03, 'solid', 0.5);
+    rectIn(pts, zn, 0.44, 0.6, 0.2, 0.48, 'check');
+    rectIn(pts, zn, 0.66, 0.58, 0.12, 0.14, 'none');
+    rectIn(pts, zn, 0.675, 0.61, 0.02, 0.03, 'solid');
+    rectIn(pts, zn, 0.675, 0.67, 0.07, 0.015, 'solid', 0.6);
+    rectIn(pts, zn, -0.02, 0.8, 0.08, 0.13, 'solid', 0.9);
+    rectIn(pts, zn, 0.66, 0.8, 0.1, 0.3, 'none', 0.8);
+    return pts;
+  }
   const web = 40, phone = -140, post = 110, card = -60, icon = -200;
   rectIn(pts, zn, 0, 0.04, 0.66, 0.54, 'none', 1, web);
   rectIn(pts, zn, 0, 0.04, 0.66, 0.07, 'none', 0.6, web);
@@ -377,35 +403,57 @@ export function buildScenes(layout: Layout): Scenes {
     L1.push({ c, r, a: rand() < 0.22 ? 1 : 0.25 + rand() * 0.5, z: (rand() - 0.5) * 600 });
   }
 
-  // 03: red de nodos (2 × 2) unidos por líneas tenues; los nodos un poco por delante de las líneas
+  // 03: red suelta que ocupa toda la pantalla y sale al corte: nodos de tamaños distintos repartidos sin grilla,
+  // cada uno unido a sus vecinos más cercanos con trazos en ángulo recto. Más rala donde va el texto.
   const { c0, r0, fc, fr } = fNet;
-  const Lg = small ? 5 : 6;
-  const gc = Math.floor((fc - 2) / Lg);
-  const gr = Math.floor((fr - 2) / Lg);
-  const on: boolean[][] = [];
   const L2: Pt[] = [];
-  for (let y = 0; y <= gr; y++) {
-    on.push([]);
-    for (let x = 0; x <= gc; x++) {
-      const v = rand() < 0.42;
-      on[y]!.push(v);
-      if (v) {
-        const nc = c0 + x * Lg, nr = r0 + y * Lg, z = -40 + (rand() - 0.5) * 120;
-        L2.push({ c: nc, r: nr, a: 1, z }, { c: nc + 1, r: nr, a: 1, z }, { c: nc, r: nr + 1, a: 1, z }, { c: nc + 1, r: nr + 1, a: 1, z });
-      }
-    }
+  const quiet = layout.quiet ?? [];
+  const minD = small ? 9 : 13;
+  const nodes: { c: number; r: number; s: number }[] = [];
+  const tries = Math.round(((fc * fr) / (minD * minD)) * 3);
+  for (let t = 0; t < tries; t++) {
+    const nc = c0 + Math.floor(rand() * fc);
+    const nr = r0 + Math.floor(rand() * fr);
+    const inQuiet = quiet.some((q) => nc * cell >= q.x && nc * cell <= q.x + q.w && nr * cell >= q.y && nr * cell <= q.y + q.h);
+    if (inQuiet && rand() > 0.12) continue;
+    if (nodes.some((n) => Math.abs(n.c - nc) < minD && Math.abs(n.r - nr) < minD)) continue;
+    const b = rand();
+    nodes.push({ c: nc, r: nr, s: b < 0.55 ? 2 : b < 0.85 ? 3 : 4 });
   }
-  for (let y = 0; y <= gr; y++) {
-    for (let x = 0; x <= gc; x++) {
-      if (!on[y]![x]) continue;
-      for (let d = 1; d <= 2 && x + d <= gc; d++) {
-        if (on[y]![x + d]) { for (let c = c0 + x * Lg + 2; c < c0 + (x + d) * Lg; c++) L2.push({ c, r: r0 + y * Lg, a: 0.4, z: 30 }); break; }
+  for (const n of nodes) for (let dy = 0; dy < n.s; dy++) for (let dx = 0; dx < n.s; dx++) L2.push({ c: n.c + dx, r: n.r + dy, a: 1 });
+  const seen = new Set<string>();
+  type Node = { c: number; r: number; s: number };
+  const route = (A: Node, B: Node) => {
+    const ax = A.c + (A.s >> 1), ay = A.r + (A.s >> 1), bx = B.c + (B.s >> 1), by = B.r + (B.s >> 1);
+    const hFirst = rand() < 0.5;
+    const mx = hFirst ? bx : ax, my = hFirst ? ay : by; // esquina del trazo
+    const seg = (x0: number, y0: number, x1: number, y1: number) => {
+      const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+      for (let i = 0; i <= n; i++) {
+        const x = Math.round(x0 + ((x1 - x0) * i) / Math.max(1, n));
+        const y = Math.round(y0 + ((y1 - y0) * i) / Math.max(1, n));
+        const inA = x >= A.c && x < A.c + A.s && y >= A.r && y < A.r + A.s;
+        const inB = x >= B.c && x < B.c + B.s && y >= B.r && y < B.r + B.s;
+        if (!inA && !inB) L2.push({ c: x, r: y, a: 0.5 });
       }
-      for (let d = 1; d <= 2 && y + d <= gr; d++) {
-        if (on[y + d]![x]) { for (let r = r0 + y * Lg + 2; r < r0 + (y + d) * Lg; r++) L2.push({ c: c0 + x * Lg, r, a: 0.4, z: 30 }); break; }
-      }
+    };
+    seg(ax, ay, mx, my);
+    seg(mx, my, bx, by);
+  };
+  nodes.forEach((n, i) => {
+    const near = nodes
+      .map((m, j) => ({ j, d: Math.abs(m.c - n.c) + Math.abs(m.r - n.r) }))
+      .filter((x) => x.j !== i)
+      .sort((a, b) => a.d - b.d)
+      .slice(0, rand() < 0.3 ? 1 : 2);
+    for (const { j, d } of near) {
+      if (d > minD * 4) continue;
+      const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      route(n, nodes[j]!);
     }
-  }
+  });
 
   // 04: KOSMOS
   const L3 = wordCells(fWord.c0, fWord.r0, fWord.fc, fWord.fr, layout.wordTwoLines ?? small, layout.word ?? 'puntos');
@@ -414,7 +462,7 @@ export function buildScenes(layout: Layout): Scenes {
   const wordBox = { x: wc0 * cell, y: wr0 * cell, w: (wc1 - wc0 + 1) * cell, h: (wr1 - wr0 + 1) * cell };
 
   // 05: la marca en cada pieza · cierre: halo
-  const L4 = piecesCells(fSys);
+  const L4 = piecesCells(fSys, small);
   const cur = cursorCells(fClose);
 
   return { cols, rows, cell, vw, vh, layers: [L0, L1, L2, L3, L4, cur.pts].map((p) => toLayer(p, rand)), wordBox, tip: cur.tip };

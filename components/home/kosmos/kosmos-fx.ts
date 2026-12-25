@@ -91,16 +91,18 @@ export function initStage(story: HTMLElement): Cleanup {
   const fieldsFor = (vw: number, vh: number, small: boolean, f: Rect): [Rect, Rect, Rect, Rect, Rect] => {
     const hdr = cssPx(story, '--hdr', 64);
     const u = cssPx(story, '--u', 10);
-    if (small) return [{ x: 2 * u, y: hdr + u, w: vw - 4 * u, h: vh * 0.6 - hdr }, f, f, f, f];
+    // celular: la red y el caos van de borde a borde en la parte de arriba (el texto queda abajo)
+    const top = { x: -vw * 0.04, y: hdr, w: vw * 1.08, h: vh * 0.6 - hdr };
+    if (small) return [top, top, f, f, f];
     // KOSMOS + su texto forman un bloque centrado en la pantalla
     const textH = wordText ? wordText.offsetHeight : 160;
     const wordH = Math.min(vh * 0.34, vw * 0.78 * 0.24);
     const blockTop = (vh - (wordH + 5 * u + textH)) / 2;
     return [
       { x: vw * 0.03, y: hdr + u, w: vw * 0.94, h: vh - hdr - 3 * u },
-      { x: -vw * 0.02, y: -vh * 0.04, w: vw * 0.56, h: vh * 1.08 }, // la red sale al corte arriba, abajo y a la izquierda
+      { x: -vw * 0.04, y: -vh * 0.06, w: vw * 1.08, h: vh * 1.12 }, // la red ocupa toda la pantalla y sale al corte
       { x: vw * 0.11, y: Math.max(hdr + u, blockTop), w: vw * 0.78, h: wordH },
-      { x: vw * 0.5, y: vh * 0.17, w: vw * 0.42, h: vh * 0.66 },
+      { x: 0, y: 0, w: vw, h: vh }, // las piezas usan toda la pantalla y salen al corte
       { x: vw * 0.56, y: vh * 0.2, w: vw * 0.32, h: vh * 0.58 },
     ];
   };
@@ -132,7 +134,10 @@ export function initStage(story: HTMLElement): Cleanup {
           { x: vw * 0.12, y: vh * 0.24, w: vw * 0.11, h: vh * 0.05 },
         ];
     const wordTwoLines = small || vw < 900 || vh > vw;
-    scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title, frames, wordTwoLines });
+    // la red se abre donde está su texto
+    const t2 = story.querySelector<HTMLElement>('.ks-t-r');
+    const quiet = t2 ? [{ x: t2.offsetLeft - 40, y: t2.offsetTop - 40, w: t2.offsetWidth + 80, h: t2.offsetHeight + 80 }] : [];
+    scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title, frames, wordTwoLines, quiet });
     if (title) collabPaths(title, frames, vw, vh, small);
     // el texto de KOSMOS va centrado justo debajo de la palabra
     if (wordText && !small) {
