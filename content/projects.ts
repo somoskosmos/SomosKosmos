@@ -86,7 +86,7 @@ export const projects: ProjectCase[] = [
   {
     slug: 'nude',
     name: 'Nude',
-    services: ['branding', 'websites'],
+    services: ['websites'],
     oneLine: 'Rediseño de marca y web para una marca natural de cuidado de la piel.',
     summary:
       'Rediseñamos la marca y la web de Nude, una marca natural de cuidado de la piel.',
@@ -169,7 +169,7 @@ export const projects: ProjectCase[] = [
   {
     slug: 'mareboats',
     name: 'MareBoats',
-    services: ['websites'],
+    services: ['branding', 'websites'],
     oneLine: 'Sitio web para una empresa de experiencias náuticas.',
     summary:
       'Hicimos el sitio web de MareBoats, una empresa enfocada en paseos en barco y experiencias náuticas.',

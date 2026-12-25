@@ -149,14 +149,13 @@ const es: HomeContent = {
     h2: ['Resultados,', 'no solo diseño.'],
     lead: 'Webs que aparecen, se entienden y venden.',
     featured: [
-      { slug: 'mareboats', name: 'MareBoats', kind: 'web + SEO', line: 'paseos en barco en Hvar, Croacia', image: '/projects/mareboats/thumb.webp', alt: 'Web de MareBoats Hvar', color: '#6BAAF8' },
-      { slug: 'nude', name: 'Nude', kind: 'rebranding + web', line: 'cuidado natural de la piel', image: '/projects/nude/hero.png', alt: 'Identidad de Nude', color: '#ED7BF5' },
+      { slug: 'mareboats', name: 'MareBoats', kind: 'branding + web + SEO', line: 'paseos en barco en Hvar, Croacia', image: '/projects/mareboats/thumb.webp', alt: 'Web de MareBoats Hvar', color: '#6BAAF8' },
+      { slug: 'nude', name: 'Nude', kind: 'web + SEO', line: 'cuidado natural de la piel', image: '/projects/nude/hero.png', alt: 'Identidad de Nude', color: '#ED7BF5' },
     ],
     moreLabel: 'más proyectos',
     more: [
       { slug: 'the-red-guild', name: 'The Red Guild', kind: 'branding + web', line: '', image: '/projects/the-red-guild/hero.jpg', alt: 'Identidad de The Red Guild', color: '#95E84B' },
       { slug: 'calmo', name: 'Calmo', kind: 'branding + web', line: '', image: '/projects/calmo/hero.png', alt: 'Identidad de Calmo', color: '#ED7BF5' },
-      { slug: 'security-alliance', name: 'Security Alliance', kind: 'branding', line: '', image: '/projects/security-alliance/hero.jpg', alt: 'Identidad de Security Alliance', color: '#6BAAF8' },
       { slug: 'orbita', name: 'Órbita', kind: 'branding', line: '', image: '/projects/orbita/orbita-hero.png', alt: 'Identidad de Órbita', color: '#EF7652' },
     ],
     all: 'Ver todos los proyectos →',
@@ -277,14 +276,13 @@ const en: HomeContent = {
     h2: ['Results,', 'not just design.'],
     lead: 'Websites that show up, make sense and sell.',
     featured: [
-      { slug: 'mareboats', name: 'MareBoats', kind: 'web + SEO', line: 'boat tours in Hvar, Croatia', image: '/projects/mareboats/thumb.webp', alt: 'MareBoats Hvar website', color: '#6BAAF8' },
-      { slug: 'nude', name: 'Nude', kind: 'rebrand + web', line: 'natural skincare', image: '/projects/nude/hero.png', alt: 'Nude brand identity', color: '#ED7BF5' },
+      { slug: 'mareboats', name: 'MareBoats', kind: 'branding + web + SEO', line: 'boat tours in Hvar, Croatia', image: '/projects/mareboats/thumb.webp', alt: 'MareBoats Hvar website', color: '#6BAAF8' },
+      { slug: 'nude', name: 'Nude', kind: 'web + SEO', line: 'natural skincare', image: '/projects/nude/hero.png', alt: 'Nude brand identity', color: '#ED7BF5' },
     ],
     moreLabel: 'more projects',
     more: [
       { slug: 'the-red-guild', name: 'The Red Guild', kind: 'branding + web', line: '', image: '/projects/the-red-guild/hero.jpg', alt: 'The Red Guild brand identity', color: '#95E84B' },
       { slug: 'calmo', name: 'Calmo', kind: 'branding + web', line: '', image: '/projects/calmo/hero.png', alt: 'Calmo brand identity', color: '#ED7BF5' },
-      { slug: 'security-alliance', name: 'Security Alliance', kind: 'branding', line: '', image: '/projects/security-alliance/hero.jpg', alt: 'Security Alliance brand identity', color: '#6BAAF8' },
       { slug: 'orbita', name: 'Órbita', kind: 'branding', line: '', image: '/projects/orbita/orbita-hero.png', alt: 'Órbita brand identity', color: '#EF7652' },
     ],
     all: 'See all projects →',
