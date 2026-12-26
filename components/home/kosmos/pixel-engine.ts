@@ -476,14 +476,16 @@ export interface Camera { pos: number; x: number; y: number }
 /** Órbita ovalada: cada capa ocupa un lugar en el óvalo; la del frente se ve en tamaño real, la siguiente espera
  *  atrás y a un costado, y al girar viene adelante mientras la anterior se va hacia el otro lado y hacia atrás. */
 export const ORBIT_STEP = 0.9; // radianes entre capas
-export function orbitPlace(k: number, pos: number, vw: number, vh: number) {
-  const th = (k - pos) * ORBIT_STEP;
+/** Paso entre escenas sin órbita: todo queda en el centro. La escena que se va avanza apenas hacia la cámara y se
+ *  desvanece; la que llega aparece desde un poco más atrás. (Mantiene el nombre por compatibilidad.) */
+export function orbitPlace(k: number, pos: number, _vw: number, _vh: number) {
+  const d = k - pos;
   return {
-    th,
-    x: Math.sin(th) * vw * 0.58,
-    y: -Math.sin(th) * vh * 0.06,
-    z: (1 - Math.cos(th)) * 2100,
-    fade: Math.pow(clamp(1 - (Math.abs(th) - 0.12) / (ORBIT_STEP * 1.05)), 1.2),
+    th: d * ORBIT_STEP,
+    x: 0,
+    y: 0,
+    z: d > 0 ? d * 700 : d * 320,
+    fade: Math.pow(clamp(1 - Math.abs(d) * 1.8), 1.2),
   };
 }
 
