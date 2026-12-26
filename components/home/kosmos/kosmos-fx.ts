@@ -768,6 +768,7 @@ export function initInk(root: HTMLElement): Cleanup {
   const els = Array.from(root.querySelectorAll<HTMLElement>(INK_SEL));
   if (!els.length) return () => {};
   const pts = inkPts;
+  const isFill = (el: HTMLElement) => el.matches('.ks-btn, .ks-totop');
   const visible = new Set<HTMLElement>();
   const painted = new Set<HTMLElement>();
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -779,7 +780,7 @@ export function initInk(root: HTMLElement): Cleanup {
   const clear = (el: HTMLElement) => {
     if (!painted.has(el)) return;
     painted.delete(el);
-    el.classList.remove('ks-ink');
+    el.classList.remove('ks-ink', 'ks-ink-fill');
     el.style.removeProperty('background-image');
   };
   const onMove = (e: PointerEvent) => {
@@ -808,12 +809,13 @@ export function initInk(root: HTMLElement): Cleanup {
         const a = (0.95 * k).toFixed(2);
         return `radial-gradient(circle ${rad}px at ${Math.round(p.x - r.left)}px ${Math.round(p.y - r.top)}px, hsla(${h},92%,60%,${a}) 0%, hsla(${h},92%,60%,${(0.75 * k).toFixed(2)}) 45%, hsla(${h},92%,60%,0) 100%)`;
       }).reverse();
-      jobs.push([el, g.join(',') + ',linear-gradient(currentColor,currentColor)']);
+      // botones con fondo: la estela tiñe el fondo (que no desaparezca); el resto: tiñe las letras
+      jobs.push([el, isFill(el) ? g.join(',') : g.join(',') + ',linear-gradient(currentColor,currentColor)']);
     });
     jobs.forEach(([el, bg]) => {
       if (bg === null) { clear(el); return; }
       el.style.backgroundImage = bg;
-      if (!painted.has(el)) { painted.add(el); el.classList.add('ks-ink'); }
+      if (!painted.has(el)) { painted.add(el); el.classList.add(isFill(el) ? 'ks-ink-fill' : 'ks-ink'); }
     });
     if (pts.length) raf = requestAnimationFrame(frame);
     else painted.forEach(clear);

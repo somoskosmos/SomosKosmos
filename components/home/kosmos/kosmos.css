@@ -434,3 +434,4 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 .ks .ks-ink .ks-sq { -webkit-text-fill-color: currentColor; }
 .ks .ks-ink { text-shadow: none; }
 .ks .ks-t .ks-ink { filter: drop-shadow(0 0 10px rgba(14, 14, 14, 0.95)) drop-shadow(0 0 4px rgba(14, 14, 14, 0.9)); }
+.ks .ks-ink-fill { background-repeat: no-repeat; }
