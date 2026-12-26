@@ -108,10 +108,10 @@ const ES: KosmosHomeContent = {
     },
     {
       num: '05',
-      title: 'Una marca no termina en su identidad.',
+      title: 'Primero, una marca clara. Después, una web que la haga trabajar.',
       lines: [
-        'Vive en tu web, en tus redes, en cada pieza y en cada contacto con tus clientes.',
-        'Diseñamos y desarrollamos todo como un solo sistema, para que tu presencia digital trabaje para tu negocio.',
+        'Si tu marca todavía no está definida, empezamos por ahí: identidad, mensajes y tono.',
+        'Si ya la tenés, la llevamos a una web pensada para que te encuentren y te elijan.',
       ],
     },
   ],
@@ -232,10 +232,10 @@ const EN: KosmosHomeContent = {
     },
     {
       num: '05',
-      title: "A brand doesn't end with its identity.",
+      title: 'First, a clear brand. Then, a website that puts it to work.',
       lines: [
-        'It lives on your website, your social media, every piece and every touchpoint with your clients.',
-        'We design and develop all of it as one system, so your digital presence works for your business.',
+        'If your brand isn’t defined yet, we start there: identity, messaging and tone.',
+        'If you already have one, we take it to a website built so people find you and choose you.',
       ],
     },
   ],
