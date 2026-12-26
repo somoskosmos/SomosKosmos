@@ -102,8 +102,8 @@ const ES: KosmosHomeContent = {
       num: '04',
       title: 'De las ideas a un sistema. Del caos a Kosmos.',
       lines: [
-        'Somos un estudio independiente de estrategia, branding y desarrollo web.',
-        'Creamos marcas y experiencias digitales que conectan identidad, diseño y tecnología.',
+        'Somos un estudio independiente de branding, diseño web y SEO.',
+        'Creamos marcas y webs que conectan identidad, diseño y tecnología.',
       ],
     },
     {
@@ -226,8 +226,8 @@ const EN: KosmosHomeContent = {
       num: '04',
       title: 'From ideas to a system. From chaos to Kosmos.',
       lines: [
-        'We are an independent studio focused on strategy, branding and web development.',
-        'We build brands and digital experiences that bring identity, design and technology together.',
+        'We are an independent branding, web design and SEO studio.',
+        'We build brands and websites that bring identity, design and technology together.',
       ],
     },
     {
