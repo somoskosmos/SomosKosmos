@@ -50,8 +50,7 @@ texto o un título):
   (el hero repetido del loop de scroll ya va oculto a propósito: no tocarlo).
 - No borrar páginas ni cambiar rutas.
 - Paleta de marca: crema `#F7F6F3`, texto `#212121`, verde `#95E84B`, rosa `#ED7BF5`, azul `#6BAAF8`,
-  naranja `#EF7652`. Tipografías: Syne (títulos) y Space Grotesk (texto).
-  La home y los casos usan otro lenguaje (ver "Reglas de la home"). Si Coti pide otra cosa, se hace.
+  naranja `#EF7652`. Tipografías: Syne (títulos) y Space Grotesk (texto). Si Coti pide otra cosa, se hace.
 
 ### Flujo
 1. Rama nueva: `coti/<tema-corto>` (ej. `coti/botones-redondeados`).
@@ -75,14 +74,25 @@ texto o un título):
      **Merge pull request** en el link y se publica") o si necesita a Fede ("Este toca SEO: lo aprueba Fede").
 6. Si Coti pide ajustes sobre el mismo cambio, seguí en la misma rama y el mismo PR.
 
-## Home "Del caos a Kosmos" (dic 2026, diseño de Coti)
+## Guardia SEO en CI
 
+`.github/workflows/seo-guard.yml` corre en cada PR:
+- **seo-guard**: compara el HTML exportado del PR contra el de `main` página por página. Falla si
+  aparece un problema nuevo (sin title/description/canonical, ≠1 H1, imagen sin alt, JSON-LD roto,
+  noindex, página borrada) o si un PR que no toca archivos SEO cambió title, description, H1, schema,
+  canonical, hreflang, sitemap o robots.
+- **lighthouse**: SEO ≥ 95 bloquea; accesibilidad y performance avisan (`lighthouserc.json`).
+
+`main` exige que pasen los dos checks y, si el PR toca algo de `.github/CODEOWNERS`, la aprobación de Fede.
+
+## Stack y comandos (home nueva)
+- `npm install` · `npm run dev` · `npm run build` (genera `out/`; `postbuild` pone `lang="en"` en `out/en/**`).
 - Verificación antes de publicar: `bash scripts/verify.sh` (tiene que dar `VERIFY: PASS`).
 - Sin acceso a Google Fonts (sandbox): exportar `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` con un mock local
   que devuelva CSS apuntando a woff2 locales (Syne y Space Grotesk siguen en el layout global).
 - Build-id: `NEXT_PUBLIC_BUILD_ID` (commit corto, `next.config.mjs`), visible en el pie de la home.
 
-### Mapa del código
+## Mapa del código
 | Qué | Dónde |
 |---|---|
 | Home ES / EN | `app/page.tsx`, `app/en/page.tsx` → `components/home/kosmos/HomeKosmos.tsx` |
@@ -96,7 +106,11 @@ texto o un título):
 | Datos del negocio | `lib/site.ts` · precios en `content/plans.ts` |
 | Plan SEO | `seo/` |
 
-### Reglas de la home
+## Reglas de la home nueva
+
+La home (y los casos que usan su estilo) tiene paleta y tipografías propias, pedidas por Coti: para esas páginas vale
+lo de acá. La paleta y las tipografías de "Modo diseño" siguen valiendo para el resto del sitio.
+
 - Todo el texto va en el HTML (server components). Las animaciones son decorativas y el contenido se lee sin JS
   y con `prefers-reduced-motion`.
 - Home: los píxeles son SIEMPRE cuadrados (`fillRect`); nunca círculos, arcos ni sprites redondos. Sin imaginería espacial.
@@ -112,14 +126,4 @@ texto o un título):
 - Copy: no mencionar "hecha en código", IA, ni que las webs se preparan para Google o las IAs; hablar del resultado.
   No sugerir que en temporada estamos ocupados. No inventar clientes, cifras ni precios: precios en `content/plans.ts`.
 - No cambiar el header/footer compartidos para la home: la home tiene los suyos.
-
-## Guardia SEO en CI
-
-`.github/workflows/seo-guard.yml` corre en cada PR:
-- **seo-guard**: compara el HTML exportado del PR contra el de `main` página por página. Falla si
-  aparece un problema nuevo (sin title/description/canonical, ≠1 H1, imagen sin alt, JSON-LD roto,
-  noindex, página borrada) o si un PR que no toca archivos SEO cambió title, description, H1, schema,
-  canonical, hreflang, sitemap o robots.
-- **lighthouse**: SEO ≥ 95 bloquea; accesibilidad y performance avisan (`lighthouserc.json`).
-
-`main` exige que pasen los dos checks y, si el PR toca algo de `.github/CODEOWNERS`, la aprobación de Fede.
+- Ramas que no son `main` no se publican: todo cambio va en un PR y lo revisa un founder.
