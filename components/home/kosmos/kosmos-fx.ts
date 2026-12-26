@@ -28,13 +28,13 @@ function netStyle(): NetStyle {
   return NET_STYLES.includes(q as NetStyle) ? (q as NetStyle) : 'puentes';
 }
 
-/** Transición entre escenas: ?t=reordenar|dispersar|barrido en la dirección (para comparar); por defecto en profundidad. */
+/** Transición entre escenas (elegida por Coti: cada escena se dispersa en caos y se rearma en la siguiente); ?t= para comparar. */
 function transFromUrl(): TransStyle {
   let q: string | null = null;
   try { q = new URLSearchParams(window.location.search).get('t'); } catch { /* sin dirección */ }
-  return TRANS_STYLES.includes(q as TransStyle) ? (q as TransStyle) : 'profundidad';
+  return TRANS_STYLES.includes(q as TransStyle) ? (q as TransStyle) : 'dispersar';
 }
-const transStyle = typeof window === 'undefined' ? 'profundidad' : transFromUrl();
+const transStyle = typeof window === 'undefined' ? 'dispersar' : transFromUrl();
 
 /* ————— Historia: capas a distintas profundidades y una cámara que avanza con el scroll ————— */
 
