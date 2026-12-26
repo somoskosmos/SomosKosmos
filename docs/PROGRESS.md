@@ -36,4 +36,4 @@ Pendiente:
 - El texto sigue en el HTML. Sin JS no aparece; con movimiento reducido, logo quieto y se va apenas carga.
 - Fuentes de `optional` a `swap`: antes, con conexión lenta, quedaba la fuente del sistema toda la visita.
 - Escena 04 (pedido de Coti): los píxeles forman el logo (minúscula y píxel final) en vez de KOSMOS en mayúscula. En
-  celular va en dos líneas (kos / mos.), más grande. Se fueron las variantes `?k=` de la palabra.
+  celular va en dos líneas (kos / mos.), más grande y centrado. También se centró la red de la 03 en celular. Se fueron las variantes `?k=` de la palabra.

@@ -180,7 +180,7 @@ function toLayer(pts: Pt[], rand: () => number): PixelLayer {
 
 /**
  * El logo (el mismo del header: minúscula y píxel final), centrado en su zona. En celular va en dos líneas
- * (kos / mos.) y a la izquierda, como su texto. Cada módulo es un bloque de n × n puntos; el tamaño va en px y no en
+ * (kos / mos.). Cada módulo es un bloque de n × n puntos; el tamaño va en px y no en
  * celdas para que en celular llene el ancho.
  */
 function logoCells(f: Rect, cell: number, small: boolean): { pts: Pt[]; box: Rect } {
@@ -190,7 +190,7 @@ function logoCells(f: Rect, cell: number, small: boolean): { pts: Pt[]; box: Rec
   const step = Math.max(1, Math.floor((fit / n) * 2) / 2); // medios px: bordes nítidos en pantallas retina
   const mod = step * n;
   const w = LOGO_W * mod, h = LOGO_H * mod;
-  const x0 = Math.round(small ? f.x : f.x + (f.w - w) / 2), y0 = Math.round(f.y + (f.h - h) / 2);
+  const x0 = Math.round(f.x + (f.w - w) / 2), y0 = Math.round(f.y + (f.h - h) / 2);
   const pts: Pt[] = [];
   for (const [mx, my, s] of LOGO) {
     for (let j = 0; j < s * n; j++) for (let i = 0; i < s * n; i++) {
@@ -590,8 +590,9 @@ export function buildScenes(layout: Layout): Scenes {
       tour.forEach((p, i) => block(p.c, p.r, i % 5 === 0 ? 5 : 3, 1));
     } else {
       // puentes: grupos densos de píxeles en los bordes, unidos por bandas de líneas paralelas
-      // el texto va a la izquierda: los grupos se apoyan a la derecha y salen al corte
-      const groups = small ? [P(0.08, 0.2), P(0.9, 0.42), P(0.3, 0.55)] : [P(0.96, 0.18), P(0.66, 0.86), P(0.46, 0.1), P(0.98, 0.72), P(0.54, 0.6)];
+      // celular: los tres grupos van enteros y centrados, con el texto debajo
+      // escritorio: el texto va a la izquierda; los grupos se apoyan a la derecha y salen al corte
+      const groups = small ? [P(0.2, 0.2), P(0.8, 0.36), P(0.5, 0.55)] : [P(0.96, 0.18), P(0.66, 0.86), P(0.46, 0.1), P(0.98, 0.72), P(0.54, 0.6)];
       const R = small ? 10 : 18;
       groups.forEach((g) => {
         for (let dy = -R; dy <= R; dy++) for (let dx = -R * 1.4; dx <= R * 1.4; dx++) {

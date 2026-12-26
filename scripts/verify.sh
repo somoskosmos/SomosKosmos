@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Verificación antes de publicar: build estático + chequeos de la home "Del caos a Kosmos".
 # Uso: bash scripts/verify.sh
-# Sin acceso a Google Fonts (sandbox), exportá NEXT_FONT_GOOGLE_MOCKED_RESPONSES con un mock local.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 

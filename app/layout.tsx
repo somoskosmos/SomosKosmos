@@ -5,18 +5,24 @@ import { JsonLd } from '@/components/JsonLd';
 import { SITE } from '@/lib/site';
 import { organizationSchema, professionalServiceSchema, websiteSchema } from '@/lib/schema';
 
-// Syne y Space Grotesk autoalojadas (app/fonts/, OFL): son los mismos archivos de Google Fonts, pero el build
-// ya no depende de que Google responda (en dic 2026 lo cortaba al azar en el CI).
+// Syne y Space Grotesk, guardadas en el repo (OFL: fonts/OFL.txt). Antes se bajaban de Google Fonts en cada build y, si
+// Google respondía distinto, el build (y el deploy) se cortaba. Un archivo variable, con los mismos pesos de siempre.
 const syne = localFont({
-  src: './fonts/syne-latin.woff2',
-  weight: '400 800',
+  src: [
+    { path: './fonts/syne-latin-wght-normal.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/syne-latin-wght-normal.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/syne-latin-wght-normal.woff2', weight: '800', style: 'normal' },
+  ],
   variable: '--font-display',
   display: 'swap',
 });
 
 const spaceGrotesk = localFont({
-  src: './fonts/space-grotesk-latin.woff2',
-  weight: '300 700',
+  src: [
+    { path: './fonts/space-grotesk-latin-wght-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/space-grotesk-latin-wght-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/space-grotesk-latin-wght-normal.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-body',
   display: 'swap',
 });

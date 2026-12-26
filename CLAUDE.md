@@ -88,7 +88,7 @@ texto o un título):
 ## Stack y comandos (home nueva)
 - `npm install` · `npm run dev` · `npm run build` (genera `out/`; `postbuild` pone `lang="en"` en `out/en/**`).
 - Verificación antes de publicar: `bash scripts/verify.sh` (tiene que dar `VERIFY: PASS`).
-- Tipografías autoalojadas: Syne y Space Grotesk en `app/fonts/`. El build no baja nada de Google.
+- Todas las fuentes están en el repo (`next/font/local`): el build no depende de Google Fonts.
 - Build-id: `NEXT_PUBLIC_BUILD_ID` (commit corto, `next.config.mjs`), visible en el pie de la home.
 
 ## Mapa del código
