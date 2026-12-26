@@ -25,7 +25,9 @@ export const metadata: Metadata = {
     locale: SITE.ogLocale.es,
     alternateLocale: [SITE.ogLocale.en],
     type: 'website',
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Logo de Somos Kosmos: la palabra kosmos dibujada en píxeles.' }],
   },
+  twitter: { card: 'summary_large_image', images: [SITE.ogImage] },
 };
 
 export default function HomePage() {

@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     languages: hreflangFor(PATH, true),
   },
   openGraph: {
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Somos Kosmos' }],
     title: 'Diseño de páginas web para pymes — Somos Kosmos',
     description:
       `Sitios en código, sin templates. Diseño UX/UI a medida, SEO base, formularios, CMS y QA. ${

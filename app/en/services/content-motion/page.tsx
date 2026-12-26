@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     languages: hreflangFor(PATH, true),
   },
   openGraph: {
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Somos Kosmos' }],
     title: 'Social content and video production — Somos Kosmos',
     description:
       'Social and campaign pieces designed to attract attention and move the needle. Reusable templates, motion, photo and video. In-house drone with SkyShot.',

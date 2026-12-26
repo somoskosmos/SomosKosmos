@@ -4,7 +4,7 @@ export const SITE = {
   url: 'https://somoskosmos.com',
   name: 'Somos Kosmos',
   tagline: 'Kosmos Creative Studio',
-  logo: '/branding/logo-light.png',
+  logo: '/branding/logo.png',
   ogImage: '/branding/og-image.jpg',
   email: 'hello@somoskosmos.com',
 

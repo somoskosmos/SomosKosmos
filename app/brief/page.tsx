@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     languages: hreflangFor(PATH, false),
   },
   openGraph: {
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Somos Kosmos' }],
     title: 'Iniciar un proyecto — Somos Kosmos',
     description: 'Contanos qué necesitás y te escribimos con el link para una llamada de 20 minutos.',
     url: absoluteUrl(CANONICAL),
