@@ -94,7 +94,7 @@ const ES: KosmosHomeContent = {
     {
       num: '03',
       lines: [
-        'El desafío es conectar ideas, propósito y objetivos.',
+        'El desafío es conectar las ideas.',
         'En Kosmos transformamos ideas dispersas en una dirección clara, con estrategia, prioridades y objetivos definidos.',
       ],
     },
@@ -218,7 +218,7 @@ const EN: KosmosHomeContent = {
     {
       num: '03',
       lines: [
-        'The challenge is connecting ideas, purpose and goals.',
+        'The challenge is connecting the ideas.',
         'At Kosmos, we turn scattered ideas into a clear direction through strategy, priorities and defined goals.',
       ],
     },
