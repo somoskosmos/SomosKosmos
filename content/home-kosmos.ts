@@ -1,7 +1,7 @@
 import type { Locale } from '@/lib/site';
 import { SITE } from '@/lib/site';
 import { pathFor } from '@/lib/urls';
-import { showPrices } from '@/content/plans';
+import { showHomePrices } from '@/content/plans';
 import { HOME, type CaseItem } from '@/content/home';
 
 // Textos de la home "Del caos a Kosmos" (scrollytelling, dic 2026). Prompt y decisiones:
@@ -48,7 +48,7 @@ export interface KosmosHomeContent {
   ids: { story: string; services: string; plans: string; work: string; about: string; contact: string };
 }
 
-const price = (p: string) => (showPrices ? p : null);
+const price = (p: string) => (showHomePrices ? p : null);
 
 const ES: KosmosHomeContent = {
   locale: 'es',
