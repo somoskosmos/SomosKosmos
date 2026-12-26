@@ -417,3 +417,12 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   /* 13: numeración y créditos */
   .ks .ks-num, .ks .ks-build, .ks .ks-build span, .ks .ks-totop span:last-child { font-size: var(--t-caption); }
 }
+
+/* ——— Nosotros en celular: proximidad (etiqueta → título 16, título → texto 24) y pasos alineados a la izquierda ——— */
+@media (max-width: 767px) {
+  .ks .ks-label-solo { display: flex; margin-bottom: 16px; }
+  .ks .ks-cols { margin-top: 24px; gap: 40px; }
+  .ks .ks-steps { margin: 12px 0 24px; }
+  .ks .ks-steps li { grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 12px 0; }
+  .ks .ks-steps li > span:first-child { color: var(--ks-grey); font-size: var(--t-small); align-self: center; }
+}

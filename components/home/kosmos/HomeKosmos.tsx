@@ -321,12 +321,19 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
             <div data-reveal="" style={{ '--d': 2 } as React.CSSProperties}>
               <p className="ks-mono-p ks-muted">{c.process.label}</p>
               <ol className="ks-steps">
-                {c.process.steps.map((s) => (
-                  <li key={s.label}>
-                    <span>{s.label}</span>
-                    <span>{s.title}</span>
-                  </li>
-                ))}
+                {c.process.steps.map((s) => {
+                  // "04 · lanzamiento": el número va solo en su columna y la fase acompaña al nombre
+                  const [num, ...rest] = s.label.split(' · ');
+                  return (
+                    <li key={s.label}>
+                      <span>{num}</span>
+                      <span>
+                        {s.title}
+                        {rest.length ? <span className="ks-muted"> · {rest.join(' · ')}</span> : null}
+                      </span>
+                    </li>
+                  );
+                })}
               </ol>
               <a href={pathFor(c.locale, ['brief'])} data-cta="brief" data-event="brief_click" className="ks-tlink">
                 {c.about.more} →
