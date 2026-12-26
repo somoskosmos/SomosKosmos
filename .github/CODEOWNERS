@@ -1,0 +1,43 @@
+# Archivos SEO y de infraestructura de somoskosmos.com.
+# Cualquier PR que toque algo de esta lista necesita la aprobación de Fede para mergearse
+# (lo exige el ruleset de `main`: "Require review from Code Owners").
+# Lo que NO está acá (componentes visuales, CSS, Tailwind, imágenes, design/) lo puede mergear
+# Coti sola, siempre que pase la guardia SEO del CI.
+# Ojo: en CODEOWNERS gana la ÚLTIMA regla que coincide. Una línea sin dueño libera el archivo.
+
+# Páginas: metadata (title, description, canonical, hreflang), JSON-LD y FAQ
+/app/                          @FedericoSecchi
+/app/globals.css
+
+# Textos del sitio (títulos, H1, copy SEO, meta de cada página)
+/content/                      @FedericoSecchi
+
+# Schema, URLs, datos del negocio
+/lib/                          @FedericoSecchi
+/lib/motion/
+
+# Componentes que generan metadata o schema
+/components/JsonLd.tsx         @FedericoSecchi
+/components/case/casePage.tsx  @FedericoSecchi
+/components/case/CasesWallPage.tsx @FedericoSecchi
+
+# Dominio, robots, sitemap, manifest y redirecciones de URLs viejas
+/public/CNAME                  @FedericoSecchi
+/public/robots.txt             @FedericoSecchi
+/public/sitemap.xml            @FedericoSecchi
+/public/manifest.json          @FedericoSecchi
+/public/**/*.html              @FedericoSecchi
+
+# Build, dependencias, scripts, CI y reglas para Claude
+/next.config.mjs               @FedericoSecchi
+/package.json                  @FedericoSecchi
+/package-lock.json             @FedericoSecchi
+/tsconfig.json                 @FedericoSecchi
+/scripts/                      @FedericoSecchi
+/seo/                          @FedericoSecchi
+/.github/                      @FedericoSecchi
+/.claude/                      @FedericoSecchi
+/CLAUDE.md                     @FedericoSecchi
+/lighthouserc.json             @FedericoSecchi
+/.env.development              @FedericoSecchi
+/.env.production               @FedericoSecchi

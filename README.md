@@ -32,6 +32,13 @@ npm run build
 - Las ramas que no son `main` no se publican: los cambios se revisan en un PR y se publican al mergear.
 - Si un deploy falla, mirá la pestaña **Actions** del repo; el build es el mismo que `npm run build` local.
 
+## Quién cambia qué
+
+- **Coti** cambia la estética con su Claude Code (guía: `docs/GUIA-COTI.md`). Sus PR de solo estilo
+  los mergea ella.
+- **Fede** es dueño de los archivos SEO (`.github/CODEOWNERS`): cualquier PR que los toque necesita su aprobación.
+- Reglas para Claude: `CLAUDE.md`. Guardia SEO en cada PR: `.github/workflows/seo-guard.yml`.
+
 ## Dónde está cada cosa
 
 | Qué | Dónde |

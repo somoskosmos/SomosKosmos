@@ -1,0 +1,91 @@
+name: Guardia SEO
+
+# Corre en cada PR a main. Compara el sitio del PR contra el de main y bloquea el merge
+# si el SEO empeora (ver scripts/seo-guard.mjs). El ruleset de main exige que pasen
+# "seo-guard" y "lighthouse".
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  seo-guard:
+    name: seo-guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Build del PR
+        run: npm ci && npm run build
+
+      - name: Snapshot SEO del PR
+        run: node scripts/seo-guard.mjs snapshot out "$RUNNER_TEMP/pr.json"
+
+      - name: Build de main
+        run: |
+          git worktree add "$RUNNER_TEMP/base" "origin/${{ github.base_ref }}"
+          cd "$RUNNER_TEMP/base"
+          npm ci && npm run build
+
+      - name: Snapshot SEO de main
+        run: node scripts/seo-guard.mjs snapshot "$RUNNER_TEMP/base/out" "$RUNNER_TEMP/base.json"
+
+      - name: ¿El PR toca archivos SEO protegidos?
+        id: touched
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" > "$RUNNER_TEMP/changed.txt"
+          node scripts/seo-guard.mjs touched "$RUNNER_TEMP/changed.txt" > "$RUNNER_TEMP/protected.txt"
+          if [ -s "$RUNNER_TEMP/protected.txt" ]; then
+            echo "flag=--seo-files-touched" >> "$GITHUB_OUTPUT"
+            {
+              echo "### 🔒 Archivos SEO protegidos en este PR (necesita aprobación de Fede)"
+              echo
+              sed 's/^/- `/; s/$/`/' "$RUNNER_TEMP/protected.txt"
+              echo
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "flag=" >> "$GITHUB_OUTPUT"
+            echo "### 🎨 PR de estética: no toca archivos SEO" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Comparar SEO (main vs PR)
+        run: node scripts/seo-guard.mjs compare "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/pr.json" ${{ steps.touched.outputs.flag }}
+
+  lighthouse:
+    name: lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Build del PR
+        run: npm ci && npm run build
+
+      - name: Lighthouse (SEO ≥ 95 bloquea; accesibilidad y performance avisan)
+        run: npx -y @lhci/cli@0.14.0 autorun
+
+      - name: Guardar reportes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: .lighthouseci

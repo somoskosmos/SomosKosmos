@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SITE, type Locale } from '@/lib/site';
 import { getPlanOptions } from '@/content/plans';
 
-// Formulario de brief (home y /brief/). POST JSON al webhook de n8n
+// Formulario de brief (home y /brief/). POST JSON a la función de Netlify kosmos-avisos
 // (NEXT_PUBLIC_BRIEF_WEBHOOK_URL, se inyecta en el build). Si la variable no está o el POST falla,
 // abre el cliente de correo con el brief prellenado (mailto:). Honeypot "company" contra bots.
 // Los CTA de planes (<a data-plan="completo" href="#contacto">) preseleccionan el plan.
