@@ -29,3 +29,9 @@ Pendiente:
 - Ilustraciones con movimiento sutil: el origen respira, pulsos que viajan por la red, brillo que recorre KOSMOS,
   línea de lectura que baja por la web. Ventanas de texto que aparecen y se van suave entre escenas.
 - Proyectos en blanco y negro que toman color al pasar el mouse; en el celular, al llegar al centro de la pantalla.
+
+## 2026-12-26 · Loader de entrada (pedido de Coti)
+- Un píxel se multiplica, se desordena y arma el logo mientras cargan las fuentes y la ilustración; la pantalla se abre en
+  bloques. Dura unos 2,3 s como mínimo; tope 4,5 s. Una vez por visita (y al recargar); no sale al entrar directo a una sección.
+- El texto sigue en el HTML. Sin JS no aparece; con movimiento reducido, logo quieto y se va apenas carga.
+- Fuentes de `optional` a `swap`: antes, con conexión lenta, quedaba la fuente del sistema toda la visita.

@@ -435,3 +435,31 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 .ks .ks-ink { text-shadow: none; }
 .ks .ks-t .ks-ink { filter: drop-shadow(0 0 10px rgba(14, 14, 14, 0.95)) drop-shadow(0 0 4px rgba(14, 14, 14, 0.9)); }
 .ks .ks-ink-fill { background-repeat: no-repeat; }
+
+/* ——— Loader de entrada: un píxel se multiplica y arma el logo ——— */
+.ks-loader { display: none; --lu: 8px; --lg: 1px; }
+html.ks-loading .ks-loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: #0e0e0e; overflow: hidden; }
+.ks-loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+html.ks-loading .ks-loader.is-out { background: transparent; pointer-events: none; }
+.ks-ld-logo { position: relative; width: calc(var(--w) * var(--lu)); height: calc(var(--h) * var(--lu)); }
+.ks-ld-logo i {
+  position: absolute; left: calc(var(--x) * var(--lu)); top: calc(var(--y) * var(--lu));
+  width: calc(var(--s) * var(--lu) - var(--lg)); height: calc(var(--s) * var(--lu) - var(--lg)); background: #f2f2f0;
+}
+@media (max-width: 767px) { .ks-loader { --lu: 6px; --lg: 0px; } }
+html.motion .ks-ld-logo i { animation: ks-ld-in 1s calc(0.25s + var(--in)) both; }
+html.motion .ks-ld-logo i.is-dot { animation: ks-ld-dot 1.4s 0.25s both, ks-ld-blink 0.9s 1.9s steps(1) infinite; }
+html.motion .ks-loader.is-out .ks-ld-logo i { animation: ks-ld-out 1ms var(--out) both; }
+@keyframes ks-ld-in {
+  0% { opacity: 0; transform: translate(calc(var(--cx) * var(--lu)), calc(var(--cy) * var(--lu))); animation-timing-function: cubic-bezier(.15, .8, .3, 1); }
+  1% { opacity: 1; }
+  42% { opacity: 1; transform: translate(calc(var(--dx) * var(--lu)), calc(var(--dy) * var(--lu))); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ks-ld-dot {
+  0%, 12% { transform: translate(calc(var(--cx) * var(--lu)), calc(var(--cy) * var(--lu))); animation-timing-function: cubic-bezier(.15, .8, .3, 1); }
+  45% { transform: translate(calc(var(--dx) * var(--lu)), calc(var(--dy) * var(--lu))); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  100% { transform: none; }
+}
+@keyframes ks-ld-blink { 0% { opacity: 1; } 50% { opacity: 0.15; } }
+@keyframes ks-ld-out { from { opacity: 1; } to { opacity: 0; } }

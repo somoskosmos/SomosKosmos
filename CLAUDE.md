@@ -105,7 +105,9 @@ texto o un título):
   con caracteres que titilan y ventanas negras con el texto. Las ilustraciones se mueven sutilmente y las ventanas
   aparecen y se van suave. Acento `--ks-accent` definido y sin usar hasta que Coti decida.
 - Home: Google Sans Flex (todo el texto) + DM Mono (solo los caracteres de la grilla), autoalojadas en
-  `components/home/kosmos/fonts/` (OFL), `display: optional`.
+  `components/home/kosmos/fonts/` (OFL), `display: swap`.
+- Home: loader de entrada (`Loader.tsx` + `loader-exit.ts`): un píxel se multiplica y arma el logo mientras cargan las fuentes
+  y la ilustración. Tapa pero no saca el texto del HTML, tiene un tope de 4,5 s y sin JS no aparece.
 - Proyectos en blanco y negro que toman color al pasar el mouse (en pantallas táctiles, al llegar al centro).
 - Copy: no mencionar "hecha en código", IA, ni que las webs se preparan para Google o las IAs; hablar del resultado.
   No sugerir que en temporada estamos ocupados. No inventar clientes, cifras ni precios: precios en `content/plans.ts`.

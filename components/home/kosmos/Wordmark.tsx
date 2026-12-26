@@ -6,7 +6,8 @@ const G: Record<string, string[]> = {
   m: ['00000', '00000', '11110', '10101', '10101', '10101', '10101'],
 };
 const LETTER_GAP = 2;
-const rects: [number, number, number][] = [];
+/** Píxeles del logo en módulos: [x, y, lado]. El último es el píxel final. */
+export const rects: [number, number, number][] = [];
 let x = 0;
 for (const l of 'kosmos') {
   (G[l] ?? []).forEach((row, r) => row.split('').forEach((v, c) => { if (v === '1') rects.push([x + c, r, 1]); }));
@@ -14,7 +15,7 @@ for (const l of 'kosmos') {
 }
 x -= LETTER_GAP;
 rects.push([x + 1, 5, 2]); // el píxel final, apoyado en la línea de base
-const W = x + 3, H = 7;
+export const W = x + 3, H = 7;
 
 export function Wordmark({ px = 3, className }: { px?: number; className?: string }) {
   return (
