@@ -16,3 +16,9 @@ for (const l of 'kosmos') {
 x -= LETTER_GAP;
 rects.push([x + 1, 5, 2]); // el píxel final, apoyado en la línea de base
 export const W = x + 3, H = 7;
+
+// Versión en dos líneas (kos / mos.) para la escena 04 en celular, pedida por Coti: mismas letras y mismo píxel final,
+// alineadas a la izquierda, con 3 módulos entre la base de una línea y la altura de x de la otra.
+const HALF = 3 * (5 + LETTER_GAP), DOWN = 8;
+export const rects2: [number, number, number][] = rects.map(([rx, ry, s]) => (rx < HALF ? [rx, ry, s] : [rx - HALF, ry + DOWN, s]));
+export const W2 = W - HALF, H2 = H + DOWN;
