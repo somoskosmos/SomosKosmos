@@ -39,7 +39,7 @@ export function caseMetadata(slug: string, locale: Locale): Metadata {
       url: absoluteUrl(canonical),
       locale: SITE.ogLocale[locale],
       type: 'article',
-      images: project.image ? [{ url: project.image, alt: name }] : [{ url: SITE.ogImage }],
+      images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Somos Kosmos' }],
     },
   };
 }

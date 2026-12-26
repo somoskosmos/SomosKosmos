@@ -52,7 +52,7 @@ export function wallMetadata(locale: Locale): Metadata {
     title: t.title,
     description: t.description,
     alternates: { canonical, languages: hreflangFor(['project'], true) },
-    openGraph: { title: `${t.title} — Somos Kosmos`, description: t.description, url: absoluteUrl(canonical), locale: SITE.ogLocale[locale], type: 'website', images: [{ url: SITE.ogImage }] },
+    openGraph: { title: `${t.title} — Somos Kosmos`, description: t.description, url: absoluteUrl(canonical), locale: SITE.ogLocale[locale], type: 'website', images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Somos Kosmos' }] },
   };
 }
 
