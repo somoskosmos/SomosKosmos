@@ -16,6 +16,8 @@ export interface Layout {
   small: boolean;
   /** caja del título del inicio: lo rodea un marco de selección de vector */
   title?: Rect;
+  /** cómo se dibuja la escena 03 */
+  net?: NetStyle;
   /** zonas donde la red de la escena 03 se vuelve rala (donde va su texto), en px */
   quiet?: Rect[];
   /** otros marcos de selección del inicio (objetos que el equipo está editando) */
@@ -76,6 +78,10 @@ const DASH2 = 0.25;
 /** Variantes de la palabra: bloques llenos, puntos tipo led, solo contorno, trazo fino, o nodos unidos como la red. */
 export type WordStyle = 'bloque' | 'puntos' | 'contorno' | 'trazo' | 'red';
 export const WORD_STYLES: WordStyle[] = ['bloque', 'puntos', 'contorno', 'trazo', 'red'];
+
+/** Variantes de la escena 03: circuito (red suelta), tres nodos (ideas, propósito, objetivos), un solo trazo, puentes entre grupos. */
+export type NetStyle = 'circuito' | 'nodos' | 'trazo' | 'puentes';
+export const NET_STYLES: NetStyle[] = ['circuito', 'nodos', 'trazo', 'puentes'];
 
 /* ————— Fondo ASCII ————— */
 
@@ -454,6 +460,79 @@ export function buildScenes(layout: Layout): Scenes {
       route(n, nodes[j]!);
     }
   });
+
+  // variantes de la 03 (reemplazan al circuito)
+  const netStyle = layout.net ?? 'circuito';
+  if (netStyle !== 'circuito') {
+    L2.length = 0;
+    const W = layout.vw, Hh = layout.vh;
+    const P = (fx: number, fy: number) => ({ c: Math.round((fx * W) / cell), r: Math.round((fy * Hh) / cell) });
+    const block = (cc: number, rr: number, s: number, a = 1) => {
+      for (let dy = 0; dy < s; dy++) for (let dx = 0; dx < s; dx++) L2.push({ c: cc - (s >> 1) + dx, r: rr - (s >> 1) + dy, a });
+    };
+    const line = (x0: number, y0: number, x1: number, y1: number, a: number, step = 1, thick = 1) => {
+      const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+      for (let i = 0; i <= n; i += step) {
+        const x = Math.round(x0 + ((x1 - x0) * i) / Math.max(1, n));
+        const y = Math.round(y0 + ((y1 - y0) * i) / Math.max(1, n));
+        for (let t = 0; t < thick; t++) L2.push({ c: x + (Math.abs(y1 - y0) > Math.abs(x1 - x0) ? t : 0), r: y + (Math.abs(y1 - y0) > Math.abs(x1 - x0) ? 0 : t), a });
+      }
+    };
+    const quietAt = (cc: number, rr: number) => quiet.some((q) => cc * cell >= q.x && cc * cell <= q.x + q.w && rr * cell >= q.y && rr * cell <= q.y + q.h);
+    if (netStyle === 'nodos') {
+      // tres nodos grandes (ideas, propósito, objetivos) unidos entre sí; cada uno junta sus propias piezas
+      const hubs = small ? [P(0.2, 0.2), P(0.8, 0.3), P(0.45, 0.5)] : [P(0.16, 0.26), P(0.44, 0.7), P(0.5, 0.2)];
+      const HS = small ? 6 : 9;
+      hubs.forEach((h, i) => {
+        const g = hubs[(i + 1) % 3]!;
+        line(h.c, h.r, g.c, g.r, 0.7, 1, 2);
+        for (let s = 0; s < (small ? 7 : 12); s++) {
+          const ang = rand() * Math.PI * 2;
+          const dist = (small ? 10 : 16) + rand() * (small ? 26 : 60);
+          const sc = Math.round(h.c + Math.cos(ang) * dist * 1.3), sr = Math.round(h.r + Math.sin(ang) * dist);
+          if (quietAt(sc, sr)) continue;
+          line(h.c, h.r, sc, sr, 0.35, 2);
+          block(sc, sr, rand() < 0.3 ? 3 : 2, 0.9);
+        }
+      });
+      hubs.forEach((h) => block(h.c, h.r, HS, 1));
+    } else if (netStyle === 'trazo') {
+      // un solo trazo continuo que pasa por todos los puntos sueltos, de borde a borde
+      const pts: { c: number; r: number }[] = [];
+      for (let t = 0; t < 400 && pts.length < (small ? 18 : 34); t++) {
+        const q = { c: c0 + Math.floor(rand() * fc), r: r0 + Math.floor(rand() * fr) };
+        if (quietAt(q.c, q.r)) continue;
+        if (pts.some((p) => Math.abs(p.c - q.c) + Math.abs(p.r - q.r) < (small ? 14 : 24))) continue;
+        pts.push(q);
+      }
+      // recorrido por el vecino más cercano, empezando por el que está más a la izquierda
+      pts.sort((a, b) => a.c - b.c);
+      const tour = [pts.shift()!];
+      while (pts.length) {
+        const last = tour[tour.length - 1]!;
+        let bi = 0, bd = Infinity;
+        pts.forEach((p, i) => { const d = Math.hypot(p.c - last.c, p.r - last.r); if (d < bd) { bd = d; bi = i; } });
+        tour.push(pts.splice(bi, 1)[0]!);
+      }
+      for (let i = 1; i < tour.length; i++) line(tour[i - 1]!.c, tour[i - 1]!.r, tour[i]!.c, tour[i]!.r, 0.6);
+      tour.forEach((p, i) => block(p.c, p.r, i % 5 === 0 ? 5 : 3, 1));
+    } else {
+      // puentes: grupos densos de píxeles en los bordes, unidos por bandas de líneas paralelas
+      const groups = small ? [P(0.08, 0.2), P(0.9, 0.42), P(0.3, 0.55)] : [P(0.04, 0.18), P(0.34, 0.86), P(0.56, 0.12), P(0.02, 0.72)];
+      const R = small ? 10 : 18;
+      groups.forEach((g) => {
+        for (let dy = -R; dy <= R; dy++) for (let dx = -R * 1.4; dx <= R * 1.4; dx++) {
+          const d = Math.hypot(dx / 1.4, dy) / R;
+          if (d < 1 && rand() < Math.pow(1 - d, 1.3) * 0.9) L2.push({ c: g.c + Math.round(dx), r: g.r + dy, a: 0.4 + 0.6 * (1 - d) });
+        }
+      });
+      const pairs = small ? [[0, 2], [2, 1]] : [[0, 2], [0, 1], [3, 1], [3, 0]];
+      for (const [a, b] of pairs) {
+        const A = groups[a!]!, B = groups[b!]!;
+        for (let k = -2; k <= 2; k++) line(A.c, A.r + k * 3, B.c, B.r + k * 3, k === 0 ? 0.65 : 0.3, k === 0 ? 1 : 2);
+      }
+    }
+  }
 
   // 04: KOSMOS
   const L3 = wordCells(fWord.c0, fWord.r0, fWord.fc, fWord.fr, layout.wordTwoLines ?? small, layout.word ?? 'puntos');

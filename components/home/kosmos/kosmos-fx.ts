@@ -2,8 +2,8 @@
 // Todo es decorativo: el texto ya está completo en el HTML y se lee sin JS y con movimiento reducido.
 // Los píxeles siempre son cuadrados (fillRect).
 import {
-  buildScenes, drawFrame, flicker, makeBackdrop, orbitPlace, rng, FOCAL, STATE_COUNT, WORD_STYLES,
-  type Avoid, type Backdrop, type Camera, type Rect, type Scenes, type WordStyle,
+  buildScenes, drawFrame, flicker, makeBackdrop, orbitPlace, rng, FOCAL, NET_STYLES, STATE_COUNT, WORD_STYLES,
+  type Avoid, type Backdrop, type Camera, type NetStyle, type Rect, type Scenes, type WordStyle,
 } from './pixel-engine';
 
 type Cleanup = () => void;
@@ -19,6 +19,13 @@ function wordStyle(el: HTMLElement): WordStyle {
   try { q = new URLSearchParams(window.location.search).get('k'); } catch { /* sin dirección */ }
   const v = (q || el.dataset.word || 'puntos') as WordStyle;
   return WORD_STYLES.includes(v) ? v : 'puntos';
+}
+
+/** Variante de la escena 03: ?n=nodos en la dirección (para comparar) o circuito por defecto. */
+function netStyle(): NetStyle {
+  let q: string | null = null;
+  try { q = new URLSearchParams(window.location.search).get('n'); } catch { /* sin dirección */ }
+  return NET_STYLES.includes(q as NetStyle) ? (q as NetStyle) : 'circuito';
 }
 
 /* ————— Historia: capas a distintas profundidades y una cámara que avanza con el scroll ————— */
@@ -137,7 +144,7 @@ export function initStage(story: HTMLElement): Cleanup {
     // la red se abre donde está su texto
     const t2 = story.querySelector<HTMLElement>('.ks-t-r');
     const quiet = t2 ? [{ x: t2.offsetLeft - 40, y: t2.offsetTop - 40, w: t2.offsetWidth + 80, h: t2.offsetHeight + 80 }] : [];
-    scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title, frames, wordTwoLines, quiet });
+    scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title, frames, wordTwoLines, quiet, net: netStyle() });
     if (title) collabPaths(title, frames, vw, vh, small);
     // el texto de KOSMOS va centrado justo debajo de la palabra
     if (wordText && !small) {
