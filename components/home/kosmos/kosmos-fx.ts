@@ -236,7 +236,12 @@ export function initStage(story: HTMLElement): Cleanup {
   const MOVE = 1700, WAIT = 1300;
   const collabPaths = (T: Rect, F: Rect[], vw: number, vh: number, small: boolean) => {
     const hdr = cssPx(story, '--hdr', 64);
-    const cl = (p: WP): WP => ({ ...p, x: clamp(p.x, 8, vw - (small ? 130 : 150)), y: clamp(p.y, hdr + 30, vh - 70) }); // que la etiqueta no se corte
+    const cl = (p: WP): WP => {
+      const q = { ...p, x: clamp(p.x, 8, vw - (small ? 130 : 150)), y: clamp(p.y, hdr + 30, vh - 70) }; // que la etiqueta no se corte
+      // en celular los cursores nunca pasan por encima de la frase: si caen adentro, van justo debajo del marco
+      if (small && q.x > T.x - 10 && q.x < T.x + T.w + 10 && q.y > T.y - 40 && q.y < T.y + T.h + 10) q.y = T.y + T.h + 28;
+      return q;
+    };
     const [F1, F2] = F as [Rect, Rect];
     paths = [
       [

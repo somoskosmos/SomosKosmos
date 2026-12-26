@@ -387,3 +387,33 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   .ks-ctas .ks-tlink { justify-content: flex-start; }
 }
 @media (max-width: 359px) { .ks-hdr-r { gap: 10px; } .ks-hskip { font-size: 14px; } }
+
+/* ——— Escala tipográfica en celular (revisión dic 2026) ———
+   Una sola escala, de mayor a menor: 56 · 40 · 28 · 22 · 18 · 16 · 14 · 13.
+   Cuerpo nunca por debajo de 16 px; etiquetas y datos 14; solo números y créditos en 13.
+   Va al final y con .ks delante para ganarle a las reglas anteriores. */
+@media (max-width: 767px) {
+  .ks { --t-display: 56px; --t-h1: 40px; --t-h2: 28px; --t-h3: 22px; --t-lead: 18px; --t-body: 16px; --t-small: 14px; --t-caption: 13px; }
+  /* 40: frase de apertura, título del pie */
+  .ks .ks-lead-xl.ks-lead-xl { font-size: var(--t-h1); line-height: 1.02; }
+  .ks .ks-foot-big { font-size: var(--t-h1); line-height: 1; }
+  /* 28: títulos de cada escena, nosotros, cierre */
+  .ks .ks-lead.ks-lead:not(.ks-lead-xl) { font-size: var(--t-h2); line-height: 1.08; }
+  .ks .ks-fill { font-size: var(--t-h2); line-height: 1.12; }
+  .ks .ks-statement { font-size: var(--t-h2); line-height: 1.08; }
+  /* 22: nombres de servicios y de casos */
+  .ks .ks-svc-name { font-size: var(--t-h3); line-height: 1.15; }
+  .ks .ks-case-name { font-size: var(--t-h3); line-height: 1.2; }
+  .ks .ks-menu-panel a:not(.ks-btn) { font-size: var(--t-h1); }
+  /* 16: cuerpo, enlaces y botones */
+  .ks .ks-body, .ks .ks-mono-p, .ks .ks-svc-meta, .ks .ks-svc-price { font-size: var(--t-body); line-height: 1.5; }
+  .ks .ks-btn, .ks .ks-tlink, .ks .ks-hlink, .ks .ks-hskip, .ks .ks-menu-btn, .ks .ks-logo { font-size: var(--t-body); }
+  .ks .ks-foot-col, .ks .ks-foot-col a, .ks .ks-foot-nav a { font-size: var(--t-body); }
+  /* 14: etiquetas, datos y apoyos */
+  .ks .ks-label { font-size: var(--t-small) !important; }
+  .ks .ks-kicker.ks-kicker { font-size: var(--t-small); }
+  .ks .ks-case-meta, .ks .ks-svc-num { font-size: var(--t-small); }
+  .ks .ks-cur-tag { font-size: 12px; }
+  /* 13: numeración y créditos */
+  .ks .ks-num, .ks .ks-build, .ks .ks-build span, .ks .ks-totop span:last-child { font-size: var(--t-caption); }
+}
