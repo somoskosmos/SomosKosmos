@@ -429,3 +429,8 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 /* logo (opción 15): 3 px por píxel en escritorio, 2 px en mobile para dejar aire a "Saltar intro" */
 .ks .ks-logo svg { display: block; flex: none; }
 @media (max-width: 767px) { .ks .ks-logo svg { width: 86px; height: 14px; } .ks .ks-logo { margin-right: 12px; } }
+/* tinta de color del cursor (initInk): el fondo con la estela se recorta a las letras */
+.ks .ks-ink { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; background-repeat: no-repeat; }
+.ks .ks-ink .ks-sq { -webkit-text-fill-color: currentColor; }
+.ks .ks-ink { text-shadow: none; }
+.ks .ks-t .ks-ink { filter: drop-shadow(0 0 10px rgba(14, 14, 14, 0.95)) drop-shadow(0 0 4px rgba(14, 14, 14, 0.9)); }

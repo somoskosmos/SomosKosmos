@@ -739,11 +739,95 @@ function a_inPage(a: HTMLAnchorElement) {
 }
 
 /** Arranca todo lo de la home sobre la raíz .ks. */
+
+/**
+ * Tinta de color: el cursor deja una estela de color que solo se ve a través del texto
+ * (intro, navbar, botones y links). Implementación propia: cada texto pinta su fondo con
+ * gradientes en la posición de la estela y lo recorta a las letras (background-clip: text).
+ * Solo con mouse y sin movimiento reducido; sin JS el texto queda igual que siempre.
+ */
+const INK_SEL = [
+  '.ks-hdr .ks-nav-a', '.ks-hdr .ks-hlink', '.ks-hdr .ks-hcta', '.ks-hdr .ks-hskip', '.ks-menu-btn',
+  '.ks-btn', '.ks-tlink', '.ks-skip', '.ks-totop', '.ks-foot-nav a', '.ks-foot-col a',
+  '.ks-story .ks-kicker', '.ks-story .ks-lead', '.ks-story .ks-body', '.ks-story .ks-statement',
+  '.kc-hero h1', '.kc-hero p',
+].join(',');
+export function initInk(root: HTMLElement): Cleanup {
+  if (reducedNow() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {};
+  const els = Array.from(root.querySelectorAll<HTMLElement>(INK_SEL));
+  if (!els.length) return () => {};
+  const LIFE = 900; // ms que dura la estela
+  const pts: { x: number; y: number; t: number }[] = [];
+  const visible = new Set<HTMLElement>();
+  const painted = new Set<HTMLElement>();
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const el = e.target as HTMLElement;
+    if (e.isIntersecting) visible.add(el); else { visible.delete(el); clear(el); }
+  }));
+  els.forEach((el) => io.observe(el));
+  let raf = 0, hx = -1e4, hy = -1e4;
+  const started = performance.now();
+  const clear = (el: HTMLElement) => {
+    if (!painted.has(el)) return;
+    painted.delete(el);
+    el.classList.remove('ks-ink');
+    el.style.removeProperty('background-image');
+  };
+  const onMove = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    hx = e.clientX; hy = e.clientY;
+    const now = performance.now();
+    const last = pts[pts.length - 1];
+    if (!last || Math.hypot(last.x - hx, last.y - hy) > 6 || now - last.t > 40) pts.push({ x: hx, y: hy, t: now });
+    if (!raf) raf = requestAnimationFrame(frame);
+  };
+  const frame = () => {
+    raf = 0;
+    const now = performance.now();
+    while (pts.length && now - pts[0]!.t > LIFE) pts.shift();
+    if (pts.length > 48) pts.splice(0, pts.length - 48);
+    // hasta 9 muestras de la estela, de la más vieja a la más nueva
+    const step = Math.max(1, Math.ceil(pts.length / 9));
+    const sample = pts.filter((_, i) => i % step === 0 || i === pts.length - 1);
+    const hue = (((now - started) / 6000) * 360 + 250) % 360; // arranca en violeta y recorre el círculo
+    // lecturas primero, escrituras después
+    const jobs: [HTMLElement, string | null][] = [];
+    visible.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const near = sample.some((p) => p.x > r.left - 140 && p.x < r.right + 140 && p.y > r.top - 140 && p.y < r.bottom + 140);
+      if (!near) { jobs.push([el, null]); return; }
+      const g = sample.map((p) => {
+        const k = 1 - (now - p.t) / LIFE; // 1 recién pasado, 0 a punto de irse
+        const rad = Math.round(36 + 74 * k);
+        const h = Math.round((hue - (1 - k) * 90 + 360) % 360);
+        const a = (0.95 * k).toFixed(2);
+        return `radial-gradient(circle ${rad}px at ${Math.round(p.x - r.left)}px ${Math.round(p.y - r.top)}px, hsla(${h},92%,60%,${a}) 0%, hsla(${h},92%,60%,${(0.75 * k).toFixed(2)}) 45%, hsla(${h},92%,60%,0) 100%)`;
+      }).reverse();
+      jobs.push([el, g.join(',') + ',linear-gradient(currentColor,currentColor)']);
+    });
+    jobs.forEach(([el, bg]) => {
+      if (bg === null) { clear(el); return; }
+      el.style.backgroundImage = bg;
+      if (!painted.has(el)) { painted.add(el); el.classList.add('ks-ink'); }
+    });
+    if (pts.length) raf = requestAnimationFrame(frame);
+    else painted.forEach(clear);
+  };
+  window.addEventListener('pointermove', onMove, { passive: true });
+  return () => {
+    window.removeEventListener('pointermove', onMove);
+    cancelAnimationFrame(raf);
+    io.disconnect();
+    Array.from(painted).forEach(clear);
+  };
+}
+
 export function initHome(root: HTMLElement): Cleanup {
   const offs: Cleanup[] = [initPageFx(root), initBands(root)];
   const story = root.querySelector<HTMLElement>('.ks-story');
   if (story) offs.push(initStage(story));
   offs.push(initCursor(root));
+  offs.push(initInk(root));
   // grilla de caracteres en todo bloque oscuro que la pida (pie, hero y resultado de los casos)
   root.querySelectorAll<HTMLElement>('[data-grid]').forEach((el) => offs.push(initFootGrid(el)));
   return () => offs.forEach((f) => f());
