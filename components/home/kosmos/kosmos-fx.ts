@@ -107,8 +107,25 @@ export function initStage(story: HTMLElement): Cleanup {
     const hdr = cssPx(story, '--hdr', 64);
     const u = cssPx(story, '--u', 10);
     // celular: la red y el caos van de borde a borde en la parte de arriba (el texto queda abajo)
-    const top = { x: -vw * 0.04, y: hdr, w: vw * 1.08, h: vh * 0.6 - hdr };
-    if (small) return [top, top, f, f, f];
+    if (small) {
+      // celular: cada escena es un bloque (ilustración arriba, texto abajo) centrado en la pantalla, que entra
+      // completo en cualquier alto (deja libre abajo el lugar del botón "saltar intro")
+      const res = 76;
+      const avail = vh - hdr - 12 - res;
+      const gap = 22;
+      const zones: Rect[] = [];
+      for (let k = 1; k <= 5; k++) {
+        const el = story.querySelector<HTMLElement>(`.ks-t[data-layer="${k}"]:not(.ks-collab)`);
+        const h = el ? el.offsetHeight : 160;
+        const ih = Math.max(110, Math.min(avail - gap - h, vw * (k === 3 ? 0.8 : 1.05)));
+        const y0 = hdr + 12 + Math.max(0, (avail - (ih + gap + h)) / 2);
+        if (el) { el.style.setProperty('--mt', `${Math.round(y0 + ih + gap)}px`); el.style.setProperty('--mb', 'auto'); }
+        const bleed = k === 1 || k === 2;
+        zones.push(bleed ? { x: -vw * 0.04, y: y0, w: vw * 1.08, h: ih } : { x: 2 * u, y: y0, w: vw - 4 * u, h: ih });
+      }
+      return zones as [Rect, Rect, Rect, Rect, Rect];
+    }
+    story.querySelectorAll<HTMLElement>('.ks-t').forEach((el) => { el.style.removeProperty('--mt'); el.style.removeProperty('--mb'); });
     // KOSMOS + su texto forman un bloque centrado en la pantalla
     const textH = wordText ? wordText.offsetHeight : 160;
     const wordH = Math.min(vh * 0.34, vw * 0.78 * 0.24);
@@ -141,7 +158,12 @@ export function initStage(story: HTMLElement): Cleanup {
     // dos marcos más en el inicio: un objeto "imagen" y uno "texto" que el equipo está editando
     const hdr = cssPx(story, '--hdr', 64);
     const frames = small
-      ? [{ x: vw * 0.08, y: hdr + vh * 0.12, w: vw * 0.3, h: vh * 0.09 }, { x: vw * 0.56, y: vh * 0.74, w: vw * 0.34, h: vh * 0.06 }]
+      ? (title
+        ? [
+            { x: vw * 0.07, y: Math.max(hdr + 16, title.y - 150), w: vw * 0.3, h: 64 },
+            { x: vw * 0.58, y: Math.min(vh - 140, title.y + title.h + 64), w: vw * 0.34, h: 44 },
+          ]
+        : [])
       : [
           { x: vw * 0.1, y: vh * 0.6, w: vw * 0.1, h: vh * 0.15 },
           { x: vw * 0.74, y: vh * 0.2, w: vw * 0.13, h: vh * 0.07 },
@@ -154,6 +176,7 @@ export function initStage(story: HTMLElement): Cleanup {
     const quiet = t2 ? [{ x: t2.offsetLeft - 40, y: t2.offsetTop - 40, w: t2.offsetWidth + 80, h: t2.offsetHeight + 80 }] : [];
     scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title, frames, wordTwoLines, quiet, net: netStyle() });
     if (title) collabPaths(title, frames, vw, vh, small);
+    measure();
     // el texto de KOSMOS va centrado justo debajo de la palabra
     if (wordText && !small) {
       const b = scenes.wordBox;
@@ -620,23 +643,10 @@ export function initPageFx(root: HTMLElement): Cleanup {
     .map((a) => ({ a, el: document.getElementById(a.hash.slice(1)) }))
     .filter((x) => x.el && a_inPage(x.a));
 
-  // CTA fijo del celular: después de la primera pantalla oscura, y no sobre el pie ni con el menú abierto
-  const mcta = root.querySelector<HTMLElement>('.ks-mcta');
-  const intro = root.querySelector<HTMLElement>('.ks-story, .kc-hero');
-  const footEl = root.querySelector<HTMLElement>('.ks-foot');
-
   let raf = 0;
   const update = () => {
     raf = 0;
     const y = window.scrollY;
-    if (mcta) {
-      const past = intro ? intro.getBoundingClientRect().bottom < 0 : y > window.innerHeight;
-      const atFoot = footEl ? footEl.getBoundingClientRect().top < window.innerHeight : false;
-      const on = past && !atFoot && !(menu && menu.open);
-      mcta.classList.toggle('is-on', on);
-      mcta.setAttribute('aria-hidden', on ? 'false' : 'true');
-      mcta.tabIndex = on ? 0 : -1;
-    }
     const mid = window.innerHeight * 0.4;
     navLinks.forEach(({ a, el }) => {
       const r = el!.getBoundingClientRect();

@@ -165,3 +165,21 @@
   .kc-next-img { grid-column: 1; grid-row: auto; order: -1; }
   .kc-next-name { font-size: 15vw; }
 }
+
+/* ——— Ritmo de espacios en celular (misma escala que la home) ——— */
+@media (max-width: 767px) {
+  .kc-hero { justify-content: center; padding-top: calc(var(--hdr) + 32px); padding-bottom: 48px; }
+  .kc-cover { padding-top: 16px; }
+  .kc-nav { margin-top: 48px; }
+  .kc-block { padding-top: 72px; row-gap: 16px; }
+  .kc-big { font-size: 21px; line-height: 1.32; letter-spacing: -0.015em; }
+  .kc-tags { gap: 16px 16px; }
+  .kc-tag { font-size: 17px; padding: 10px 16px; }
+  .kc-gal { padding-top: 72px; }
+  .kc-items { margin-top: 32px; gap: 24px; }
+  .kc-gap { height: 72px; }
+  .kc-result { padding: 48px var(--pad) 88px; gap: 24px; }
+  .kc-result-text { font-size: 28px; line-height: 1.12; }
+  .kc-next { padding: 72px var(--pad) 88px; }
+  .kc-next-link { row-gap: 12px; }
+}

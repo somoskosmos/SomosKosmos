@@ -267,7 +267,8 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   .ks-nav, .ks-hcta { display: none; }
   .ks-menu { display: block; }
   .ks-story.is-3d .ks-hint { display: none; }
-  .ks-story.is-3d .ks-skip { top: calc(var(--hdr) + 6px); bottom: auto; min-height: 34px; font-size: 13px; padding: 0 10px; }
+  /* saltar intro: abajo al centro, fuera de la ilustración y del texto (el bloque se centra dejando ese lugar) */
+  .ks-story.is-3d .ks-skip { top: auto; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 50%; right: auto; transform: translateX(-50%); min-height: 40px; font-size: 14px; padding: 0 14px; }
   .ks-hero { padding-top: calc(var(--hdr) + 8vh); }
   .ks-hero-title { font-size: 12.4vw; }
   .ks-hero-copy { padding: 28px 0 24px; gap: 14px; }
@@ -275,7 +276,8 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   .ks-bar { grid-template-columns: 1fr 1fr; font-size: 12px; }
   .ks-bar > :nth-child(2) { display: none; }
   .ks-field { left: calc(var(--u) * 2); right: calc(var(--u) * 2); top: calc(var(--hdr) + var(--cell) * 2); bottom: auto; height: 36vh; height: 36svh; }
-  .ks-story.is-3d .ks-t { left: calc(var(--u) * 2.5) !important; right: calc(var(--u) * 2.5) !important; width: auto !important; top: auto !important; bottom: calc(var(--u) * 7); gap: 12px; }
+  /* cada texto va justo debajo de su ilustración; kosmos-fx calcula --mt para que el bloque quede centrado */
+  .ks-story.is-3d .ks-t { left: calc(var(--u) * 2.5) !important; right: calc(var(--u) * 2.5) !important; width: auto !important; top: var(--mt, auto) !important; bottom: var(--mb, calc(var(--u) * 9)); gap: 12px; }
   .ks-story.is-3d .ks-t-c0 { top: 0 !important; bottom: 0; left: calc(var(--u) * 5) !important; right: calc(var(--u) * 5) !important; align-items: center; text-align: center; }
   .ks-t-under { align-items: flex-start; text-align: left; gap: 12px; }
   .ks-t-col { gap: 12px; }
@@ -349,22 +351,28 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 .ks-hlink { min-width: 44px; justify-content: center; }
 .ks-foot-col a { display: inline-flex; align-items: center; min-height: 44px; }
 .ks-foot-nav a { min-height: 44px; }
-/* CTA fijo abajo en celular: aparece después de la primera pantalla oscura y se esconde al llegar al pie */
-.ks-mcta { display: none; }
 @media (max-width: 767px) {
   .ks-ctas { flex-direction: column; align-items: stretch; gap: 8px; }
   .ks-ctas .ks-btn { justify-content: center; min-height: 52px; }
   .ks-ctas .ks-tlink { justify-content: center; }
-  .ks-mcta {
-    display: flex; position: fixed; z-index: 45; left: var(--pad); right: var(--pad);
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    justify-content: center; align-items: center; gap: 8px; min-height: 52px;
-    background: var(--ks-ink); color: #f2f2f0 !important; font-size: 16px; font-weight: 500;
-    box-shadow: 0 0 0 1px rgba(242, 242, 240, 0.25);
-    transform: translateY(calc(100% + 24px)); transition: transform 0.35s cubic-bezier(.2, .75, .2, 1);
-  }
-  .ks-mcta.is-on { transform: none; }
   .ks-menu-panel { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
   .ks .ks-foot a.ks-totop { margin-bottom: env(safe-area-inset-bottom, 0px); min-height: 48px; }
 }
-@media (prefers-reduced-motion: reduce) { .ks-mcta { transition: none; } }
+
+/* ——— Ritmo de espacios (dic 2026, revisión mobile) ———
+   Escala de 8: 8 · 12 · 16 · 24 · 32 · 48 · 64 · 88. Títulos sin palabras sueltas en la última línea. */
+.ks h1, .ks h2, .ks .ks-lead, .ks .ks-statement, .ks .kc-big, .ks .kc-result-text { text-wrap: balance; }
+.ks .ks-body, .ks .ks-mono-p { text-wrap: pretty; }
+@media (max-width: 767px) {
+  .ks-sec { padding: 88px var(--pad); }
+  .ks-band + .ks-sec { padding-top: 48px; }
+  .ks-sec-top { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 32px; }
+  .ks-foot .ks-sec-top { flex-direction: row; align-items: center; margin-bottom: 0; }
+  .ks-marquee { padding: 48px 0; }
+  .ks-foot { padding-top: 64px; }
+  .ks-foot-big { margin: 12px 0 32px !important; }
+  .ks-foot-grid { gap: 32px; }
+  .ks-foot-col { gap: 16px; }
+  .ks-build { margin-top: 32px; }
+  .ks-band { height: 14vh; min-height: 88px; }
+}

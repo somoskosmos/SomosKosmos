@@ -138,10 +138,6 @@ export function KosmosHeader({ c, home = '#top', alt }: { c: KosmosHomeContent; 
         </details>
       </div>
     </header>
-    {/* fuera del header: el desenfoque del header atraparía a un elemento fijo */}
-    <a href={pathFor(c.locale, ['brief'])} className="ks-mcta" data-cta="mobile-bar" data-event="brief_click" aria-hidden="true" tabIndex={-1}>
-      {c.header.cta} <span aria-hidden="true">→</span>
-    </a>
     </>
   );
 }
