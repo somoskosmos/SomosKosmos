@@ -614,15 +614,29 @@ export function initPageFx(root: HTMLElement): Cleanup {
   root.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', closeMenu));
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeMenu(); };
   window.addEventListener('keydown', onKey);
+  menu?.addEventListener('toggle', () => onScroll());
   // la sección que se está viendo queda marcada en la navegación
   const navLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('.ks-nav-a'))
     .map((a) => ({ a, el: document.getElementById(a.hash.slice(1)) }))
     .filter((x) => x.el && a_inPage(x.a));
 
+  // CTA fijo del celular: después de la primera pantalla oscura, y no sobre el pie ni con el menú abierto
+  const mcta = root.querySelector<HTMLElement>('.ks-mcta');
+  const intro = root.querySelector<HTMLElement>('.ks-story, .kc-hero');
+  const footEl = root.querySelector<HTMLElement>('.ks-foot');
+
   let raf = 0;
   const update = () => {
     raf = 0;
     const y = window.scrollY;
+    if (mcta) {
+      const past = intro ? intro.getBoundingClientRect().bottom < 0 : y > window.innerHeight;
+      const atFoot = footEl ? footEl.getBoundingClientRect().top < window.innerHeight : false;
+      const on = past && !atFoot && !(menu && menu.open);
+      mcta.classList.toggle('is-on', on);
+      mcta.setAttribute('aria-hidden', on ? 'false' : 'true');
+      mcta.tabIndex = on ? 0 : -1;
+    }
     const mid = window.innerHeight * 0.4;
     navLinks.forEach(({ a, el }) => {
       const r = el!.getBoundingClientRect();

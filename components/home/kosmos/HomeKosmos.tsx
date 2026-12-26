@@ -6,6 +6,7 @@ import { pathFor } from '@/lib/urls';
 import type { KosmosHomeContent } from '@/content/home-kosmos';
 import { kosmosSans, kosmosMono } from './fonts';
 import { PixelStage } from './PixelStage';
+import { LangAuto } from './LangAuto';
 import { KosmosFx } from './KosmosFx';
 
 // Home "Del caos a Kosmos", lenguaje visual editorial: fondo claro, Google Sans Flex en minúscula,
@@ -87,7 +88,7 @@ export function Square() {
   return <span className="ks-sq" aria-hidden="true" />;
 }
 
-export function KosmosHeader({ c, home = '#top' }: { c: KosmosHomeContent; home?: string }) {
+export function KosmosHeader({ c, home = '#top', alt }: { c: KosmosHomeContent; home?: string; alt?: string }) {
   const other = c.locale === 'es' ? 'en' : 'es';
   // en la home los enlaces son anclas; en otras páginas llevan a la home y a la sección
   const base = home === '#top' ? '' : home;
@@ -98,6 +99,7 @@ export function KosmosHeader({ c, home = '#top' }: { c: KosmosHomeContent; home?
     [c.ids.contact, c.header.nav.contact],
   ] as const;
   return (
+    <>
     <header className="ks-hdr">
       <Link href={home} aria-label={c.header.homeAria} className="ks-logo">
         <span className="ks-logo-mark" aria-hidden="true">
@@ -111,7 +113,7 @@ export function KosmosHeader({ c, home = '#top' }: { c: KosmosHomeContent; home?
         ))}
       </nav>
       <div className="ks-hdr-r">
-        <Link href={pathFor(other)} hrefLang={other} aria-label={c.header.switchAria} className="ks-hlink">
+        <Link href={alt ?? pathFor(other)} hrefLang={other} aria-label={c.header.switchAria} className="ks-hlink">
           {c.header.switchLang}
         </Link>
         <a href={pathFor(c.locale, ['brief'])} data-cta="header" data-event="brief_click" className="ks-hcta">
@@ -136,6 +138,11 @@ export function KosmosHeader({ c, home = '#top' }: { c: KosmosHomeContent; home?
         </details>
       </div>
     </header>
+    {/* fuera del header: el desenfoque del header atraparía a un elemento fijo */}
+    <a href={pathFor(c.locale, ['brief'])} className="ks-mcta" data-cta="mobile-bar" data-event="brief_click" aria-hidden="true" tabIndex={-1}>
+      {c.header.cta} <span aria-hidden="true">→</span>
+    </a>
+    </>
   );
 }
 
@@ -164,6 +171,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
   return (
     <div id="top" className={`ks ${kosmosSans.variable} ${kosmosMono.variable}`}>
       <KosmosHeader c={c} />
+      <LangAuto />
       <KosmosFx />
 
       <main>

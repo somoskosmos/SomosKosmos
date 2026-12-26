@@ -41,7 +41,8 @@
   display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad);
   color: var(--ks-ink); background: var(--ks-bg); font-size: 15px; transition: color 0.3s, background 0.3s;
 }
-.ks-hdr.is-dark { color: #f2f2f0; background: transparent; }
+/* sobre lo oscuro, fondo casi opaco (sin desenfoque: rompería el menú, que es fijo y vive dentro del header) */
+.ks-hdr.is-dark { color: #f2f2f0; background: rgba(14, 14, 14, 0.94); }
 .ks-logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 550; font-size: 16px; letter-spacing: -0.02em; }
 .ks-logo-mark { display: grid; grid-template-columns: repeat(2, 5px); gap: 2px; }
 .ks-logo-mark i { width: 5px; height: 5px; background: currentColor; }
@@ -341,3 +342,29 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 [data-grid] { position: relative; overflow: hidden; }
 [data-grid] > * { position: relative; z-index: 1; }
 [data-grid] > .ks-foot-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+
+/* ——— Celular: buenas prácticas de UI (áreas táctiles de 44 px, sin flash al tocar, botones al ancho, CTA a mano) ——— */
+.ks a, .ks summary, .ks button { -webkit-tap-highlight-color: transparent; }
+.ks-logo { min-height: 44px; }
+.ks-hlink { min-width: 44px; justify-content: center; }
+.ks-foot-col a { display: inline-flex; align-items: center; min-height: 44px; }
+.ks-foot-nav a { min-height: 44px; }
+/* CTA fijo abajo en celular: aparece después de la primera pantalla oscura y se esconde al llegar al pie */
+.ks-mcta { display: none; }
+@media (max-width: 767px) {
+  .ks-ctas { flex-direction: column; align-items: stretch; gap: 8px; }
+  .ks-ctas .ks-btn { justify-content: center; min-height: 52px; }
+  .ks-ctas .ks-tlink { justify-content: center; }
+  .ks-mcta {
+    display: flex; position: fixed; z-index: 45; left: var(--pad); right: var(--pad);
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    justify-content: center; align-items: center; gap: 8px; min-height: 52px;
+    background: var(--ks-ink); color: #f2f2f0 !important; font-size: 16px; font-weight: 500;
+    box-shadow: 0 0 0 1px rgba(242, 242, 240, 0.25);
+    transform: translateY(calc(100% + 24px)); transition: transform 0.35s cubic-bezier(.2, .75, .2, 1);
+  }
+  .ks-mcta.is-on { transform: none; }
+  .ks-menu-panel { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+  .ks .ks-foot a.ks-totop { margin-bottom: env(safe-area-inset-bottom, 0px); min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .ks-mcta { transition: none; } }

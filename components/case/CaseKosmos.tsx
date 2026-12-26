@@ -10,6 +10,7 @@ import type { CaseText } from '@/content/case-studies';
 import { caseText } from '@/content/case-studies';
 import { KOSMOS_HOME } from '@/content/home-kosmos';
 import { kosmosSans, kosmosMono } from '@/components/home/kosmos/fonts';
+import { LangAuto } from '@/components/home/kosmos/LangAuto';
 import { KosmosFx } from '@/components/home/kosmos/KosmosFx';
 import { Band, Chars, KosmosFooter, KosmosHeader, Square } from '@/components/home/kosmos/HomeKosmos';
 import { SUCCESS, projectName } from './CaseStudy';
@@ -69,7 +70,8 @@ export function CaseKosmos({ project, text, locale }: { project: ProjectCase; te
 
   return (
     <div id="top" className={`ks kc ${kosmosSans.variable} ${kosmosMono.variable}`}>
-      <KosmosHeader c={c} home={home} />
+      <KosmosHeader c={c} home={home} alt={pathFor(locale === 'es' ? 'en' : 'es', ['project', project.slug])} />
+      <LangAuto />
       <KosmosFx />
 
       <main>
@@ -83,7 +85,8 @@ export function CaseKosmos({ project, text, locale }: { project: ProjectCase; te
             {SUCCESS.has(project.slug) ? t.success : t.project}
           </p>
           <div className="kc-sel">
-            <h1 className="kc-name" data-reveal=""><Chars text={name} /></h1>
+            {/* --len = letras de la palabra más larga: el tamaño baja para que el nombre entre siempre en el ancho */}
+            <h1 className="kc-name" data-reveal="" style={{ '--len': Math.max(...name.split(' ').map((w) => w.length)) } as React.CSSProperties}><Chars text={name} /></h1>
             <span className="kc-node kc-n1" aria-hidden="true" />
             <span className="kc-node kc-n2" aria-hidden="true" />
             <span className="kc-node kc-n3" aria-hidden="true" />
