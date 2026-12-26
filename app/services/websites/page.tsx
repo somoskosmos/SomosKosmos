@@ -68,6 +68,18 @@ const FAQ = [
     q: '¿Después de la entrega quién se ocupa de los cambios?',
     a: 'Si querés gestionar el sitio por tu cuenta, lo armamos con un CMS para que edites textos e imágenes. También ofrecemos mantenimiento mensual: las condiciones las vemos según el proyecto.',
   },
+  {
+    q: '¿La web puede estar en varios idiomas?',
+    a: 'Sí. Cada idioma extra suma un 25% al precio de la web.',
+  },
+  {
+    q: '¿Trabajan solo en Argentina?',
+    a: 'No. Trabajamos de forma online con empresas de todo el mundo.',
+  },
+  {
+    q: '¿Qué pasa después del lanzamiento?',
+    a: 'Podés sumar el plan mensual: mantenemos el contenido, tu ficha de Google y los cambios en la web, con un informe cada mes.',
+  },
 ];
 
 export default function Page() {

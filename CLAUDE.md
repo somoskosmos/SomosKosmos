@@ -88,8 +88,7 @@ texto o un título):
 ## Stack y comandos (home nueva)
 - `npm install` · `npm run dev` · `npm run build` (genera `out/`; `postbuild` pone `lang="en"` en `out/en/**`).
 - Verificación antes de publicar: `bash scripts/verify.sh` (tiene que dar `VERIFY: PASS`).
-- Sin acceso a Google Fonts (sandbox): exportar `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` con un mock local
-  que devuelva CSS apuntando a woff2 locales (Syne y Space Grotesk siguen en el layout global).
+- Tipografías autoalojadas: Syne y Space Grotesk en `app/fonts/`. El build no baja nada de Google.
 - Build-id: `NEXT_PUBLIC_BUILD_ID` (commit corto, `next.config.mjs`), visible en el pie de la home.
 
 ## Mapa del código
@@ -125,5 +124,7 @@ lo de acá. La paleta y las tipografías de "Modo diseño" siguen valiendo para 
 - Proyectos en blanco y negro que toman color al pasar el mouse (en pantallas táctiles, al llegar al centro).
 - Copy: no mencionar "hecha en código", IA, ni que las webs se preparan para Google o las IAs; hablar del resultado.
   No sugerir que en temporada estamos ocupados. No inventar clientes, cifras ni precios: precios en `content/plans.ts`.
+- Idioma: no redirigir solo por zona horaria ni por navegador (Google pide evitarlo). El idioma lo resuelven los
+  `hreflang` de `lib/urls.ts` (`es`, `en` y `x-default` en inglés) y el botón ES/EN.
 - No cambiar el header/footer compartidos para la home: la home tiene los suyos.
 - Ramas que no son `main` no se publican: todo cambio va en un PR y lo revisa un founder.

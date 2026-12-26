@@ -163,7 +163,7 @@ const es: HomeContent = {
   about: {
     chip: 'quiénes somos',
     h2: 'Un solo equipo para tu marca y tu web.',
-    text: 'Fundamos Kosmos para que tu marca y tu web no queden a medias entre una agencia que diseña, otra que programa y otra que la posiciona. Branding, diseño, desarrollo y SEO trabajan juntos desde el primer día hasta el lanzamiento. Trabajamos de forma online con empresas de todo el mundo.',
+    text: 'Fundamos Kosmos para que tu marca y tu web no queden a medias entre una agencia que diseña, otra que programa y otra que la posiciona. Branding, diseño, desarrollo y SEO trabajan juntos desde el primer día hasta el lanzamiento. Trabajamos de forma online con pymes y empresas de todo el mundo.',
     orbit: {
       label: 'El equipo de Kosmos reúne diseño, UX/UI, desarrollo, SEO y GEO',
       center: ['kosmos', 'un equipo'],
@@ -289,7 +289,7 @@ const en: HomeContent = {
   about: {
     chip: 'about us',
     h2: 'One team for your brand and your website.',
-    text: "We started Kosmos so your brand and your website aren't left half-done between one agency that designs, another that builds and a third that gets you found. Branding, design, development and SEO work together from day one to launch. We work online with companies all over the world.",
+    text: "We started Kosmos so your brand and your website aren't left half-done between one agency that designs, another that builds and a third that gets you found. Branding, design, development and SEO work together from day one to launch. We work online with small businesses and companies all over the world.",
     orbit: {
       label: 'The Kosmos team brings together design, UX/UI, development, SEO and GEO',
       center: ['kosmos', 'one team'],
@@ -316,7 +316,7 @@ const en: HomeContent = {
       { q: 'How much does it cost?', a: PRICE_FAQ.en },
       { q: 'How do I pay?', a: '50% when we start and 50% on delivery.' },
       { q: 'Can the website be in more than one language?', a: 'Yes. Each extra language adds 25% to the price of the website.' },
-      { q: 'Do you only work in Argentina?', a: 'No. We work online with companies all over the world.' },
+      { q: 'Do you only work in Argentina?', a: 'No. We work online with small businesses and companies all over the world.' },
       { q: 'Can I make changes later?', a: "Yes. The monthly plan includes changes to your website every month, so it stays up to date without you having to touch a thing." },
       { q: 'What happens after launch?', a: 'You can add the monthly plan: we keep your content, Google profile and website up to date, with a report every month.' },
     ],

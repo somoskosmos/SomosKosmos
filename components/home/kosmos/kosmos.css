@@ -180,6 +180,9 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 .ks-svc a { display: grid; grid-template-columns: 44px minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 28px 0; transition: color 0.3s; }
 .ks-svc-num { color: var(--ks-grey); font-size: 14px; }
 .ks-svc-name { font-size: clamp(28px, 2.8vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 430; }
+/* los nombres son h3 (para buscadores y lectores de pantalla) pero se ven como antes */
+.ks h3.ks-svc-name { font-weight: 430; letter-spacing: -0.03em; line-height: 1.08; }
+.ks h3.ks-case-name { font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
 .ks-svc-meta { display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.45; color: #555; }
 .ks-svc-price { color: var(--ks-ink); font-weight: 500; }
 .ks-svc:hover a, .ks-svc:hover a .ks-svc-meta, .ks-svc:hover a .ks-svc-price { color: var(--ks-soft); }
@@ -402,7 +405,7 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   .ks .ks-fill { font-size: var(--t-h2); line-height: 1.12; }
   .ks .ks-statement { font-size: var(--t-h2); line-height: 1.08; }
   /* 22: nombres de servicios y de casos */
-  .ks .ks-svc-name { font-size: var(--t-h3); line-height: 1.15; }
+  .ks h3.ks-svc-name { font-size: var(--t-h3); line-height: 1.15; }
   .ks .ks-case-name { font-size: var(--t-h3); line-height: 1.2; }
   .ks .ks-menu-panel a:not(.ks-btn) { font-size: var(--t-h1); }
   /* 16: cuerpo, enlaces y botones */

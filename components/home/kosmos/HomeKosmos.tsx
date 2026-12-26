@@ -7,7 +7,6 @@ import { pathFor } from '@/lib/urls';
 import type { KosmosHomeContent } from '@/content/home-kosmos';
 import { kosmosSans, kosmosMono } from './fonts';
 import { PixelStage } from './PixelStage';
-import { LangAuto } from './LangAuto';
 import { Loader } from './Loader';
 import { KosmosFx } from './KosmosFx';
 
@@ -90,8 +89,7 @@ export function Square() {
   return <span className="ks-sq" aria-hidden="true" />;
 }
 
-/** "Iniciar un proyecto": el brief existe solo en español; en inglés, hasta que exista el suyo, abre un mail. */
-const briefHref = (locale: 'es' | 'en') => (locale === 'en' ? `mailto:${SITE.email}?subject=${encodeURIComponent('New project')}` : pathFor('es', ['brief']));
+const briefHref = (locale: 'es' | 'en') => pathFor(locale, ['brief']);
 
 export function KosmosHeader({ c, home = '#top', alt, skip = false }: { c: KosmosHomeContent; home?: string; alt?: string; skip?: boolean }) {
   const other = c.locale === 'es' ? 'en' : 'es';
@@ -174,7 +172,6 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
   const [origin, chaos, links, identity, expansion] = c.scenes;
   return (
     <div id="top" className={`ks ${kosmosSans.variable} ${kosmosMono.variable}`}>
-      <LangAuto />
       <Loader />
       <KosmosHeader c={c} skip />
       <KosmosFx />
@@ -265,7 +262,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
                 <li key={s.num} data-reveal="" style={{ '--d': i } as React.CSSProperties}>
                   <a href={s.href}>
                     <span className="ks-svc-num">{s.num}</span>
-                    <span className="ks-svc-name">{s.title}</span>
+                    <h3 className="ks-svc-name">{s.title}</h3>
                     <span className="ks-svc-meta">
                       <span>{s.text}</span>
                       {s.price ? <span className="ks-svc-price">{s.price}</span> : null}
@@ -300,7 +297,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
             {c.work.items.map((p, i) => (
               <li key={p.slug} data-reveal="" className="ks-rv-case" style={{ '--d': i % 3 } as React.CSSProperties}>
                 <Link href={pathFor(c.locale, ['project', p.slug])} className="ks-case" data-speed={[0, 0.08, -0.05, 0.06, -0.04, 0.05][i % 6]}>
-                  <span className="ks-case-name">{p.name}</span>
+                  <h3 className="ks-case-name">{p.name}</h3>
                   <span className="ks-case-img">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.image} alt={p.alt} loading="lazy" decoding="async" width={1200} height={900} />
@@ -376,7 +373,7 @@ export function KosmosFooter({ c, home = '', top = '#top' }: { c: KosmosHomeCont
         </p>
       </div>
       <nav aria-label={c.locale === 'es' ? 'Enlaces del pie' : 'Footer links'} className="ks-foot-col ks-mono-p ks-foot-nav" data-reveal="" style={{ '--d': 2 } as React.CSSProperties}>
-        <a href={`${home}#${c.ids.services}`}>{c.footer.services}</a>
+        {c.footer.serviceLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         <a href={`${home}#${c.ids.work}`}>{c.footer.work}</a>
         <Link href={pathFor(c.locale, ['privacidad'])}>{c.footer.privacy}</Link>
       </nav>

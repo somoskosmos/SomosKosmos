@@ -4,7 +4,7 @@ export const SITE = {
   url: 'https://somoskosmos.com',
   name: 'Somos Kosmos',
   tagline: 'Kosmos Creative Studio',
-  logo: '/branding/og-image.jpg',
+  logo: '/branding/logo.png',
   ogImage: '/branding/og-image.jpg',
   email: 'hello@somoskosmos.com',
 
@@ -16,8 +16,8 @@ export const SITE = {
   ogLocale: { es: 'es_AR', en: 'en_US' } as const,
   trailingSlash: true,
 
-  // Hasta confirmar ciudad: áreas de servicio en texto.
-  areaServed: ['Argentina', 'Remote'],
+  // Áreas de servicio (para los datos estructurados).
+  areaServed: ['Europa', 'Latinoamérica'],
 
   // Perfiles sociales: vacío hasta tener los links reales.
   sameAs: [] as string[],

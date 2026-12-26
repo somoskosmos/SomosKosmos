@@ -44,18 +44,22 @@ export interface KosmosHomeContent {
   work: { label: string; h2: string; items: CaseItem[]; all: string; allHref: string };
   about: { label: string; h2: string; text: string; more: string };
   contact: { label: string; h2: string; text: string; cta: string; call: string; emailPrefix: string };
-  footer: { nav: string; talk: string; top: string; services: string; work: string; privacy: string; build: string };
+  footer: { nav: string; talk: string; top: string; serviceLinks: { label: string; href: string }[]; work: string; privacy: string; build: string };
   ids: { story: string; services: string; plans: string; work: string; about: string; contact: string };
 }
 
 const price = (p: string) => (showHomePrices ? p : null);
 
+/** Enlaces del pie a las páginas de servicio (llegan desde la home y desde todos los casos). */
+const serviceLinks = (l: Locale, labels: [string, string, string, string]) =>
+  (['websites', 'branding', 'content-motion', 'systems-automation'] as const).map((s, i) => ({ label: labels[i]!, href: pathFor(l, ['services', s]) }));
+
 const ES: KosmosHomeContent = {
   locale: 'es',
   meta: {
-    title: 'Estudio de branding, diseño web y SEO — Somos Kosmos',
+    title: 'Branding, diseño web y SEO para pymes — Somos Kosmos',
     description:
-      'Somos Kosmos, estudio independiente de branding, diseño web y SEO. Convertimos ideas sueltas en marcas y webs que trabajan para tu negocio.',
+      'Estudio de branding, diseño web y SEO para pymes. Tu marca, tu web y tu visibilidad en Google, resueltas por un mismo equipo. Webs a medida, sin plantillas.',
     ogTitle: 'Somos Kosmos — Del caos a Kosmos',
     ogDescription: 'Estudio independiente de branding, diseño web y SEO. Tu web tiene que trabajar para tu negocio.',
   },
@@ -170,16 +174,16 @@ const ES: KosmosHomeContent = {
     call: 'Agendar una llamada de 20 min',
     emailPrefix: 'O escribinos a',
   },
-  footer: { nav: 'Navegar', talk: 'Hablemos', top: 'Volver arriba', services: 'Servicios', work: 'Proyectos', privacy: 'Privacidad', build: 'versión' },
+  footer: { nav: 'Navegar', talk: 'Hablemos', top: 'Volver arriba', serviceLinks: serviceLinks('es', ['Diseño web', 'Branding', 'Contenido para redes', 'Automatizaciones']), work: 'Proyectos', privacy: 'Privacidad', build: 'versión' },
   ids: { story: 'historia', services: 'servicios', plans: 'planes', work: 'casos', about: 'nosotros', contact: 'contacto' },
 };
 
 const EN: KosmosHomeContent = {
   locale: 'en',
   meta: {
-    title: 'Branding, web design & SEO studio — Somos Kosmos',
+    title: 'Web design, branding & SEO for small businesses — Somos Kosmos',
     description:
-      'Somos Kosmos is an independent branding, web design and SEO studio. We turn scattered ideas into brands and websites that work for your business.',
+      'Branding, web design and SEO studio for small businesses. Your brand, your website and your visibility on Google, handled by one team. No templates.',
     ogTitle: 'Somos Kosmos — From chaos to Kosmos',
     ogDescription: 'Independent branding, web design and SEO studio. Your website should work for your business.',
   },
@@ -294,7 +298,7 @@ const EN: KosmosHomeContent = {
     call: 'Book a 20-min call',
     emailPrefix: 'Or email us at',
   },
-  footer: { nav: 'Navigate', talk: "Let's talk", top: 'Back to top', services: 'Services', work: 'Projects', privacy: 'Privacy', build: 'build' },
+  footer: { nav: 'Navigate', talk: "Let's talk", top: 'Back to top', serviceLinks: serviceLinks('en', ['Web design', 'Branding', 'Social content', 'Automation']), work: 'Projects', privacy: 'Privacy', build: 'build' },
   ids: { story: 'story', services: 'services', plans: 'plans', work: 'work', about: 'about', contact: 'contact' },
 };
 

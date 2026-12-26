@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     'Mandanos tu brief: nombre, email y qué necesitás. Te escribimos y te pasamos el link para una llamada de 20 minutos. Planes de diseño web desde 650 €.',
   alternates: {
     canonical: CANONICAL,
-    languages: hreflangFor(PATH, false),
+    languages: hreflangFor(PATH, true),
   },
   openGraph: {
     images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Somos Kosmos' }],

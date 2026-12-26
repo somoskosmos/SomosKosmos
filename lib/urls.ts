@@ -2,7 +2,7 @@ import { SITE, type Locale } from './site';
 
 // Secciones que solo existen en ES. Desde la v5.1 los casos tienen versión EN (/en/project/…).
 // Un link EN hacia ellas apunta a la URL en ES en lugar de a una /en/… inexistente.
-const ES_ONLY_SECTIONS = new Set(['brief', 'privacidad']);
+const ES_ONLY_SECTIONS = new Set(['privacidad']);
 
 export function pathFor(locale: Locale, segments: string[] = []): string {
   const parts: string[] = [];
@@ -21,12 +21,14 @@ export function absoluteUrl(path: string): string {
 }
 
 export function hreflangFor(segments: string[], hasEN: boolean): Record<string, string> {
+  // 'es' sin país: vale para Argentina, España y el resto de Latinoamérica.
   const map: Record<string, string> = {
-    'es-AR': pathFor('es', segments),
+    es: pathFor('es', segments),
   };
   if (hasEN) {
     map['en'] = pathFor('en', segments);
   }
-  map['x-default'] = pathFor('es', segments);
+  // Quien busca en otro idioma (alemán, croata…) ve la versión en inglés, si existe.
+  map['x-default'] = pathFor(hasEN ? 'en' : 'es', segments);
   return map;
 }

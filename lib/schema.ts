@@ -14,7 +14,7 @@ export function organizationSchema() {
     logo: absoluteUrl(SITE.logo),
     image: absoluteUrl(SITE.ogImage),
     email: SITE.email,
-    sameAs: SITE.sameAs,
+    ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
     areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
   };
 }
@@ -28,9 +28,22 @@ export function professionalServiceSchema() {
     url: SITE.url,
     image: absoluteUrl(SITE.ogImage),
     description:
-      'Diseño web y SEO para pymes: webs en código con SEO técnico y GEO, más branding, kit de redes y automatizaciones como extras.',
+      'Estudio de branding, diseño web y SEO para pymes: identidad de marca, webs a medida, posicionamiento, contenido y automatizaciones.',
     provider: { '@id': ORG_ID },
     areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Servicios',
+      itemListElement: [
+        ['Diseño de páginas web para pymes', 'websites'],
+        ['Diseño de identidad de marca', 'branding'],
+        ['Contenido para redes sociales de marcas', 'content-motion'],
+        ['Automatización de WhatsApp y procesos para negocios', 'systems-automation'],
+      ].map(([name, slug]) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', '@id': `${absoluteUrl(`/services/${slug}/`)}#service`, name, url: absoluteUrl(`/services/${slug}/`) },
+      })),
+    },
   };
 }
 

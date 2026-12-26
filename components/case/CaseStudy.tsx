@@ -43,8 +43,8 @@ function moreCases(slug: string): ProjectCase[] {
   return [...rest.filter((p) => SUCCESS.has(p.slug)), ...rest.filter((p) => !SUCCESS.has(p.slug))].slice(0, 5);
 }
 
-/** Destino del CTA: en ES el brief; en EN el formulario de la home en inglés (/brief/ solo existe en ES). */
-export const startHref = (locale: Locale) => (locale === 'en' ? `${pathFor('en')}#contact` : pathFor('es', ['brief']));
+/** Destino del CTA: el brief de cada idioma. */
+export const startHref = (locale: Locale) => pathFor(locale, ['brief']);
 
 function Sec({ label, children }: { label: string; children: React.ReactNode }) {
   return (
