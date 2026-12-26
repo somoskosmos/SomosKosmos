@@ -7,6 +7,7 @@ import { pathFor } from '@/lib/urls';
 import type { KosmosHomeContent } from '@/content/home-kosmos';
 import { kosmosSans, kosmosMono } from './fonts';
 import { PixelStage } from './PixelStage';
+import { LangAuto } from './LangAuto';
 import { Loader } from './Loader';
 import { KosmosFx } from './KosmosFx';
 
@@ -172,6 +173,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
   const [origin, chaos, links, identity, expansion] = c.scenes;
   return (
     <div id="top" className={`ks ${kosmosSans.variable} ${kosmosMono.variable}`}>
+      <LangAuto />
       <Loader />
       <KosmosHeader c={c} skip />
       <KosmosFx />

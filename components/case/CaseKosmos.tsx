@@ -10,6 +10,7 @@ import type { CaseText } from '@/content/case-studies';
 import { caseText } from '@/content/case-studies';
 import { KOSMOS_HOME } from '@/content/home-kosmos';
 import { kosmosSans, kosmosMono } from '@/components/home/kosmos/fonts';
+import { LangAuto } from '@/components/home/kosmos/LangAuto';
 import { KosmosFx } from '@/components/home/kosmos/KosmosFx';
 import { Band, Chars, KosmosFooter, KosmosHeader, Square } from '@/components/home/kosmos/HomeKosmos';
 import { SUCCESS, projectName } from './CaseStudy';
@@ -73,6 +74,7 @@ export function CaseKosmos({ project, text, locale }: { project: ProjectCase; te
   return (
     <div id="top" className={`ks kc ${kosmosSans.variable} ${kosmosMono.variable}`}>
       <KosmosHeader c={c} home={home} alt={pathFor(locale === 'es' ? 'en' : 'es', ['project', project.slug])} />
+      <LangAuto />
       <KosmosFx />
 
       <main>

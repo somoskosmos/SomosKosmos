@@ -125,7 +125,9 @@ lo de acá. La paleta y las tipografías de "Modo diseño" siguen valiendo para 
 - Proyectos en blanco y negro que toman color al pasar el mouse (en pantallas táctiles, al llegar al centro).
 - Copy: no mencionar "hecha en código", IA, ni que las webs se preparan para Google o las IAs; hablar del resultado.
   No sugerir que en temporada estamos ocupados. No inventar clientes, cifras ni precios: precios en `content/plans.ts`.
-- Idioma: no redirigir solo por zona horaria ni por navegador (Google pide evitarlo). El idioma lo resuelven los
-  `hreflang` de `lib/urls.ts` (`es`, `en` y `x-default` en inglés) y el botón ES/EN.
+- Idioma (decisión de Fede y Coti, dic 2026): home y casos eligen idioma solos (`LangAuto.tsx`): español para quien está en
+  un país de habla hispana según su zona horaria, inglés para el resto. No sacar las tres excepciones: la elección manual
+  con el botón ES/EN, quien llega desde un buscador (ve la página que abrió) y los robots de Google (si se los redirige,
+  la home en español sale del índice). Cada idioma mantiene su URL y sus `hreflang` (`lib/urls.ts`).
 - No cambiar el header/footer compartidos para la home: la home tiene los suyos.
 - Ramas que no son `main` no se publican: todo cambio va en un PR y lo revisa un founder.
