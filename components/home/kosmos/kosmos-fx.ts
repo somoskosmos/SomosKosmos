@@ -2,8 +2,8 @@
 // Todo es decorativo: el texto ya está completo en el HTML y se lee sin JS y con movimiento reducido.
 // Los píxeles siempre son cuadrados (fillRect).
 import {
-  buildScenes, drawFrame, flicker, makeBackdrop, orbitPlace, rng, FOCAL, NET_STYLES, STATE_COUNT, TRANS_STYLES, WORD_STYLES,
-  type Avoid, type Backdrop, type Camera, type NetStyle, type Rect, type TransStyle, type Scenes, type WordStyle,
+  buildScenes, drawFrame, flicker, makeBackdrop, orbitPlace, rng, CLOSE_STYLES, FOCAL, NET_STYLES, STATE_COUNT, TRANS_STYLES, WORD_STYLES,
+  type Avoid, type Backdrop, type Camera, type CloseStyle, type NetStyle, type Rect, type TransStyle, type Scenes, type WordStyle,
 } from './pixel-engine';
 
 type Cleanup = () => void;
@@ -26,6 +26,13 @@ function netStyle(): NetStyle {
   let q: string | null = null;
   try { q = new URLSearchParams(window.location.search).get('n'); } catch { /* sin dirección */ }
   return NET_STYLES.includes(q as NetStyle) ? (q as NetStyle) : 'puentes';
+}
+
+/** Variante del cierre en escritorio: ?c=gigante|estela|equipo|ventana para comparar. */
+function closeStyle(): CloseStyle {
+  let q: string | null = null;
+  try { q = new URLSearchParams(window.location.search).get('c'); } catch { /* sin dirección */ }
+  return CLOSE_STYLES.includes(q as CloseStyle) ? (q as CloseStyle) : 'ventana';
 }
 
 /** Transición entre escenas (elegida por Coti: cada escena se dispersa en caos y se rearma en la siguiente); ?t= para comparar. */
@@ -176,7 +183,7 @@ export function initStage(story: HTMLElement): Cleanup {
     // la red se abre donde está su texto
     const t2 = story.querySelector<HTMLElement>('.ks-t[data-layer="2"]');
     const quiet = t2 ? [{ x: t2.offsetLeft - 40, y: t2.offsetTop - 40, w: t2.offsetWidth + 80, h: t2.offsetHeight + 80 }] : [];
-    scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title, frames, wordTwoLines, quiet, net: netStyle() });
+    scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title, frames, wordTwoLines, quiet, net: netStyle(), close: closeStyle() });
     if (title) collabPaths(title, frames, vw, vh, small);
     measure();
     // el texto de KOSMOS va centrado justo debajo de la palabra

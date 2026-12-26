@@ -16,6 +16,8 @@ export interface Layout {
   small: boolean;
   /** caja del título del inicio: lo rodea un marco de selección de vector */
   title?: Rect;
+  /** variante del cierre en escritorio */
+  close?: CloseStyle;
   /** cómo se dibuja la escena 03 */
   net?: NetStyle;
   /** zonas donde la red de la escena 03 se vuelve rala (donde va su texto), en px */
@@ -317,7 +319,7 @@ function piecesCells(zn: Zone, small: boolean): Pt[] {
 }
 
 // Marcas de las piezas del cierre (van en z, que en las transiciones planas no se usa como profundidad)
-const CUR = 1, BTN = 2, BAR = 3, CARD = 4;
+const CUR = 1, BTN = 2, BAR = 3, CARD = 4, GHOST = 5;
 
 // Cursor de píxel (flecha clásica): X borde, o relleno.
 const CURSOR = [
@@ -328,7 +330,8 @@ const CURSOR = [
 
 /** Cierre en escritorio: el cursor hace clic en un botón grande y alrededor se ve que la web trabaja —
  *  consultas que llegan (tarjetas arriba) y un gráfico de barras que sube (abajo). */
-function closingCells(zn: Zone): { pts: Pt[]; tip: { c: number; r: number; k: number } } {
+function closingCells(zn: Zone, style: CloseStyle = 'botones'): { pts: Pt[]; tip: { c: number; r: number; k: number } } {
+  if (style !== 'botones') return closingAlt(zn, style);
   const sub = (x: number, y: number, w: number, h: number): Zone => ({
     c0: zn.c0 + Math.round(x * zn.fc), r0: zn.r0 + Math.round(y * zn.fr), fc: Math.round(w * zn.fc), fr: Math.round(h * zn.fr),
   });
@@ -373,6 +376,70 @@ function closingCells(zn: Zone): { pts: Pt[]; tip: { c: number; r: number; k: nu
   }
   for (let c = ch.c0 - 2; c < ch.c0 + ch.fc + 2; c++) pts.push({ c, r: ch.r0 + ch.fr + 1, a: 0.5, z: BAR });
   return { pts, tip: t };
+}
+
+/** Variantes del cierre en escritorio (para elegir). */
+export type CloseStyle = 'botones' | 'gigante' | 'estela' | 'equipo' | 'ventana';
+export const CLOSE_STYLES: CloseStyle[] = ['botones', 'gigante', 'estela', 'equipo', 'ventana'];
+
+function closingAlt(zn: Zone, style: CloseStyle): { pts: Pt[]; tip: { c: number; r: number; k: number } } {
+  const sub = (x: number, y: number, w: number, h: number): Zone => ({
+    c0: zn.c0 + Math.round(x * zn.fc), r0: zn.r0 + Math.round(y * zn.fr), fc: Math.round(w * zn.fc), fr: Math.round(h * zn.fr),
+  });
+  if (style === 'gigante') {
+    // el cursor ocupa toda la mitad derecha y sale al corte abajo
+    return cursorCells(sub(0.06, 0.02, 1.0, 1.32));
+  }
+  if (style === 'estela') {
+    // el cursor deja una estela de copias que se desvanecen: se siente el movimiento hacia el clic
+    const main = cursorCells(sub(0.3, 0.14, 0.62, 0.86));
+    const pts: Pt[] = [];
+    const step = Math.round(main.tip.k * 3.2);
+    [3, 2, 1].forEach((i) => {
+      for (const q of main.pts) pts.push({ c: q.c + i * step, r: q.r + i * step, a: q.a * (0.42 - i * 0.11), z: GHOST });
+    });
+    pts.push(...main.pts);
+    return { pts, tip: main.tip };
+  }
+  if (style === 'equipo') {
+    // el cursor grande y otros más chicos que llegan al mismo lugar (el equipo trabajando junto, como en el inicio)
+    const main = cursorCells(sub(0.24, 0.16, 0.56, 0.8));
+    const pts: Pt[] = [...main.pts];
+    const t = main.tip;
+    const small: [number, number, number][] = [[0.0, 0.02, 0.16], [0.74, 0.0, 0.2], [0.78, 0.62, 0.18], [0.02, 0.66, 0.14]];
+    small.forEach(([x, y, s], i) => {
+      const cz = cursorCells(sub(x, y, s, s * 1.9));
+      for (const q of cz.pts) pts.push({ ...q, a: q.a * 0.55, z: GHOST + 10 * (i + 1) });
+      // línea punteada desde cada cursor chico hasta la punta del grande
+      const n = Math.max(Math.abs(cz.tip.c - t.c), Math.abs(cz.tip.r - t.r));
+      for (let j = 4; j < n - 3; j += 3) pts.push({ c: Math.round(cz.tip.c + ((t.c - cz.tip.c) * j) / n), r: Math.round(cz.tip.r + ((t.r - cz.tip.r) * j) / n), a: 0.3, z: GHOST });
+    });
+    return { pts, tip: t };
+  }
+  // ventana: una web grande que sale al corte a la derecha y abajo; el cursor hace clic en su botón principal
+  const main = cursorCells(sub(0.36, 0.36, 0.42, 0.64));
+  const own = new Set(main.pts.map((q) => `${q.c},${q.r}`));
+  const free = (c: number, r: number) => !own.has(`${c},${r}`) && !own.has(`${c + 1},${r}`) && !own.has(`${c - 1},${r}`) && !own.has(`${c},${r + 1}`) && !own.has(`${c},${r - 1}`);
+  const pts: Pt[] = [];
+  const W = sub(0.16, 0.06, 1.1, 1.1);
+  const x1 = W.c0 + W.fc, y1 = W.r0 + W.fr;
+  const put = (c: number, r: number, a: number) => { if (free(c, r)) pts.push({ c, r, a, z: BTN }); };
+  for (let c = W.c0; c <= x1; c++) { put(c, W.r0, 0.9); put(c, W.r0 + 1, 0.9); put(c, W.r0 + 8, 0.5); }
+  for (let r = W.r0; r <= y1; r++) { put(W.c0, r, 0.9); put(W.c0 + 1, r, 0.9); }
+  for (let i = 0; i < 3; i++) for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) put(W.c0 + 4 + i * 4 + dx, W.r0 + 4 + dy, 0.7);
+  // titular y líneas de texto
+  for (let r = W.r0 + 16; r < W.r0 + 22; r++) for (let c = W.c0 + 8; c < W.c0 + Math.round(W.fc * 0.42); c++) if ((c + r) % 2 === 0 || r < W.r0 + 18) put(c, r, 0.75);
+  for (const [dr, wf] of [[27, 0.36], [30, 0.3]] as const) for (let c = W.c0 + 8; c < W.c0 + Math.round(W.fc * wf); c++) put(c, W.r0 + dr, 0.4);
+  // botón principal bajo la punta del cursor
+  const t = main.tip;
+  const bx0 = W.c0 + 8, by0 = t.r - 5, bx1 = t.c + 6, by1 = t.r + 5;
+  for (let r = by0; r <= by1; r++) for (let c = bx0; c <= bx1; c++) {
+    const edge = r - by0 < 2 || by1 - r < 2 || c - bx0 < 2 || bx1 - c < 2;
+    if (edge) put(c, r, 0.95); else if ((c + r) % 2 === 0) put(c, r, 0.25);
+  }
+  // imagen a la derecha (sale al corte)
+  for (let r = W.r0 + 14; r < y1; r++) for (let c = W.c0 + Math.round(W.fc * 0.55); c < x1; c++) if ((c + r) % 3 === 0) put(c, r, 0.28);
+  return { pts: [...pts, ...main.pts], tip: t };
 }
 
 /** Cierre: un cursor gigante de píxeles, listo para hacer clic. Devuelve también la punta. */
@@ -599,7 +666,7 @@ export function buildScenes(layout: Layout): Scenes {
 
   // 05: la marca en cada pieza · cierre: halo
   const L4 = piecesCells(fSys, small);
-  const cur = small ? cursorCells(fClose) : closingCells(fClose);
+  const cur = small ? cursorCells(fClose) : closingCells(fClose, layout.close ?? 'botones');
 
   return { cols, rows, cell, vw, vh, layers: [L0, L1, L2, L3, L4, cur.pts].map((p) => toLayer(p, rand)), wordBox, tip: cur.tip };
 }
@@ -701,6 +768,7 @@ export function drawFrame(
       } else if (k === 5) {
         const tag = L.z[i]! % 10, idx = Math.floor(L.z[i]! / 10);
         if (tag === CUR || L.z[i] === 0) { c -= click * sc.tip.k * 0.6; r -= click * sc.tip.k * 0.6; }
+        else if (tag === GHOST && idx > 0) { const d = Math.sin(T * 0.0012 + idx * 1.7) * 1.5; c += d; r += d; }
         else if (tag === BTN) a = Math.min(1, a * (1 + click * 0.8));
         else if (tag === BAR) a *= 0.75 + 0.35 * Math.max(0, Math.sin(T * 0.0025 - idx * 0.6));
         else if (tag === CARD) a *= 0.55 + 0.45 * Math.max(0, Math.sin(T * 0.0016 - idx * 1.3));
