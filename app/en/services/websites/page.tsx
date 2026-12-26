@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     languages: hreflangFor(PATH, true),
   },
   openGraph: {
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Somos Kosmos' }],
     title: 'Website design for small businesses — Somos Kosmos',
     description:
       `Hand-coded sites, no templates. Custom UX/UI, baseline SEO, forms, CMS and QA. ${
@@ -66,6 +67,14 @@ const FAQ = [
   {
     q: 'Who handles changes after launch?',
     a: 'If you want to manage the site on your own, we build it with a CMS so you can edit text and images. We also offer monthly maintenance; we work out the terms for each project.',
+  },
+  {
+    q: 'Can the website be in several languages?',
+    a: 'Yes. Each extra language adds 25% to the price of the website.',
+  },
+  {
+    q: 'What happens after launch?',
+    a: 'You can add the monthly plan: we keep your content, your Google profile and your website up to date, with a report every month.',
   },
 ];
 

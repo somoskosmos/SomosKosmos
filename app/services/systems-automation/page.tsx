@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     languages: hreflangFor(PATH, true),
   },
   openGraph: {
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Somos Kosmos' }],
     title: 'Automatización de WhatsApp y procesos — Somos Kosmos',
     description:
       'Tu negocio funcionando solo. Bots de WhatsApp, flujos en n8n, integraciones y seguimiento automático de ventas.',

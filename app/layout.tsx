@@ -1,20 +1,28 @@
 import type { Metadata, Viewport } from 'next';
-import { Syne, Space_Grotesk } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { JsonLd } from '@/components/JsonLd';
 import { SITE } from '@/lib/site';
 import { organizationSchema, professionalServiceSchema, websiteSchema } from '@/lib/schema';
 
-const syne = Syne({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
+// Syne y Space Grotesk, guardadas en el repo (OFL: fonts/OFL.txt). Antes se bajaban de Google Fonts en cada build y, si
+// Google respondía distinto, el build (y el deploy) se cortaba. Un archivo variable, con los mismos pesos de siempre.
+const syne = localFont({
+  src: [
+    { path: './fonts/syne-latin-wght-normal.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/syne-latin-wght-normal.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/syne-latin-wght-normal.woff2', weight: '800', style: 'normal' },
+  ],
   variable: '--font-display',
   display: 'swap',
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
+const spaceGrotesk = localFont({
+  src: [
+    { path: './fonts/space-grotesk-latin-wght-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/space-grotesk-latin-wght-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/space-grotesk-latin-wght-normal.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-body',
   display: 'swap',
 });
@@ -27,11 +35,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: 'Diseño web y SEO para pymes — Somos Kosmos',
+    default: 'Estudio de branding, diseño web y SEO — Somos Kosmos',
     template: '%s — Somos Kosmos',
   },
   description:
-    'Hacemos webs que traen clientes: diseño web en código, SEO técnico y GEO para aparecer en Google y en las IAs. Branding, redes y automatizaciones como extras.',
+    'Somos Kosmos, estudio independiente de branding, diseño web y SEO. Convertimos ideas sueltas en marcas y webs que trabajan para tu negocio.',
   applicationName: 'Somos Kosmos',
   authors: [{ name: 'Somos Kosmos' }],
   creator: 'Somos Kosmos',
@@ -39,9 +47,10 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/branding/favicon.ico', sizes: 'any' },
-      { url: '/branding/favicon.png', type: 'image/png' },
+      { url: '/branding/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/branding/icon-512.png', type: 'image/png', sizes: '512x512' },
     ],
-    apple: '/branding/favicon.png',
+    apple: { url: '/branding/favicon.png', sizes: '180x180' },
   },
   manifest: '/manifest.json',
   openGraph: {
@@ -54,7 +63,7 @@ export const metadata: Metadata = {
         url: SITE.ogImage,
         width: 1200,
         height: 630,
-        alt: 'Somos Kosmos — Diseño web y SEO para pymes.',
+        alt: 'Logo de Somos Kosmos: la palabra kosmos dibujada en píxeles.',
       },
     ],
   },

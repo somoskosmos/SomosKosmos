@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     languages: hreflangFor(PATH, true),
   },
   openGraph: {
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Somos Kosmos' }],
     title: 'Brand identity design — Somos Kosmos',
     description:
       'A brand identity so people recognize and trust you. Logo, typography, color and the full system.',

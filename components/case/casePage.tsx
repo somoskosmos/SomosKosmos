@@ -6,10 +6,12 @@ import { absoluteUrl, pathFor, hreflangFor } from '@/lib/urls';
 import { SITE, type Locale } from '@/lib/site';
 import { projects, getProject } from '@/content/projects';
 import { caseText } from '@/content/case-studies';
-import { CaseStudy, projectName } from './CaseStudy';
+import { projectName } from './CaseStudy';
+import { CaseKosmos } from './CaseKosmos';
 
 // Páginas de caso en ES (/project/<slug>/, URLs existentes) y EN (/en/project/<slug>/, nuevas en la v5.1).
 // Misma plantilla y mismos datos; el EN usa los textos en inglés del sitio anterior.
+// Diseño: CaseKosmos (lenguaje de la home nueva, dic 2026). La plantilla anterior (CaseStudy) se conserva.
 
 const L = {
   es: { title: (n: string) => `${n}: caso de estudio`, home: 'Somos Kosmos', wall: 'Casos de éxito' },
@@ -37,7 +39,7 @@ export function caseMetadata(slug: string, locale: Locale): Metadata {
       url: absoluteUrl(canonical),
       locale: SITE.ogLocale[locale],
       type: 'article',
-      images: project.image ? [{ url: project.image, alt: name }] : [{ url: SITE.ogImage }],
+      images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Somos Kosmos' }],
     },
   };
 }
@@ -65,7 +67,7 @@ export function CasePage({ slug, locale }: { slug: string; locale: Locale }) {
           image: project.image,
         })}
       />
-      <CaseStudy project={project} text={text} locale={locale} />
+      <CaseKosmos project={project} text={text} locale={locale} />
     </>
   );
 }

@@ -2,7 +2,7 @@ import { SITE, type Locale } from '@/lib/site';
 import { pathFor } from '@/lib/urls';
 
 // CTA de las páginas internas, igual que la home (Fede, 01/12/2026):
-// principal = "Iniciar un proyecto" → /brief/ (no hay /en/brief/: pathFor manda EN a /brief/),
+// principal = "Iniciar un proyecto" → /brief/ o /en/brief/,
 // secundario = llamada de 20 min en Calendly, y el email debajo.
 // data-event es el nombre del evento de medición (brief_click / calendly_click / email_click), ver seo/medicion.md.
 export const CTA_LABELS = {

@@ -84,3 +84,50 @@ texto o un título):
 - **lighthouse**: SEO ≥ 95 bloquea; accesibilidad y performance avisan (`lighthouserc.json`).
 
 `main` exige que pasen los dos checks y, si el PR toca algo de `.github/CODEOWNERS`, la aprobación de Fede.
+
+## Stack y comandos (home nueva)
+- `npm install` · `npm run dev` · `npm run build` (genera `out/`; `postbuild` pone `lang="en"` en `out/en/**`).
+- Verificación antes de publicar: `bash scripts/verify.sh` (tiene que dar `VERIFY: PASS`).
+- Todas las fuentes están en el repo (`next/font/local`): el build no depende de Google Fonts.
+- Build-id: `NEXT_PUBLIC_BUILD_ID` (commit corto, `next.config.mjs`), visible en el pie de la home.
+
+## Mapa del código
+| Qué | Dónde |
+|---|---|
+| Home ES / EN | `app/page.tsx`, `app/en/page.tsx` → `components/home/kosmos/HomeKosmos.tsx` |
+| Textos de la home | `content/home-kosmos.ts` (casos y "nosotros" reutilizan `content/home.ts`) |
+| Sistema de píxeles | `components/home/kosmos/pixel-engine.ts` (grilla ASCII + escenas) + `PixelStage.tsx` (canvas y scroll) |
+| Logo en módulos | `components/home/kosmos/logo.ts` (lo usan header, loader y la escena 04; en celular la 04 va en dos líneas: kos / mos.) |
+| Efectos chicos | `components/home/kosmos/KosmosFx.tsx` (header sobre lo oscuro, relleno de títulos, texto barajado) |
+| Estilos de la home | `components/home/kosmos/kosmos.css` (todo bajo `.ks`) |
+| Home anterior (v5.1) | `components/home/HomeV4.tsx` + `content/home.ts` (sin uso en la home, se conserva) |
+| Resto de páginas | `app/` (ES en la raíz, EN en `app/en/`), header/footer compartidos en `components/` |
+| Casos | `content/projects.ts` → `app/project/[slug]` |
+| Datos del negocio | `lib/site.ts` · precios en `content/plans.ts` |
+| Plan SEO | `seo/` |
+
+## Reglas de la home nueva
+
+La home (y los casos que usan su estilo) tiene paleta y tipografías propias, pedidas por Coti: para esas páginas vale
+lo de acá. La paleta y las tipografías de "Modo diseño" siguen valiendo para el resto del sitio.
+
+- Todo el texto va en el HTML (server components). Las animaciones son decorativas y el contenido se lee sin JS
+  y con `prefers-reduced-motion`.
+- Home: los píxeles son SIEMPRE cuadrados (`fillRect`); nunca círculos, arcos ni sprites redondos. Sin imaginería espacial.
+- Home: lenguaje editorial (dic 2026, pedido de Coti): fondo claro #f7f7f7, escala contenida, todo en minúscula
+  normal (nada de mayúsculas forzadas); la historia vive en una grilla oscura de celdas chicas (10 px, 8 px en mobile)
+  con caracteres que titilan y ventanas negras con el texto. Las ilustraciones se mueven sutilmente y las ventanas
+  aparecen y se van suave. Acento `--ks-accent` definido y sin usar hasta que Coti decida.
+- Home: Google Sans Flex (todo el texto) + DM Mono (solo los caracteres de la grilla), autoalojadas en
+  `components/home/kosmos/fonts/` (OFL), `display: swap`.
+- Home: loader de entrada (`Loader.tsx` + `loader-exit.ts`): un píxel se multiplica y arma el logo mientras cargan las fuentes
+  y la ilustración. Tapa pero no saca el texto del HTML, tiene un tope de 4,5 s y sin JS no aparece.
+- Proyectos en blanco y negro que toman color al pasar el mouse (en pantallas táctiles, al llegar al centro).
+- Copy: no mencionar "hecha en código", IA, ni que las webs se preparan para Google o las IAs; hablar del resultado.
+  No sugerir que en temporada estamos ocupados. No inventar clientes, cifras ni precios: precios en `content/plans.ts`.
+- Idioma (decisión de Fede y Coti, dic 2026): home y casos eligen idioma solos (`LangAuto.tsx`): español para quien está en
+  un país de habla hispana según su zona horaria, inglés para el resto. No sacar las tres excepciones: la elección manual
+  con el botón ES/EN, quien llega desde un buscador (ve la página que abrió) y los robots de Google (si se los redirige,
+  la home en español sale del índice). Cada idioma mantiene su URL y sus `hreflang` (`lib/urls.ts`).
+- No cambiar el header/footer compartidos para la home: la home tiene los suyos.
+- Ramas que no son `main` no se publican: todo cambio va en un PR y lo revisa un founder.

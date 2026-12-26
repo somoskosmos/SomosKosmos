@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     languages: hreflangFor(PATH, true),
   },
   openGraph: {
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'Somos Kosmos' }],
     title: 'Diseño de identidad de marca — Somos Kosmos',
     description:
       'Una identidad de marca para que te reconozcan y confíen en vos. Logo, tipografía, color y sistema completo.',
