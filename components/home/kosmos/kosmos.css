@@ -76,6 +76,8 @@
 .ks-menu[open] .ks-menu-panel a:nth-child(4) { animation-delay: 0.15s; }
 @keyframes ks-menu-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (max-width: 1023px) { .ks-nav { gap: 20px; } }
+/* tablet vertical: el menú deja de ir centrado en la pantalla y se reparte entre el logo y el idioma, para no pisarse */
+@media (min-width: 768px) and (max-width: 899px) { .ks-nav { position: static; transform: none; gap: 14px; } }
 
 /* ——— Botones y links ——— */
 .ks-btn {
