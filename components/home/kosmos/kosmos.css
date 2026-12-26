@@ -309,3 +309,8 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
     rgba(242, 242, 240, 0.04);
 }
 @media (max-width: 767px) { .ks-cur-2 { display: none; } .ks-cur-tag { font-size: 11px; } }
+
+/* grilla de caracteres en cualquier bloque oscuro con data-grid (la dibuja kosmos-fx) */
+[data-grid] { position: relative; overflow: hidden; }
+[data-grid] > * { position: relative; z-index: 1; }
+[data-grid] > .ks-foot-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }

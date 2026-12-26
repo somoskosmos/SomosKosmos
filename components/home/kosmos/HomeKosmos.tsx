@@ -30,7 +30,7 @@ function Words({ text }: { text: string }) {
 }
 
 /** Letra por letra, para el título grande del pie. Las palabras no se cortan. */
-function Chars({ text }: { text: string }) {
+export function Chars({ text }: { text: string }) {
   let n = 0;
   return (
     <>
@@ -49,7 +49,7 @@ function Chars({ text }: { text: string }) {
 }
 
 /** Paso entre secciones: bloques de píxel que van tapando con el color siguiente al bajar. */
-function Band({ from, to }: { from: string; to: string }) {
+export function Band({ from, to }: { from: string; to: string }) {
   return <div className="ks-band" data-from={from} data-to={to} aria-hidden="true" style={{ background: `linear-gradient(${from} 50%, ${to} 50%)` }} />;
 }
 
@@ -83,15 +83,15 @@ function Collab({ roles }: { roles: string[] }) {
   );
 }
 
-function Square() {
+export function Square() {
   return <span className="ks-sq" aria-hidden="true" />;
 }
 
-function KosmosHeader({ c }: { c: KosmosHomeContent }) {
+export function KosmosHeader({ c, home = '#top' }: { c: KosmosHomeContent; home?: string }) {
   const other = c.locale === 'es' ? 'en' : 'es';
   return (
     <header className="ks-hdr">
-      <Link href="#top" aria-label={c.header.homeAria} className="ks-logo">
+      <Link href={home} aria-label={c.header.homeAria} className="ks-logo">
         <span className="ks-logo-mark" aria-hidden="true">
           <i /><i /><i /><i />
         </span>
@@ -111,7 +111,7 @@ function KosmosHeader({ c }: { c: KosmosHomeContent }) {
   );
 }
 
-function Ctas({ locale, start, call, light = false }: { locale: KosmosHomeContent['locale']; start: string; call: string; light?: boolean }) {
+export function Ctas({ locale, start, call, light = false }: { locale: KosmosHomeContent['locale']; start: string; call: string; light?: boolean }) {
   return (
     <div className="ks-ctas">
       <a href={pathFor(locale, ['brief'])} data-cta="brief" data-event="brief_click" className={`ks-btn${light ? ' ks-btn-light' : ''}`}>
@@ -301,38 +301,45 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
       <Band from="#f7f7f7" to="#0e0e0e" />
 
       {/* ——— Contacto + pie (oscuro, con la grilla y la palabra que se arma) ——— */}
-      <footer id={c.ids.contact} className="ks-foot" data-dark="">
-        <canvas className="ks-foot-canvas" aria-hidden="true" />
-        <div className="ks-sec-top">
-          <p className="ks-label" data-reveal=""><Square />{c.footer.nav}</p>
-          <p className="ks-label" data-reveal="">{c.contact.label}</p>
-        </div>
-        <h2 className="ks-foot-big" data-reveal=""><Chars text={c.contact.h2} /></h2>
-        <div className="ks-foot-grid">
-          <div className="ks-foot-col" data-reveal="">
-            <p className="ks-mono-p">{c.contact.text}</p>
-            <Ctas locale={c.locale} start={c.contact.cta} call={c.contact.call} light />
-          </div>
-          <div className="ks-foot-col ks-mono-p" data-reveal="" style={{ '--d': 1 } as React.CSSProperties}>
-            <p>{c.footer.talk}</p>
-            <p>
-              <a href={`mailto:${SITE.email}`} data-cta="email" data-event="email_click">{SITE.email}</a>
-            </p>
-          </div>
-          <nav aria-label={c.locale === 'es' ? 'Enlaces del pie' : 'Footer links'} className="ks-foot-col ks-mono-p ks-foot-nav" data-reveal="" style={{ '--d': 2 } as React.CSSProperties}>
-            <a href={`#${c.ids.services}`}>{c.footer.services}</a>
-            <a href={`#${c.ids.work}`}>{c.footer.work}</a>
-            <Link href={pathFor(c.locale, ['privacidad'])}>{c.footer.privacy}</Link>
-          </nav>
-        </div>
-        <p className="ks-mono-p ks-muted ks-build">
-          © {new Date().getFullYear()} Somos Kosmos · {c.footer.build} <span data-build-id={BUILD}>{BUILD}</span>
-        </p>
-        <a href="#top" className="ks-totop">
-          <span aria-hidden="true">↑</span>
-          <span>{c.footer.top}</span>
-        </a>
-      </footer>
+      <KosmosFooter c={c} />
     </div>
+  );
+}
+
+/** Contacto + pie oscuro (con la grilla de caracteres). En otras páginas, `home` lleva los enlaces a la home. */
+export function KosmosFooter({ c, home = '', top = '#top' }: { c: KosmosHomeContent; home?: string; top?: string }) {
+  return (
+  <footer id={c.ids.contact} className="ks-foot" data-dark="" data-grid="">
+    <canvas className="ks-foot-canvas" aria-hidden="true" />
+    <div className="ks-sec-top">
+      <p className="ks-label" data-reveal=""><Square />{c.footer.nav}</p>
+      <p className="ks-label" data-reveal="">{c.contact.label}</p>
+    </div>
+    <h2 className="ks-foot-big" data-reveal=""><Chars text={c.contact.h2} /></h2>
+    <div className="ks-foot-grid">
+      <div className="ks-foot-col" data-reveal="">
+        <p className="ks-mono-p">{c.contact.text}</p>
+        <Ctas locale={c.locale} start={c.contact.cta} call={c.contact.call} light />
+      </div>
+      <div className="ks-foot-col ks-mono-p" data-reveal="" style={{ '--d': 1 } as React.CSSProperties}>
+        <p>{c.footer.talk}</p>
+        <p>
+          <a href={`mailto:${SITE.email}`} data-cta="email" data-event="email_click">{SITE.email}</a>
+        </p>
+      </div>
+      <nav aria-label={c.locale === 'es' ? 'Enlaces del pie' : 'Footer links'} className="ks-foot-col ks-mono-p ks-foot-nav" data-reveal="" style={{ '--d': 2 } as React.CSSProperties}>
+        <a href={`${home}#${c.ids.services}`}>{c.footer.services}</a>
+        <a href={`${home}#${c.ids.work}`}>{c.footer.work}</a>
+        <Link href={pathFor(c.locale, ['privacidad'])}>{c.footer.privacy}</Link>
+      </nav>
+    </div>
+    <p className="ks-mono-p ks-muted ks-build">
+      © {new Date().getFullYear()} Somos Kosmos · {c.footer.build} <span data-build-id={BUILD}>{BUILD}</span>
+    </p>
+    <a href={top} className="ks-totop">
+      <span aria-hidden="true">↑</span>
+      <span>{c.footer.top}</span>
+    </a>
+  </footer>
   );
 }

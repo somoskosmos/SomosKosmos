@@ -682,9 +682,9 @@ export function initPageFx(root: HTMLElement): Cleanup {
 export function initHome(root: HTMLElement): Cleanup {
   const offs: Cleanup[] = [initPageFx(root), initBands(root)];
   const story = root.querySelector<HTMLElement>('.ks-story');
-  const foot = root.querySelector<HTMLElement>('.ks-foot');
   if (story) offs.push(initStage(story));
   offs.push(initCursor(root));
-  if (foot) offs.push(initFootGrid(foot));
+  // grilla de caracteres en todo bloque oscuro que la pida (pie, hero y resultado de los casos)
+  root.querySelectorAll<HTMLElement>('[data-grid]').forEach((el) => offs.push(initFootGrid(el)));
   return () => offs.forEach((f) => f());
 }
