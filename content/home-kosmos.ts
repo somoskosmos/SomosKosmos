@@ -66,7 +66,7 @@ const ES: KosmosHomeContent = {
     switchLang: 'EN',
     switchAria: 'EN, English version',
     homeAria: 'Somos Kosmos, inicio',
-    nav: { services: 'Servicios', work: 'Casos', about: 'Nosotros', contact: 'Contacto' },
+    nav: { services: 'Servicios', work: 'Proyectos', about: 'Nosotros', contact: 'Contacto' },
     menu: 'Menú',
     navAria: 'Navegación principal',
   },
@@ -155,7 +155,7 @@ const ES: KosmosHomeContent = {
     ],
   },
   work: {
-    label: 'Casos',
+    label: 'Proyectos',
     h2: 'Proyectos',
     items: [...HOME.es.cases.featured, ...HOME.es.cases.more],
     all: 'Ver todos los proyectos',
@@ -190,7 +190,7 @@ const EN: KosmosHomeContent = {
     switchLang: 'ES',
     switchAria: 'ES, versión en español',
     homeAria: 'Somos Kosmos, home',
-    nav: { services: 'Services', work: 'Work', about: 'About', contact: 'Contact' },
+    nav: { services: 'Services', work: 'Projects', about: 'About', contact: 'Contact' },
     menu: 'Menu',
     navAria: 'Main navigation',
   },
@@ -279,7 +279,7 @@ const EN: KosmosHomeContent = {
     ],
   },
   work: {
-    label: 'Work',
+    label: 'Projects',
     h2: 'Projects',
     items: [...HOME.en.cases.featured, ...HOME.en.cases.more],
     all: 'See all projects',
@@ -294,7 +294,7 @@ const EN: KosmosHomeContent = {
     call: 'Book a 20-min call',
     emailPrefix: 'Or email us at',
   },
-  footer: { nav: 'Navigate', talk: "Let's talk", top: 'Back to top', services: 'Services', work: 'Work', privacy: 'Privacy', build: 'build' },
+  footer: { nav: 'Navigate', talk: "Let's talk", top: 'Back to top', services: 'Services', work: 'Projects', privacy: 'Privacy', build: 'build' },
   ids: { story: 'story', services: 'services', plans: 'plans', work: 'work', about: 'about', contact: 'contact' },
 };
 
