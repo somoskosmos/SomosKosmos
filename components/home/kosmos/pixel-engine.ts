@@ -4,7 +4,7 @@
 // así las capas se acercan, crecen y pasan de largo. Los píxeles son siempre cuadrados (fillRect); nunca arc(), ellipse()
 // ni sprites redondos.
 
-import { rects as LOGO, W as LOGO_W, H as LOGO_H } from './logo';
+import { rects, rects2, W, W2, H, H2 } from './logo';
 
 export interface Rect { x: number; y: number; w: number; h: number }
 
@@ -179,16 +179,18 @@ function toLayer(pts: Pt[], rand: () => number): PixelLayer {
 }
 
 /**
- * El logo (el mismo del header: minúscula y píxel final), centrado en su zona y siempre en una sola línea.
- * Cada módulo es un bloque de n × n puntos; el tamaño va en px y no en celdas para que en celular llene el ancho.
+ * El logo (el mismo del header: minúscula y píxel final), centrado en su zona. En celular va en dos líneas
+ * (kos / mos.) y a la izquierda, como su texto. Cada módulo es un bloque de n × n puntos; el tamaño va en px y no en
+ * celdas para que en celular llene el ancho.
  */
 function logoCells(f: Rect, cell: number, small: boolean): { pts: Pt[]; box: Rect } {
+  const [LOGO, LOGO_W, LOGO_H] = small ? [rects2, W2, H2] : [rects, W, H];
   const fit = Math.min(f.w / LOGO_W, f.h / LOGO_H);
-  const n = small ? 2 : Math.max(2, Math.round(fit / 9));
+  const n = small ? 3 : Math.max(2, Math.round(fit / 9));
   const step = Math.max(1, Math.floor((fit / n) * 2) / 2); // medios px: bordes nítidos en pantallas retina
   const mod = step * n;
   const w = LOGO_W * mod, h = LOGO_H * mod;
-  const x0 = Math.round(f.x + (f.w - w) / 2), y0 = Math.round(f.y + (f.h - h) / 2);
+  const x0 = Math.round(small ? f.x : f.x + (f.w - w) / 2), y0 = Math.round(f.y + (f.h - h) / 2);
   const pts: Pt[] = [];
   for (const [mx, my, s] of LOGO) {
     for (let j = 0; j < s * n; j++) for (let i = 0; i < s * n; i++) {
@@ -468,7 +470,7 @@ export function buildScenes(layout: Layout): Scenes {
   // 02: caos en volumen (los píxeles más cerca se ven más grandes y se mueven más)
   const L1: Pt[] = [];
   const nChaos = small ? 520 : 1500;
-  const clusters = Array.from({ length: small ? 4 : 7 }, () => ({
+  const clusters = Array.from({ length: small ? 3 : 7 }, () => ({
     c: fChaos.c0 + fChaos.fc * (0.08 + rand() * 0.84), r: fChaos.r0 + fChaos.fr * (0.1 + rand() * 0.8),
     w: fChaos.fc * (0.1 + rand() * 0.16), h: fChaos.fr * (0.1 + rand() * 0.18),
   }));

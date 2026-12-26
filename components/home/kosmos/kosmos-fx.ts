@@ -119,11 +119,11 @@ export function initStage(story: HTMLElement): Cleanup {
       for (let k = 1; k <= 5; k++) {
         const el = story.querySelector<HTMLElement>(`.ks-t[data-layer="${k}"]:not(.ks-collab)`);
         const h = el ? el.offsetHeight : 160;
-        const ih = Math.max(110, Math.min(avail - gap - h, vw * (k === 3 ? 0.3 : 1.05)));
+        const ih = Math.max(110, Math.min(avail - gap - h, vw * (k === 3 ? 0.64 : 1.05)));
         const y0 = hdr + 12 + Math.max(0, (avail - (ih + gap + h)) / 2);
         if (el) { el.style.setProperty('--mt', `${Math.round(y0 + ih + gap)}px`); el.style.setProperty('--mb', 'auto'); }
         const bleed = k === 1 || k === 2;
-        zones.push(bleed ? { x: -vw * 0.04, y: y0, w: vw * 1.08, h: ih } : { x: 2 * u, y: y0, w: vw - 4 * u, h: ih }); // el logo entra en una línea
+        zones.push(bleed ? { x: -vw * 0.04, y: y0, w: vw * 1.08, h: ih } : { x: 2 * u, y: y0, w: vw - 4 * u, h: ih });
       }
       return zones as [Rect, Rect, Rect, Rect, Rect];
     }

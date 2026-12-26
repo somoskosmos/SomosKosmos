@@ -35,5 +35,5 @@ Pendiente:
   bloques. Dura unos 2,3 s como mínimo; tope 4,5 s. Una vez por visita (y al recargar); no sale al entrar directo a una sección.
 - El texto sigue en el HTML. Sin JS no aparece; con movimiento reducido, logo quieto y se va apenas carga.
 - Fuentes de `optional` a `swap`: antes, con conexión lenta, quedaba la fuente del sistema toda la visita.
-- Escena 04 (pedido de Coti): los píxeles forman el logo (minúscula y píxel final) en vez de KOSMOS en mayúscula. Una sola
-  línea también en celular. Se fueron las variantes `?k=` de la palabra.
+- Escena 04 (pedido de Coti): los píxeles forman el logo (minúscula y píxel final) en vez de KOSMOS en mayúscula. En
+  celular va en dos líneas (kos / mos.), más grande. Se fueron las variantes `?k=` de la palabra.
