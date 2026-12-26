@@ -1,7 +1,7 @@
 // Animaciones de la home, en funciones sueltas (sin React) para poder usarlas también en vistas previas.
 // Todo es decorativo: el texto ya está completo en el HTML y se lee sin JS y con movimiento reducido.
 // Los píxeles siempre son cuadrados (fillRect).
-import { INK_LIFE, inkColorAt, inkHue, inkPts, inkSample } from './ink';
+import { INK_LIFE, accessibleRGB, cssLum, inkColorAt, inkHue, inkPts, inkSample } from './ink';
 import {
   buildScenes, drawFrame, flicker, makeBackdrop, orbitPlace, rng, CLOSE_STYLES, FOCAL, NET_STYLES, STATE_COUNT, TRANS_STYLES, WORD_STYLES,
   type Avoid, type Backdrop, type Camera, type CloseStyle, type NetStyle, type Rect, type TransStyle, type Scenes, type WordStyle,
@@ -762,6 +762,11 @@ const INK_SEL = [
   '.ks-btn', '.ks-tlink', '.ks-skip', '.ks-totop', '.ks-foot-nav a', '.ks-foot-col a',
   '.ks-story .ks-kicker', '.ks-story .ks-lead', '.ks-story .ks-body', '.ks-story .ks-statement',
   '.kc-hero h1', '.kc-hero p',
+  // fuera de la intro: secciones claras, casos y pie
+  '.ks-label', '.ks-svc-num', '.ks-svc-name', '.ks-svc-meta > span', '.ks-case-name', '.ks-case-meta',
+  '.ks-fill .w', '.ks-steps li > span', '.ks-mono-p', '.ks-marquee-track', '.ks-foot-big', '.ks-foot-col > p',
+  '.kc-lead', '.kc-big', '.kc-body p', '.kc-block-body p', '.kc-items li', '.kc-meta', '.kc-tag', '.kc-result-text',
+  '.kc-next-lead', '.kc-next-name', '.kc-visit', '.kc-nav a',
 ].join(',');
 export function initInk(root: HTMLElement): Cleanup {
   if (reducedNow() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {};
@@ -769,6 +774,16 @@ export function initInk(root: HTMLElement): Cleanup {
   if (!els.length) return () => {};
   const pts = inkPts;
   const isFill = (el: HTMLElement) => el.matches('.ks-btn, .ks-totop');
+  // contra qué tiene que contrastar la estela: el fondo real detrás de las letras, o el texto del botón
+  const refs = new Map<HTMLElement, number>();
+  const refOf = (el: HTMLElement): number => {
+    if (isFill(el)) return cssLum(getComputedStyle(el).color) ?? 0;
+    for (let n: HTMLElement | null = el; n; n = n.parentElement) {
+      const l = cssLum(getComputedStyle(n).backgroundColor);
+      if (l !== null) return l;
+    }
+    return cssLum(getComputedStyle(document.body).backgroundColor) ?? 0.93;
+  };
   const visible = new Set<HTMLElement>();
   const painted = new Set<HTMLElement>();
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -780,6 +795,7 @@ export function initInk(root: HTMLElement): Cleanup {
   const clear = (el: HTMLElement) => {
     if (!painted.has(el)) return;
     painted.delete(el);
+    refs.delete(el);
     el.classList.remove('ks-ink', 'ks-ink-fill');
     el.style.removeProperty('background-image');
   };
@@ -802,12 +818,14 @@ export function initInk(root: HTMLElement): Cleanup {
       const r = el.getBoundingClientRect();
       const near = sample.some((p) => p.x > r.left - 140 && p.x < r.right + 140 && p.y > r.top - 140 && p.y < r.bottom + 140);
       if (!near) { jobs.push([el, null]); return; }
+      let ref = refs.get(el);
+      if (ref === undefined) { ref = refOf(el); refs.set(el, ref); }
       const g = sample.map((p) => {
         const k = 1 - (now - p.t) / INK_LIFE; // 1 recién pasado, 0 a punto de irse
         const rad = Math.round(36 + 74 * k);
-        const h = Math.round((hue - (1 - k) * 90 + 360) % 360);
-        const a = (0.95 * k).toFixed(2);
-        return `radial-gradient(circle ${rad}px at ${Math.round(p.x - r.left)}px ${Math.round(p.y - r.top)}px, hsla(${h},92%,60%,${a}) 0%, hsla(${h},92%,60%,${(0.75 * k).toFixed(2)}) 45%, hsla(${h},92%,60%,0) 100%)`;
+        const [cr, cg, cb] = accessibleRGB((hue - (1 - k) * 90 + 360) % 360, ref!);
+        const rgb = `${cr},${cg},${cb}`;
+        return `radial-gradient(circle ${rad}px at ${Math.round(p.x - r.left)}px ${Math.round(p.y - r.top)}px, rgba(${rgb},${(0.95 * k).toFixed(2)}) 0%, rgba(${rgb},${(0.75 * k).toFixed(2)}) 45%, rgba(${rgb},0) 100%)`;
       }).reverse();
       // botones con fondo: la estela tiñe el fondo (que no desaparezca); el resto: tiñe las letras
       jobs.push([el, isFill(el) ? g.join(',') : g.join(',') + ',linear-gradient(currentColor,currentColor)']);

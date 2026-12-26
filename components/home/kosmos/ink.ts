@@ -47,3 +47,40 @@ function hsl(h: number, s: number, l: number): [number, number, number] {
   const f = (n: number) => { const k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
   return [Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255)];
 }
+
+// ——— contraste: la estela nunca baja de 4.5:1 (WCAG AA para texto normal) ———
+const lin = (c: number) => { const s = c / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+export function luminance(r: number, g: number, b: number): number {
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+export const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+const MIN = 4.6; // un poco más de 4.5 para tener margen con el redondeo y las mezclas
+const cache = new Map<string, [number, number, number]>();
+
+/**
+ * Color de la estela para el tono h que contrasta al menos 4.6:1 con una referencia de luminancia ref:
+ * el fondo (si la estela pinta letras) o el texto (si pinta el fondo de un botón).
+ * Arranca en un tono vivo (L 60 %) y lo oscurece o aclara lo justo.
+ */
+export function accessibleRGB(h: number, ref: number): [number, number, number] {
+  const hh = Math.round(h) % 360;
+  const key = `${hh}|${ref.toFixed(3)}`;
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const darker = ref > 0.18; // referencia clara: el color tiene que ser oscuro, y al revés
+  let L = 0.6, rgb = hsl(hh, 0.92, L);
+  for (let i = 0; i < 60 && contrast(luminance(...rgb), ref) < MIN; i++) {
+    L += darker ? -0.01 : 0.01;
+    rgb = hsl(hh, 0.92, Math.max(0, Math.min(1, L)));
+  }
+  cache.set(key, rgb);
+  return rgb;
+}
+
+/** Luminancia de un color CSS rgb()/rgba() ya calculado por el navegador. */
+export function cssLum(c: string): number | null {
+  const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c);
+  if (!m) return null;
+  if (m[4] !== undefined && Number(m[4]) < 0.5) return null; // casi transparente: no cuenta como fondo
+  return luminance(Number(m[1]), Number(m[2]), Number(m[3]));
+}
