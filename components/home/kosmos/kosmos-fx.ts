@@ -3,8 +3,8 @@
 // Los píxeles siempre son cuadrados (fillRect).
 import { INK_LIFE, accessibleRGB, cssLum, inkColorAt, inkHue, inkPts, inkSample } from './ink';
 import {
-  buildScenes, drawFrame, flicker, makeBackdrop, orbitPlace, rng, CLOSE_STYLES, FOCAL, NET_STYLES, STATE_COUNT, TRANS_STYLES, WORD_STYLES,
-  type Avoid, type Backdrop, type Camera, type CloseStyle, type NetStyle, type Rect, type TransStyle, type Scenes, type WordStyle,
+  buildScenes, drawFrame, flicker, makeBackdrop, orbitPlace, rng, CLOSE_STYLES, FOCAL, NET_STYLES, STATE_COUNT, TRANS_STYLES,
+  type Avoid, type Backdrop, type Camera, type CloseStyle, type NetStyle, type Rect, type TransStyle, type Scenes,
 } from './pixel-engine';
 
 type Cleanup = () => void;
@@ -13,14 +13,6 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const reducedNow = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cssPx = (el: Element, name: string, fallback: number) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || fallback;
-
-/** Variante de la palabra (elegida por Coti: puntos): ?k=puntos en la dirección (para comparar) o data-word en la sección. */
-function wordStyle(el: HTMLElement): WordStyle {
-  let q: string | null = null;
-  try { q = new URLSearchParams(window.location.search).get('k'); } catch { /* sin dirección */ }
-  const v = (q || el.dataset.word || 'puntos') as WordStyle;
-  return WORD_STYLES.includes(v) ? v : 'puntos';
-}
 
 /** Variante de la escena 03 (elegida por Coti: puentes); ?n=circuito|nodos|trazo en la dirección para comparar. */
 function netStyle(): NetStyle {
@@ -110,7 +102,7 @@ export function initStage(story: HTMLElement): Cleanup {
     return 0;
   };
 
-  // zonas de cada capa (cómo se ve al detenerse): caos en toda la pantalla, red a la izquierda, KOSMOS centrado con su
+  // zonas de cada capa (cómo se ve al detenerse): caos en toda la pantalla, red a la izquierda, el logo centrado con su
   // texto debajo, piezas a la derecha y el cursor del cierre a la derecha del texto final
   const wordText = story.querySelector<HTMLElement>('.ks-t-under');
   const fieldsFor = (vw: number, vh: number, small: boolean, f: Rect): [Rect, Rect, Rect, Rect, Rect] => {
@@ -127,18 +119,18 @@ export function initStage(story: HTMLElement): Cleanup {
       for (let k = 1; k <= 5; k++) {
         const el = story.querySelector<HTMLElement>(`.ks-t[data-layer="${k}"]:not(.ks-collab)`);
         const h = el ? el.offsetHeight : 160;
-        const ih = Math.max(110, Math.min(avail - gap - h, vw * (k === 3 ? 0.8 : 1.05)));
+        const ih = Math.max(110, Math.min(avail - gap - h, vw * (k === 3 ? 0.3 : 1.05)));
         const y0 = hdr + 12 + Math.max(0, (avail - (ih + gap + h)) / 2);
         if (el) { el.style.setProperty('--mt', `${Math.round(y0 + ih + gap)}px`); el.style.setProperty('--mb', 'auto'); }
         const bleed = k === 1 || k === 2;
-        zones.push(bleed ? { x: -vw * 0.04, y: y0, w: vw * 1.08, h: ih } : { x: 2 * u, y: y0, w: vw - 4 * u, h: ih });
+        zones.push(bleed ? { x: -vw * 0.04, y: y0, w: vw * 1.08, h: ih } : { x: 2 * u, y: y0, w: vw - 4 * u, h: ih }); // el logo entra en una línea
       }
       return zones as [Rect, Rect, Rect, Rect, Rect];
     }
     story.querySelectorAll<HTMLElement>('.ks-t').forEach((el) => { el.style.removeProperty('--mt'); el.style.removeProperty('--mb'); });
-    // KOSMOS + su texto forman un bloque centrado en la pantalla
+    // el logo + su texto forman un bloque centrado en la pantalla
     const textH = wordText ? wordText.offsetHeight : 160;
-    const wordH = Math.min(vh * 0.34, vw * 0.78 * 0.24);
+    const wordH = Math.min(vh * 0.34, vw * 0.78 * (7 / 43));
     const blockTop = (vh - (wordH + 5 * u + textH)) / 2;
     return [
       { x: vw * 0.03, y: hdr + u, w: vw * 0.94, h: vh - hdr - 3 * u },
@@ -180,14 +172,13 @@ export function initStage(story: HTMLElement): Cleanup {
           { x: vw * 0.7, y: vh * 0.66, w: vw * 0.08, h: vh * 0.12 },
           { x: vw * 0.12, y: vh * 0.24, w: vw * 0.11, h: vh * 0.05 },
         ];
-    const wordTwoLines = small || vw < 900 || vh > vw;
     // la red se abre donde está su texto
     const t2 = story.querySelector<HTMLElement>('.ks-t[data-layer="2"]');
     const quiet = t2 ? [{ x: t2.offsetLeft - 40, y: t2.offsetTop - 40, w: t2.offsetWidth + 80, h: t2.offsetHeight + 80 }] : [];
-    scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title, frames, wordTwoLines, quiet, net: netStyle(), close: closeStyle() });
+    scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', title, frames, quiet, net: netStyle(), close: closeStyle() });
     if (title) collabPaths(title, frames, vw, vh, small);
     measure();
-    // el texto de KOSMOS va centrado justo debajo de la palabra
+    // el texto del logo va centrado justo debajo
     if (wordText && !small) {
       const b = scenes.wordBox;
       const u = cssPx(story, '--u', 10);

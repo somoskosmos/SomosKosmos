@@ -98,6 +98,7 @@ texto o un título):
 | Home ES / EN | `app/page.tsx`, `app/en/page.tsx` → `components/home/kosmos/HomeKosmos.tsx` |
 | Textos de la home | `content/home-kosmos.ts` (casos y "nosotros" reutilizan `content/home.ts`) |
 | Sistema de píxeles | `components/home/kosmos/pixel-engine.ts` (grilla ASCII + escenas) + `PixelStage.tsx` (canvas y scroll) |
+| Logo en módulos | `components/home/kosmos/logo.ts` (lo usan header, loader y la escena 04; siempre en una línea) |
 | Efectos chicos | `components/home/kosmos/KosmosFx.tsx` (header sobre lo oscuro, relleno de títulos, texto barajado) |
 | Estilos de la home | `components/home/kosmos/kosmos.css` (todo bajo `.ks`) |
 | Home anterior (v5.1) | `components/home/HomeV4.tsx` + `content/home.ts` (sin uso en la home, se conserva) |

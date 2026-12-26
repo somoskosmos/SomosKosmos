@@ -4,6 +4,8 @@
 // así las capas se acercan, crecen y pasan de largo. Los píxeles son siempre cuadrados (fillRect); nunca arc(), ellipse()
 // ni sprites redondos.
 
+import { rects as LOGO, W as LOGO_W, H as LOGO_H } from './logo';
+
 export interface Rect { x: number; y: number; w: number; h: number }
 
 export interface Layout {
@@ -24,10 +26,6 @@ export interface Layout {
   quiet?: Rect[];
   /** otros marcos de selección del inicio (objetos que el equipo está editando) */
   frames?: Rect[];
-  /** KOSMOS en dos líneas (KOS / MOS): celular y pantallas angostas o verticales */
-  wordTwoLines?: boolean;
-  /** cómo se dibuja la palabra KOSMOS */
-  word?: WordStyle;
   fontFamily: string;
 }
 
@@ -48,7 +46,7 @@ export interface Scenes {
   vw: number;
   vh: number;
   layers: PixelLayer[];
-  /** caja de la palabra KOSMOS en px (para alinear su texto con la palabra) */
+  /** caja del logo en px (para alinear su texto con la palabra) */
   wordBox: Rect;
   /** punta del cursor del cierre, en celdas (de ahí salen los clics) */
   tip: { c: number; r: number; k: number };
@@ -59,6 +57,8 @@ export const GAP = 1000;
 export const FOCAL = 900;
 
 export const STATE_COUNT = 6;
+/** capa del logo: no se aparta del texto, para no deformarse */
+const LOGO_K = 3;
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@*+=?!<>/';
 
 export function rng(seed: number) {
@@ -76,10 +76,6 @@ type Pt = { c: number; r: number; a: number; z?: number };
 const DASH = 0.5;
 /** marca de las líneas de los marcos secundarios (más tenues) */
 const DASH2 = 0.25;
-
-/** Variantes de la palabra: bloques llenos, puntos tipo led, solo contorno, trazo fino, o nodos unidos como la red. */
-export type WordStyle = 'bloque' | 'puntos' | 'contorno' | 'trazo' | 'red';
-export const WORD_STYLES: WordStyle[] = ['bloque', 'puntos', 'contorno', 'trazo', 'red'];
 
 /** Variantes de la escena 03: circuito (red suelta), tres nodos (ideas, propósito, objetivos), un solo trazo, puentes entre grupos. */
 /** Cómo se pasa de una escena a la otra: en profundidad, los píxeles se reordenan, se dispersan y rearman, o un barrido celda por celda. */
@@ -182,73 +178,24 @@ function toLayer(pts: Pt[], rand: () => number): PixelLayer {
   return L;
 }
 
-// Letras de píxel (5 × 7) dibujadas a mano: se leen nítidas a cualquier escala entera.
-const GLYPHS: Record<string, string[]> = {
-  K: ['1...1', '1..1.', '1.1..', '11...', '1.1..', '1..1.', '1...1'],
-  O: ['.111.', '1...1', '1...1', '1...1', '1...1', '1...1', '.111.'],
-  S: ['.1111', '1....', '1....', '.111.', '....1', '....1', '1111.'],
-  M: ['1...1', '11.11', '1.1.1', '1.1.1', '1...1', '1...1', '1...1'],
-};
-// cada letra a una profundidad apenas distinta: con el mouse se nota que están en capas
-const LETTER_Z = [0, 0, 0, 0, 0, 0];
-
-/** La palabra KOSMOS en celdas, centrada en su zona (a lo ancho y a lo alto). Mobile: dos líneas (KOS / MOS). */
-export function wordCells(c0: number, r0: number, fc: number, fr: number, small: boolean, style: WordStyle): Pt[] {
-  const lines = small ? ['KOS', 'MOS'] : ['KOSMOS'];
-  const maxLen = Math.max(...lines.map((l) => l.length));
-  const gapC = (k: number) => Math.max(1, Math.round(k * 0.9));
-  const gapR = (k: number) => Math.max(2, k * 2);
-  const W = (k: number) => 5 * k * maxLen + (maxLen - 1) * gapC(k);
-  const H = (k: number) => 7 * k * lines.length + (lines.length - 1) * gapR(k);
-  let k = 1;
-  while (W(k + 1) <= fc && H(k + 1) <= fr) k++;
-  const left = c0 + Math.floor((fc - W(k)) / 2);
-  const top = r0 + Math.floor((fr - H(k)) / 2);
+/**
+ * El logo (el mismo del header: minúscula y píxel final), centrado en su zona y siempre en una sola línea.
+ * Cada módulo es un bloque de n × n puntos; el tamaño va en px y no en celdas para que en celular llene el ancho.
+ */
+function logoCells(f: Rect, cell: number, small: boolean): { pts: Pt[]; box: Rect } {
+  const fit = Math.min(f.w / LOGO_W, f.h / LOGO_H);
+  const n = small ? 2 : Math.max(2, Math.round(fit / 9));
+  const step = Math.max(1, Math.floor((fit / n) * 2) / 2); // medios px: bordes nítidos en pantallas retina
+  const mod = step * n;
+  const w = LOGO_W * mod, h = LOGO_H * mod;
+  const x0 = Math.round(f.x + (f.w - w) / 2), y0 = Math.round(f.y + (f.h - h) / 2);
   const pts: Pt[] = [];
-  const on = (g: string[], x: number, y: number) => y >= 0 && y < 7 && x >= 0 && x < 5 && g[y]![x] === '1';
-  let li3 = 0;
-  lines.forEach((line, li) => {
-    [...line].forEach((ch, gi) => {
-      const g = GLYPHS[ch]!;
-      const z = LETTER_Z[li3++ % LETTER_Z.length]!;
-      const gx = left + gi * (5 * k + gapC(k));
-      const gy = top + li * (7 * k + gapR(k));
-      const mid = Math.floor(k / 2);
-      for (let ry = 0; ry < 7; ry++) {
-        for (let rx = 0; rx < 5; rx++) {
-          if (!on(g, rx, ry)) continue;
-          const bx = gx + rx * k;
-          const by = gy + ry * k;
-          if (style === 'trazo' || style === 'red') {
-            const cx = bx + mid;
-            const cy = by + mid;
-            if (style === 'red') {
-              for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) pts.push({ c: cx + dx, r: cy + dy, a: 1, z });
-            } else pts.push({ c: cx, r: cy, a: 1, z });
-            for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [-1, 1]] as const) {
-              if (!on(g, rx + dx, ry + dy)) continue;
-              if (dx !== 0 && dy !== 0 && (on(g, rx + dx, ry) || on(g, rx, ry + dy))) continue;
-              for (let s = style === 'red' ? 2 : 1; s < k; s++) pts.push({ c: cx + dx * s, r: cy + dy * s, a: style === 'red' ? 0.45 : 1, z });
-            }
-            continue;
-          }
-          for (let dy = 0; dy < k; dy++) {
-            for (let dx = 0; dx < k; dx++) {
-              if (style === 'puntos' && (dx % 2 || dy % 2)) continue;
-              if (style === 'contorno') {
-                const edge =
-                  (dx === 0 && !on(g, rx - 1, ry)) || (dx === k - 1 && !on(g, rx + 1, ry)) ||
-                  (dy === 0 && !on(g, rx, ry - 1)) || (dy === k - 1 && !on(g, rx, ry + 1));
-                if (!edge) continue;
-              }
-              pts.push({ c: bx + dx, r: by + dy, a: 1, z });
-            }
-          }
-        }
-      }
-    });
-  });
-  return pts;
+  for (const [mx, my, s] of LOGO) {
+    for (let j = 0; j < s * n; j++) for (let i = 0; i < s * n; i++) {
+      pts.push({ c: (x0 + mx * mod + (i + 0.5) * step) / cell - 0.5, r: (y0 + my * mod + (j + 0.5) * step) / cell - 0.5, a: 1 });
+    }
+  }
+  return { pts, box: { x: x0, y: y0, w, h } };
 }
 
 type Zone = { c0: number; r0: number; fc: number; fr: number };
@@ -474,7 +421,7 @@ export function buildScenes(layout: Layout): Scenes {
     const r0 = Math.ceil(f.y / cell);
     return { c0, r0, fc: Math.max(8, Math.floor((f.x + f.w) / cell) - c0), fr: Math.max(6, Math.floor((f.y + f.h) / cell) - r0) };
   };
-  const [fChaos, fNet, fWord, fSys, fClose] = layout.fields.map(zone) as [Zone, Zone, Zone, Zone, Zone];
+  const [fChaos, fNet, , fSys, fClose] = layout.fields.map(zone) as [Zone, Zone, Zone, Zone, Zone];
   const rand = rng(20261222);
 
   // 01: un píxel en el centro
@@ -659,11 +606,8 @@ export function buildScenes(layout: Layout): Scenes {
     }
   }
 
-  // 04: KOSMOS
-  const L3 = wordCells(fWord.c0, fWord.r0, fWord.fc, fWord.fr, layout.wordTwoLines ?? small, layout.word ?? 'puntos');
-  let wc0 = Infinity, wc1 = -Infinity, wr0 = Infinity, wr1 = -Infinity;
-  for (const q of L3) { wc0 = Math.min(wc0, q.c); wc1 = Math.max(wc1, q.c); wr0 = Math.min(wr0, q.r); wr1 = Math.max(wr1, q.r); }
-  const wordBox = { x: wc0 * cell, y: wr0 * cell, w: (wc1 - wc0 + 1) * cell, h: (wr1 - wr0 + 1) * cell };
+  // 04: el logo
+  const { pts: L3, box: wordBox } = logoCells(layout.fields[2], cell, small);
 
   // 05: la marca en cada pieza · cierre: halo
   const L4 = piecesCells(fSys, small);
@@ -725,7 +669,7 @@ export function drawFrame(
     const s = FOCAL / d;
     let sx = cx + ((c + 0.5) * sc.cell - cx + o.x - cam.x) * s;
     let sy = cy + ((r + 0.5) * sc.cell - cy + o.y - cam.y) * s;
-    // el marco del inicio abraza su texto: no se aparta (si no, los nodos se deforman)
+    // el marco del inicio y el logo no se apartan del texto (si no, se deforman)
     if (!fixed) for (const v of avoid) {
       const qx = sx < v.x ? v.x : sx > v.x + v.w ? v.x + v.w : sx;
       const qy = sy < v.y ? v.y : sy > v.y + v.h ? v.y + v.h : sy;
@@ -804,7 +748,7 @@ export function drawFrame(
       for (let i = 0; i < L.n; i++) {
         const [c, r, a] = anim(L, k, i, o.fade);
         if (a < 0.02) continue;
-        put(c, r, L.z[i]!, a, o, k === 0);
+        put(c, r, L.z[i]!, a, o, k === 0 || k === LOGO_K);
       }
       if (k === 5) rings(o);
     });
@@ -820,7 +764,7 @@ export function drawFrame(
     const L = sc.layers[k]!;
     for (let i = 0; i < L.n; i++) {
       const [c, r, a] = anim(L, k, i, mul);
-      if (a >= 0.02) put(c, r, 0, a, flat, k === 0);
+      if (a >= 0.02) put(c, r, 0, a, flat, k === 0 || k === LOGO_K);
     }
     if (k === 5) rings({ ...flat, fade: mul });
   };
@@ -845,14 +789,14 @@ export function drawFrame(
       for (let i = 0; i < A.n; i++) {
         const [c, r, a] = anim(A, i0, i, 1);
         const [sx, sy] = scat(A.ph[i]!);
-        put(c + (sx - c) * t, r + (sy - r) * t, 0, a * (1 - 0.5 * t), flat);
+        put(c + (sx - c) * t, r + (sy - r) * t, 0, a * (1 - 0.5 * t), flat, i0 === LOGO_K);
       }
     } else {
       const t = ease((m - 0.5) * 2);
       for (let j = 0; j < B.n; j++) {
         const [c, r, a] = anim(B, i0 + 1, j, 1);
         const [sx, sy] = scat(B.ph[j]!);
-        put(sx + (c - sx) * t, sy + (r - sy) * t, 0, a * (0.5 + 0.5 * t), flat);
+        put(sx + (c - sx) * t, sy + (r - sy) * t, 0, a * (0.5 + 0.5 * t), flat, i0 + 1 === LOGO_K);
       }
     }
   } else {

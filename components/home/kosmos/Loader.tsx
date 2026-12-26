@@ -1,5 +1,5 @@
 import type React from 'react';
-import { rects, W, H } from './Wordmark';
+import { rects, W, H } from './logo';
 import { rng } from './pixel-engine';
 
 // Loader de entrada: un píxel se multiplica, se desordena y arma el logo; el píxel final queda titilando si falta cargar.
