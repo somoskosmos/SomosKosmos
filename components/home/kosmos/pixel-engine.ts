@@ -518,7 +518,8 @@ export function buildScenes(layout: Layout): Scenes {
       tour.forEach((p, i) => block(p.c, p.r, i % 5 === 0 ? 5 : 3, 1));
     } else {
       // puentes: grupos densos de píxeles en los bordes, unidos por bandas de líneas paralelas
-      const groups = small ? [P(0.08, 0.2), P(0.9, 0.42), P(0.3, 0.55)] : [P(0.04, 0.18), P(0.34, 0.86), P(0.56, 0.12), P(0.02, 0.72)];
+      // el texto va a la izquierda: los grupos se apoyan a la derecha y salen al corte
+      const groups = small ? [P(0.08, 0.2), P(0.9, 0.42), P(0.3, 0.55)] : [P(0.96, 0.18), P(0.66, 0.86), P(0.46, 0.1), P(0.98, 0.72)];
       const R = small ? 10 : 18;
       groups.forEach((g) => {
         for (let dy = -R; dy <= R; dy++) for (let dx = -R * 1.4; dx <= R * 1.4; dx++) {

@@ -167,7 +167,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
                 {chaos!.lines.slice(1).map((l) => <p key={l} className="ks-body">{l}</p>)}
               </div>
 
-              <div className="ks-t ks-t-r" data-layer="2">
+              <div className="ks-t ks-t-l" data-layer="2">
                 <p className="ks-num"><Square />{links!.num} / 05</p>
                 <h2 className="ks-lead">{links!.lines[0]}</h2>
                 {links!.lines.slice(1).map((l) => <p key={l} className="ks-body">{l}</p>)}

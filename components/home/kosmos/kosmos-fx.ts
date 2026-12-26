@@ -21,11 +21,11 @@ function wordStyle(el: HTMLElement): WordStyle {
   return WORD_STYLES.includes(v) ? v : 'puntos';
 }
 
-/** Variante de la escena 03: ?n=nodos en la dirección (para comparar) o circuito por defecto. */
+/** Variante de la escena 03 (elegida por Coti: puentes); ?n=circuito|nodos|trazo en la dirección para comparar. */
 function netStyle(): NetStyle {
   let q: string | null = null;
   try { q = new URLSearchParams(window.location.search).get('n'); } catch { /* sin dirección */ }
-  return NET_STYLES.includes(q as NetStyle) ? (q as NetStyle) : 'circuito';
+  return NET_STYLES.includes(q as NetStyle) ? (q as NetStyle) : 'puentes';
 }
 
 /* ————— Historia: capas a distintas profundidades y una cámara que avanza con el scroll ————— */
@@ -142,7 +142,7 @@ export function initStage(story: HTMLElement): Cleanup {
         ];
     const wordTwoLines = small || vw < 900 || vh > vw;
     // la red se abre donde está su texto
-    const t2 = story.querySelector<HTMLElement>('.ks-t-r');
+    const t2 = story.querySelector<HTMLElement>('.ks-t[data-layer="2"]');
     const quiet = t2 ? [{ x: t2.offsetLeft - 40, y: t2.offsetTop - 40, w: t2.offsetWidth + 80, h: t2.offsetHeight + 80 }] : [];
     scenes = buildScenes({ vw, vh, cell, fields: fieldsFor(vw, vh, small, field), small, fontFamily: '', word: wordStyle(story), title, frames, wordTwoLines, quiet, net: netStyle() });
     if (title) collabPaths(title, frames, vw, vh, small);
