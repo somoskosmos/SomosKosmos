@@ -53,14 +53,14 @@ const price = (p: string) => (showPrices ? p : null);
 const ES: KosmosHomeContent = {
   locale: 'es',
   meta: {
-    title: 'Estudio de branding y diseño web — Somos Kosmos',
+    title: 'Estudio de branding, diseño web y SEO — Somos Kosmos',
     description:
       'Somos Kosmos, estudio independiente de estrategia, branding y diseño web. Convertimos ideas sueltas en marcas y webs que trabajan para tu negocio. Webs desde 650 €.',
     ogTitle: 'Somos Kosmos — Del caos a Kosmos',
     ogDescription: 'Estudio independiente de estrategia, branding y diseño web. Tu web tiene que trabajar para tu negocio.',
   },
   header: {
-    h1: 'Estudio de branding y webs',
+    h1: 'Estudio de branding, diseño web y SEO',
     cta: 'Iniciar un proyecto',
     ctaShort: 'Iniciar proyecto',
     switchLang: 'EN',
@@ -71,7 +71,7 @@ const ES: KosmosHomeContent = {
     navAria: 'Navegación principal',
   },
   hero: {
-    lines: ['Estudio de', 'branding y webs'],
+    lines: ['Estudio de branding,', 'diseño web y SEO'],
     intro: 'Convertimos ideas sueltas en marcas y webs que trabajan para tu negocio.',
     meta: ['Estudio independiente', 'Remoto · Europa y Latinoamérica'],
     bar: ['Bajá para ver ↓', 'Del caos a Kosmos', 'Branding · Web · SEO'],
@@ -177,14 +177,14 @@ const ES: KosmosHomeContent = {
 const EN: KosmosHomeContent = {
   locale: 'en',
   meta: {
-    title: 'Branding & web design studio — Somos Kosmos',
+    title: 'Branding, web design & SEO studio — Somos Kosmos',
     description:
       'Somos Kosmos is an independent studio for strategy, branding and web design. We turn scattered ideas into brands and websites that work for your business. Websites from €650.',
     ogTitle: 'Somos Kosmos — From chaos to Kosmos',
     ogDescription: 'Independent studio for strategy, branding and web design. Your website should work for your business.',
   },
   header: {
-    h1: 'Branding & web studio',
+    h1: 'Branding, web design & SEO studio',
     cta: 'Start a project',
     ctaShort: 'Start a project',
     switchLang: 'ES',
@@ -195,7 +195,7 @@ const EN: KosmosHomeContent = {
     navAria: 'Main navigation',
   },
   hero: {
-    lines: ['Branding &', 'web studio'],
+    lines: ['Branding, web design', '& SEO studio'],
     intro: 'We turn scattered ideas into brands and websites that work for your business.',
     meta: ['Independent studio', 'Remote · Europe and Latin America'],
     bar: ['Scroll to explore ↓', 'From chaos to Kosmos', 'Branding · Web · SEO'],
