@@ -1,20 +1,28 @@
 import type { Metadata, Viewport } from 'next';
-import { Syne, Space_Grotesk } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { JsonLd } from '@/components/JsonLd';
 import { SITE } from '@/lib/site';
 import { organizationSchema, professionalServiceSchema, websiteSchema } from '@/lib/schema';
 
-const syne = Syne({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
+// Syne y Space Grotesk, guardadas en el repo (OFL: fonts/OFL.txt). Antes se bajaban de Google Fonts en cada build y, si
+// Google respondía distinto, el build (y el deploy) se cortaba. Un archivo variable, con los mismos pesos de siempre.
+const syne = localFont({
+  src: [
+    { path: './fonts/syne-latin-wght-normal.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/syne-latin-wght-normal.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/syne-latin-wght-normal.woff2', weight: '800', style: 'normal' },
+  ],
   variable: '--font-display',
   display: 'swap',
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
+const spaceGrotesk = localFont({
+  src: [
+    { path: './fonts/space-grotesk-latin-wght-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/space-grotesk-latin-wght-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/space-grotesk-latin-wght-normal.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-body',
   display: 'swap',
 });
