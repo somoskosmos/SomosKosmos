@@ -1,6 +1,7 @@
 import './kosmos.css';
 import type React from 'react';
 import Link from 'next/link';
+import { Wordmark } from './Wordmark';
 import { SITE } from '@/lib/site';
 import { pathFor } from '@/lib/urls';
 import type { KosmosHomeContent } from '@/content/home-kosmos';
@@ -102,10 +103,7 @@ export function KosmosHeader({ c, home = '#top', alt, skip = false }: { c: Kosmo
     <>
     <header className="ks-hdr">
       <Link href={home} aria-label={c.header.homeAria} className="ks-logo">
-        <span className="ks-logo-mark" aria-hidden="true">
-          <i /><i /><i /><i />
-        </span>
-        kosmos
+        <Wordmark />
       </Link>
       <nav aria-label={c.header.navAria} className="ks-nav">
         {links.map(([id, label]) => (

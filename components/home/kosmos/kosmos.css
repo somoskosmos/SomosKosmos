@@ -426,3 +426,6 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   .ks .ks-steps li { grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 12px 0; }
   .ks .ks-steps li > span:first-child { color: var(--ks-grey); font-size: var(--t-small); align-self: center; }
 }
+/* logo (opción 15): 3 px por píxel en escritorio, 2 px en mobile para dejar aire a "Saltar intro" */
+.ks .ks-logo svg { display: block; flex: none; }
+@media (max-width: 767px) { .ks .ks-logo svg { width: 86px; height: 14px; } .ks .ks-logo { margin-right: 12px; } }
