@@ -8,6 +8,7 @@ import type { KosmosHomeContent } from '@/content/home-kosmos';
 import { kosmosSans, kosmosMono } from './fonts';
 import { PixelStage } from './PixelStage';
 import { LangAuto } from './LangAuto';
+import { Loader } from './Loader';
 import { KosmosFx } from './KosmosFx';
 
 // Home "Del caos a Kosmos", lenguaje visual editorial: fondo claro, Google Sans Flex en minúscula,
@@ -173,8 +174,9 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
   const [origin, chaos, links, identity, expansion] = c.scenes;
   return (
     <div id="top" className={`ks ${kosmosSans.variable} ${kosmosMono.variable}`}>
-      <KosmosHeader c={c} skip />
       <LangAuto />
+      <Loader />
+      <KosmosHeader c={c} skip />
       <KosmosFx />
 
       <main>
