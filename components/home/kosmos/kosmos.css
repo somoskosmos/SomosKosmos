@@ -376,3 +376,14 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   .ks-build { margin-top: 32px; }
   .ks-band { height: 14vh; min-height: 88px; }
 }
+
+/* ——— Celular: "saltar intro" en el header y todo el contenido alineado a la izquierda ——— */
+.ks-hskip { display: none; }
+@media (max-width: 767px) {
+  .ks-hskip { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; white-space: nowrap; transition: opacity 0.3s; }
+  .ks-hskip.is-gone { opacity: 0; pointer-events: none; visibility: hidden; }
+  .ks-story.is-3d .ks-skip { display: none; }
+  .ks-story.is-3d .ks-t-c0 { align-items: flex-start; text-align: left; }
+  .ks-ctas .ks-tlink { justify-content: flex-start; }
+}
+@media (max-width: 359px) { .ks-hdr-r { gap: 10px; } .ks-hskip { font-size: 14px; } }

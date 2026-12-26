@@ -88,7 +88,7 @@ export function Square() {
   return <span className="ks-sq" aria-hidden="true" />;
 }
 
-export function KosmosHeader({ c, home = '#top', alt }: { c: KosmosHomeContent; home?: string; alt?: string }) {
+export function KosmosHeader({ c, home = '#top', alt, skip = false }: { c: KosmosHomeContent; home?: string; alt?: string; skip?: boolean }) {
   const other = c.locale === 'es' ? 'en' : 'es';
   // en la home los enlaces son anclas; en otras páginas llevan a la home y a la sección
   const base = home === '#top' ? '' : home;
@@ -113,6 +113,12 @@ export function KosmosHeader({ c, home = '#top', alt }: { c: KosmosHomeContent; 
         ))}
       </nav>
       <div className="ks-hdr-r">
+        {/* celular: "saltar intro" vive en el header mientras dura la historia */}
+        {skip ? (
+          <a href={`#${c.ids.services}`} className="ks-hskip" data-skip="">
+            {c.skipIntro} <span aria-hidden="true">↓</span>
+          </a>
+        ) : null}
         <Link href={alt ?? pathFor(other)} hrefLang={other} aria-label={c.header.switchAria} className="ks-hlink">
           {c.header.switchLang}
         </Link>
@@ -166,7 +172,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
   const [origin, chaos, links, identity, expansion] = c.scenes;
   return (
     <div id="top" className={`ks ${kosmosSans.variable} ${kosmosMono.variable}`}>
-      <KosmosHeader c={c} />
+      <KosmosHeader c={c} skip />
       <LangAuto />
       <KosmosFx />
 

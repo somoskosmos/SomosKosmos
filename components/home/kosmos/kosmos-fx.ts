@@ -60,17 +60,19 @@ export function initStage(story: HTMLElement): Cleanup {
   const rand = rng(99);
   const hint = story.querySelector<HTMLElement>('.ks-hint');
   // saltar intro: va directo a la parte clara, sin recorrer la historia
-  const skip = story.querySelector<HTMLAnchorElement>('[data-skip]');
+  // (está en la historia en escritorio y en el header en celular)
+  const skips = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-skip]'));
   const onSkip = (e: MouseEvent) => {
-    const id = skip?.getAttribute('href')?.slice(1);
+    const id = (e.currentTarget as HTMLAnchorElement | null)?.getAttribute('href')?.slice(1);
     const target = id ? document.getElementById(id) : null;
     if (!target) return;
     e.preventDefault();
     const hdr = cssPx(story, '--hdr', 64);
     window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - hdr, behavior: 'instant' as ScrollBehavior });
     target.focus?.({ preventScroll: true });
+    skips.forEach((s) => s.classList.add('is-gone'));
   };
-  skip?.addEventListener('click', onSkip);
+  skips.forEach((s) => s.addEventListener('click', onSkip));
   const texts = Array.from(story.querySelectorAll<HTMLElement>('.ks-t')).map((el) => ({
     el, k: Number(el.dataset.layer || 0), ox: 0, oy: 0,
   }));
@@ -109,8 +111,8 @@ export function initStage(story: HTMLElement): Cleanup {
     // celular: la red y el caos van de borde a borde en la parte de arriba (el texto queda abajo)
     if (small) {
       // celular: cada escena es un bloque (ilustración arriba, texto abajo) centrado en la pantalla, que entra
-      // completo en cualquier alto (deja libre abajo el lugar del botón "saltar intro")
-      const res = 76;
+      // completo en cualquier alto ("saltar intro" está en el header)
+      const res = 24;
       const avail = vh - hdr - 12 - res;
       const gap = 22;
       const zones: Rect[] = [];
@@ -217,7 +219,7 @@ export function initStage(story: HTMLElement): Cleanup {
       if (op > 0.15 && t.el.dataset.noavoid === undefined) avoid.push({ ...rectOf(t.el), k: op });
     }
     if (hint) hint.classList.toggle('is-gone', pos > 0.04);
-    if (skip) skip.classList.toggle('is-gone', pos > 4.6);
+    skips.forEach((s) => s.classList.toggle('is-gone', pos > 4.6 || window.scrollY > tops[tops.length - 1]! + heights[heights.length - 1]! * 0.6));
   };
   const rectOf = (el: HTMLElement) => {
     const r = el.getBoundingClientRect();
@@ -371,7 +373,7 @@ export function initStage(story: HTMLElement): Cleanup {
     io.disconnect();
     ro.disconnect();
     story.classList.remove('is-3d');
-    skip?.removeEventListener('click', onSkip);
+    skips.forEach((s) => s.removeEventListener('click', onSkip));
     window.clearTimeout(resizeTimer);
     window.removeEventListener('resize', onResize);
     window.removeEventListener('scroll', onScroll);
