@@ -642,7 +642,7 @@ export function buildScenes(layout: Layout): Scenes {
     } else {
       // puentes: grupos densos de píxeles en los bordes, unidos por bandas de líneas paralelas
       // el texto va a la izquierda: los grupos se apoyan a la derecha y salen al corte
-      const groups = small ? [P(0.08, 0.2), P(0.9, 0.42), P(0.3, 0.55)] : [P(0.96, 0.18), P(0.66, 0.86), P(0.46, 0.1), P(0.98, 0.72)];
+      const groups = small ? [P(0.08, 0.2), P(0.9, 0.42), P(0.3, 0.55)] : [P(0.96, 0.18), P(0.66, 0.86), P(0.46, 0.1), P(0.98, 0.72), P(0.54, 0.6)];
       const R = small ? 10 : 18;
       groups.forEach((g) => {
         for (let dy = -R; dy <= R; dy++) for (let dx = -R * 1.4; dx <= R * 1.4; dx++) {
@@ -650,7 +650,8 @@ export function buildScenes(layout: Layout): Scenes {
           if (d < 1 && rand() < Math.pow(1 - d, 1.3) * 0.9) L2.push({ c: g.c + Math.round(dx), r: g.r + dy, a: 0.4 + 0.6 * (1 - d) });
         }
       });
-      const pairs = small ? [[0, 2], [2, 1]] : [[0, 2], [0, 1], [3, 1], [3, 0]];
+      const pairs = small ? [[0, 2], [2, 1]] : [[0, 2], [0, 1], [3, 1], [3, 0], [4, 1]];
+      if (!small && W >= 1100) pairs.push([2, 4]); // en tablet ese puente cruzaría el texto
       for (const [a, b] of pairs) {
         const A = groups[a!]!, B = groups[b!]!;
         for (let k = -2; k <= 2; k++) line(A.c, A.r + k * 3, B.c, B.r + k * 3, k === 0 ? 0.65 : 0.3, k === 0 ? 1 : 2);
