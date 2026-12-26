@@ -156,7 +156,6 @@ const es: HomeContent = {
     more: [
       { slug: 'the-red-guild', name: 'The Red Guild', kind: 'branding + web', line: '', image: '/projects/the-red-guild/hero.jpg', alt: 'Identidad de The Red Guild', color: '#95E84B' },
       { slug: 'calmo', name: 'Calmo', kind: 'branding + web', line: '', image: '/projects/calmo/hero.png', alt: 'Identidad de Calmo', color: '#ED7BF5' },
-      { slug: 'orbita', name: 'Órbita', kind: 'branding', line: '', image: '/projects/orbita/orbita-hero.png', alt: 'Identidad de Órbita', color: '#EF7652' },
     ],
     all: 'Ver todos los proyectos →',
     allHref: pathFor('es', ['project']),
@@ -283,7 +282,6 @@ const en: HomeContent = {
     more: [
       { slug: 'the-red-guild', name: 'The Red Guild', kind: 'branding + web', line: '', image: '/projects/the-red-guild/hero.jpg', alt: 'The Red Guild brand identity', color: '#95E84B' },
       { slug: 'calmo', name: 'Calmo', kind: 'branding + web', line: '', image: '/projects/calmo/hero.png', alt: 'Calmo brand identity', color: '#ED7BF5' },
-      { slug: 'orbita', name: 'Órbita', kind: 'branding', line: '', image: '/projects/orbita/orbita-hero.png', alt: 'Órbita brand identity', color: '#EF7652' },
     ],
     all: 'See all projects →',
     allHref: pathFor('en', ['project']),

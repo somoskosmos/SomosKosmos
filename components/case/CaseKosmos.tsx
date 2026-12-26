@@ -33,9 +33,12 @@ const T = {
   },
 } as const;
 
+/** Casos que no se muestran como "siguiente" (fuera de la selección de la home). */
+const HIDDEN_NEXT = new Set(['orbita', 'security-alliance']);
+
 /** Siguiente caso: primero los casos de éxito, después el resto, en orden circular. */
 function nextCase(slug: string): ProjectCase | undefined {
-  const withText = projects.filter((p) => caseText(p.slug, 'es'));
+  const withText = projects.filter((p) => caseText(p.slug, 'es') && (p.slug === slug || !HIDDEN_NEXT.has(p.slug)));
   const i = withText.findIndex((p) => p.slug === slug);
   const rest = [...withText.slice(i + 1), ...withText.slice(0, i)];
   return rest.find((p) => SUCCESS.has(p.slug)) ?? rest[0];
