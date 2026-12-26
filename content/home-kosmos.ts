@@ -55,9 +55,9 @@ const ES: KosmosHomeContent = {
   meta: {
     title: 'Estudio de branding, diseño web y SEO — Somos Kosmos',
     description:
-      'Somos Kosmos, estudio independiente de estrategia, branding y diseño web. Convertimos ideas sueltas en marcas y webs que trabajan para tu negocio. Webs desde 650 €.',
+      'Somos Kosmos, estudio independiente de branding, diseño web y SEO. Convertimos ideas sueltas en marcas y webs que trabajan para tu negocio.',
     ogTitle: 'Somos Kosmos — Del caos a Kosmos',
-    ogDescription: 'Estudio independiente de estrategia, branding y diseño web. Tu web tiene que trabajar para tu negocio.',
+    ogDescription: 'Estudio independiente de branding, diseño web y SEO. Tu web tiene que trabajar para tu negocio.',
   },
   header: {
     h1: 'Estudio de branding, diseño web y SEO',
@@ -80,7 +80,7 @@ const ES: KosmosHomeContent = {
   process: { label: 'Cómo trabajamos', steps: HOME.es.process.steps },
   scrollHint: 'Bajá',
   skipIntro: 'Saltar intro',
-  collabRoles: ['Diseño UX/UI', 'Desarrollo web', 'Estrategia'],
+  collabRoles: ['Branding', 'Diseño web', 'SEO'],
   wordmarkSr: 'Kosmos',
   scenes: [
     { num: '01', lines: ['Todo empieza con una idea.'] },
@@ -179,9 +179,9 @@ const EN: KosmosHomeContent = {
   meta: {
     title: 'Branding, web design & SEO studio — Somos Kosmos',
     description:
-      'Somos Kosmos is an independent studio for strategy, branding and web design. We turn scattered ideas into brands and websites that work for your business. Websites from €650.',
+      'Somos Kosmos is an independent branding, web design and SEO studio. We turn scattered ideas into brands and websites that work for your business.',
     ogTitle: 'Somos Kosmos — From chaos to Kosmos',
-    ogDescription: 'Independent studio for strategy, branding and web design. Your website should work for your business.',
+    ogDescription: 'Independent branding, web design and SEO studio. Your website should work for your business.',
   },
   header: {
     h1: 'Branding, web design & SEO studio',
@@ -204,7 +204,7 @@ const EN: KosmosHomeContent = {
   process: { label: 'How we work', steps: HOME.en.process.steps },
   scrollHint: 'Scroll',
   skipIntro: 'Skip intro',
-  collabRoles: ['UX/UI design', 'Web development', 'Strategy'],
+  collabRoles: ['Branding', 'Web design', 'SEO'],
   wordmarkSr: 'Kosmos',
   scenes: [
     { num: '01', lines: ['Everything starts with an idea.'] },
