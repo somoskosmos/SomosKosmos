@@ -87,8 +87,8 @@ const ES: KosmosHomeContent = {
     {
       num: '02',
       lines: [
-        'Después llegan las preguntas, las posibilidades, los objetivos y las decisiones.',
-        'Muchas piezas. Poco orden. Sin una dirección clara.',
+        'Después llegan las preguntas, las opciones y las decisiones.',
+        'Mucho ruido. Poco orden. Ninguna dirección clara.',
       ],
     },
     {
@@ -211,8 +211,8 @@ const EN: KosmosHomeContent = {
     {
       num: '02',
       lines: [
-        'Then come the questions, possibilities, goals and decisions.',
-        'Many moving pieces. Little structure. No clear direction.',
+        'Then come the questions, the options and the decisions.',
+        'Lots of noise. Little order. No clear direction.',
       ],
     },
     {
