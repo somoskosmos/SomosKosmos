@@ -73,7 +73,7 @@ const ES: KosmosHomeContent = {
   hero: {
     lines: ['Estudio de branding,', 'diseño web y SEO'],
     intro: 'Convertimos ideas sueltas en marcas y webs que trabajan para tu negocio.',
-    meta: ['Estudio independiente', 'Remoto · Europa y Latinoamérica'],
+    meta: ['Estudio independiente', 'Online · Todo el mundo'],
     bar: ['Bajá para ver ↓', 'Del caos a Kosmos', 'Branding · Web · SEO'],
   },
   marquee: 'Tu web tiene que trabajar para tu negocio',
@@ -155,7 +155,7 @@ const ES: KosmosHomeContent = {
     ],
   },
   work: {
-    label: 'Trabajo seleccionado',
+    label: 'Casos',
     h2: 'Proyectos',
     items: [...HOME.es.cases.featured, ...HOME.es.cases.more],
     all: 'Ver todos los proyectos',
@@ -197,7 +197,7 @@ const EN: KosmosHomeContent = {
   hero: {
     lines: ['Branding, web design', '& SEO studio'],
     intro: 'We turn scattered ideas into brands and websites that work for your business.',
-    meta: ['Independent studio', 'Remote · Europe and Latin America'],
+    meta: ['Independent studio', 'Online · Worldwide'],
     bar: ['Scroll to explore ↓', 'From chaos to Kosmos', 'Branding · Web · SEO'],
   },
   marquee: 'Your website should work for your business',
@@ -279,7 +279,7 @@ const EN: KosmosHomeContent = {
     ],
   },
   work: {
-    label: 'Selected work',
+    label: 'Work',
     h2: 'Projects',
     items: [...HOME.en.cases.featured, ...HOME.en.cases.more],
     all: 'See all projects',
