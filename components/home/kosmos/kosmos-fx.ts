@@ -2,8 +2,8 @@
 // Todo es decorativo: el texto ya está completo en el HTML y se lee sin JS y con movimiento reducido.
 // Los píxeles siempre son cuadrados (fillRect).
 import {
-  buildScenes, drawFrame, flicker, makeBackdrop, orbitPlace, rng, FOCAL, NET_STYLES, STATE_COUNT, WORD_STYLES,
-  type Avoid, type Backdrop, type Camera, type NetStyle, type Rect, type Scenes, type WordStyle,
+  buildScenes, drawFrame, flicker, makeBackdrop, orbitPlace, rng, FOCAL, NET_STYLES, STATE_COUNT, TRANS_STYLES, WORD_STYLES,
+  type Avoid, type Backdrop, type Camera, type NetStyle, type Rect, type TransStyle, type Scenes, type WordStyle,
 } from './pixel-engine';
 
 type Cleanup = () => void;
@@ -27,6 +27,14 @@ function netStyle(): NetStyle {
   try { q = new URLSearchParams(window.location.search).get('n'); } catch { /* sin dirección */ }
   return NET_STYLES.includes(q as NetStyle) ? (q as NetStyle) : 'puentes';
 }
+
+/** Transición entre escenas: ?t=reordenar|dispersar|barrido en la dirección (para comparar); por defecto en profundidad. */
+function transFromUrl(): TransStyle {
+  let q: string | null = null;
+  try { q = new URLSearchParams(window.location.search).get('t'); } catch { /* sin dirección */ }
+  return TRANS_STYLES.includes(q as TransStyle) ? (q as TransStyle) : 'profundidad';
+}
+const transStyle = typeof window === 'undefined' ? 'profundidad' : transFromUrl();
 
 /* ————— Historia: capas a distintas profundidades y una cámara que avanza con el scroll ————— */
 
@@ -294,7 +302,7 @@ export function initStage(story: HTMLElement): Cleanup {
     if (!reduced && time - lastFlicker > 90) { flicker(backdrop, 0.012, rand); lastFlicker = time; }
     placeTexts(cam.pos);
     if (cam.pos < 1.05) updateCollab(time);
-    drawFrame(ctx, scenes, backdrop, cam, time, dpr, reduced, avoid);
+    drawFrame(ctx, scenes, backdrop, cam, time, dpr, reduced, avoid, transStyle);
     if (visible && !document.hidden && (!reduced || s !== target)) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };

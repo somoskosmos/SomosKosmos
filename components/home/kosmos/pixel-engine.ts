@@ -80,6 +80,10 @@ export type WordStyle = 'bloque' | 'puntos' | 'contorno' | 'trazo' | 'red';
 export const WORD_STYLES: WordStyle[] = ['bloque', 'puntos', 'contorno', 'trazo', 'red'];
 
 /** Variantes de la escena 03: circuito (red suelta), tres nodos (ideas, propósito, objetivos), un solo trazo, puentes entre grupos. */
+/** Cómo se pasa de una escena a la otra: en profundidad, los píxeles se reordenan, se dispersan y rearman, o un barrido celda por celda. */
+export type TransStyle = 'profundidad' | 'reordenar' | 'dispersar' | 'barrido';
+export const TRANS_STYLES: TransStyle[] = ['profundidad', 'reordenar', 'dispersar', 'barrido'];
+
 export type NetStyle = 'circuito' | 'nodos' | 'trazo' | 'puentes';
 export const NET_STYLES: NetStyle[] = ['circuito', 'nodos', 'trazo', 'puentes'];
 
@@ -582,6 +586,7 @@ export function drawFrame(
   dpr: number,
   reduced: boolean,
   avoid: Avoid[] = [],
+  trans: TransStyle = 'profundidad',
 ): void {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const bx = Math.round(-cam.x * 0.04 * dpr) - Math.round(sc.cell * dpr * 0.5);
@@ -619,51 +624,122 @@ export function drawFrame(
     ctx.globalAlpha = Math.min(1, a);
     ctx.fillRect(Math.round(sx * dpr - sq / 2), Math.round(sy * dpr - sq / 2), Math.round(sq), Math.round(sq));
   };
-  sc.layers.forEach((L, k) => {
-    const o = orbitPlace(k, cam.pos, sc.vw, sc.vh);
-    if (o.fade < 0.02) return;
-    for (let i = 0; i < L.n; i++) {
-      let c = L.c[i]!;
-      let r = L.r[i]!;
-      const ph = L.ph[i]!;
-      let a = L.a[i]! * o.fade;
-      if (!reduced) {
-        if (k === 1) {
-          c += Math.sin(T * 0.0011 + ph * 6.1) * 1.4;
-          r += Math.cos(T * 0.0009 + ph * 4.7) * 1.4;
-          a *= 1 - 0.45 * Math.pow(0.5 + 0.5 * Math.sin(T * 0.002 + ph * 9.3), 6);
-        } else if (k === 0) {
-          // el marco punteado "camina" (como una selección activa); lo demás respira
-          // el marco queda quieto y tenue; solo el píxel de la idea respira
-          if (L.a[i] === DASH) a = o.fade * 0.32;
-          else if (L.a[i] === DASH2) a = o.fade * 0.13;
-          else if (L.a[i]! > 0.9) a *= 0.72 + 0.28 * Math.sin(T * 0.003);
-        }
-        else if (k === 2) a *= 0.7 + 0.6 * Math.pow(Math.max(0, Math.sin(T * 0.0032 - (c + r) * 0.32)), 10);
-        else if (k === 3) a *= 0.78 + 0.22 * Math.sin(T * 0.0024 - c * 0.22);
-        else if (k === 4) {
-          const scan = ((T * 0.012) % (sc.rows + 30)) - 15;
-          const dist = Math.abs(r - scan);
-          a *= 0.72 + (dist < 3 ? 0.28 * (1 - dist / 3) : 0) + 0.08 * Math.sin(T * 0.004 + c * 0.5);
-        } else if (k === 5) { c -= click * sc.tip.k * 0.6; r -= click * sc.tip.k * 0.6; }
-      }
-      if (a < 0.02) continue;
-      put(c, r, L.z[i]!, a, o, k === 0);
+  // animación propia de cada capa (sin transición): posición y brillo de un píxel
+  const anim = (L: PixelLayer, k: number, i: number, fade: number): [number, number, number] => {
+    let c = L.c[i]!;
+    let r = L.r[i]!;
+    const ph = L.ph[i]!;
+    let a = L.a[i]! * fade;
+    if (!reduced) {
+      if (k === 1) {
+        c += Math.sin(T * 0.0011 + ph * 6.1) * 1.4;
+        r += Math.cos(T * 0.0009 + ph * 4.7) * 1.4;
+        a *= 1 - 0.45 * Math.pow(0.5 + 0.5 * Math.sin(T * 0.002 + ph * 9.3), 6);
+      } else if (k === 0) {
+        // el marco queda quieto y tenue; solo el píxel de la idea respira
+        if (L.a[i] === DASH) a = fade * 0.32;
+        else if (L.a[i] === DASH2) a = fade * 0.13;
+        else if (L.a[i]! > 0.9) a *= 0.72 + 0.28 * Math.sin(T * 0.003);
+      } else if (k === 2) a *= 0.7 + 0.6 * Math.pow(Math.max(0, Math.sin(T * 0.0032 - (c + r) * 0.32)), 10);
+      else if (k === 3) a *= 0.78 + 0.22 * Math.sin(T * 0.0024 - c * 0.22);
+      else if (k === 4) {
+        const scan = ((T * 0.012) % (sc.rows + 30)) - 15;
+        const dist = Math.abs(r - scan);
+        a *= 0.72 + (dist < 3 ? 0.28 * (1 - dist / 3) : 0) + 0.08 * Math.sin(T * 0.004 + c * 0.5);
+      } else if (k === 5) { c -= click * sc.tip.k * 0.6; r -= click * sc.tip.k * 0.6; }
     }
+    return [c, r, a];
+  };
+  const rings = (o: ReturnType<typeof orbitPlace>) => {
     // clics del cursor: anillos cuadrados que salen de la punta
-    if (k === 5 && !reduced) {
-      const ph = (T % 1800) / 1800;
-      for (let ring = 0; ring < 2; ring++) {
-        const p = (ph + ring * 0.5) % 1;
-        const R = Math.round(2 + p * 16);
-        const aR = (1 - p) * 0.7 * o.fade;
-        if (aR < 0.03) continue;
-        for (let j = -R; j <= R; j += 2) {
-          put(sc.tip.c + j, sc.tip.r - R, 0, aR, o); put(sc.tip.c + j, sc.tip.r + R, 0, aR, o);
-          put(sc.tip.c - R, sc.tip.r + j, 0, aR, o); put(sc.tip.c + R, sc.tip.r + j, 0, aR, o);
-        }
+    if (reduced) return;
+    const ph = (T % 1800) / 1800;
+    for (let ring = 0; ring < 2; ring++) {
+      const p = (ph + ring * 0.5) % 1;
+      const R = Math.round(2 + p * 16);
+      const aR = (1 - p) * 0.7 * o.fade;
+      if (aR < 0.03) continue;
+      for (let j = -R; j <= R; j += 2) {
+        put(sc.tip.c + j, sc.tip.r - R, 0, aR, o); put(sc.tip.c + j, sc.tip.r + R, 0, aR, o);
+        put(sc.tip.c - R, sc.tip.r + j, 0, aR, o); put(sc.tip.c + R, sc.tip.r + j, 0, aR, o);
       }
     }
-  });
+  };
+
+  if (trans === 'profundidad') {
+    sc.layers.forEach((L, k) => {
+      const o = orbitPlace(k, cam.pos, sc.vw, sc.vh);
+      if (o.fade < 0.02) return;
+      for (let i = 0; i < L.n; i++) {
+        const [c, r, a] = anim(L, k, i, o.fade);
+        if (a < 0.02) continue;
+        put(c, r, L.z[i]!, a, o, k === 0);
+      }
+      if (k === 5) rings(o);
+    });
+    ctx.globalAlpha = 1;
+    return;
+  }
+
+  // transiciones en el plano (sin profundidad): los mismos píxeles pasan de una escena a la otra
+  const flat = { th: 0, x: 0, y: 0, z: 0, fade: 1 };
+  const i0 = Math.min(sc.layers.length - 1, Math.floor(cam.pos));
+  const m = cam.pos - i0;
+  const drawLayer = (k: number, mul: number) => {
+    const L = sc.layers[k]!;
+    for (let i = 0; i < L.n; i++) {
+      const [c, r, a] = anim(L, k, i, mul);
+      if (a >= 0.02) put(c, r, 0, a, flat, k === 0);
+    }
+    if (k === 5) rings({ ...flat, fade: mul });
+  };
+  if (m < 0.001 || i0 >= sc.layers.length - 1) { drawLayer(i0, 1); ctx.globalAlpha = 1; return; }
+  const A = sc.layers[i0]!, B = sc.layers[i0 + 1]!;
+  const hash = (x: number, y: number) => { const h = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return h - Math.floor(h); };
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  if (trans === 'reordenar') {
+    // cada píxel de la escena que se va viaja a su lugar en la siguiente (con un leve escalonado)
+    for (let j = 0; j < B.n; j++) {
+      const [ca, ra, aa] = anim(A, i0, j % A.n, 1);
+      const [cb, rb, ab] = anim(B, i0 + 1, j, 1);
+      const t = ease(clamp((m - (B.ph[j]! / 1000) * 0.35) / 0.65));
+      put(ca + (cb - ca) * t, ra + (rb - ra) * t, 0, aa + (ab - aa) * t, flat);
+    }
+    for (let i = B.n; i < A.n; i++) { const [c, r, a] = anim(A, i0, i, 1 - ease(m)); if (a >= 0.02) put(c, r, 0, a, flat); }
+  } else if (trans === 'dispersar') {
+    // la escena se desarma en caos y del caos se arma la siguiente
+    const scat = (ph: number): [number, number] => [Math.floor(((ph * 7919) % 1000) / 1000 * sc.cols), Math.floor(((ph * 104729) % 1000) / 1000 * sc.rows)];
+    if (m < 0.5) {
+      const t = ease(m * 2);
+      for (let i = 0; i < A.n; i++) {
+        const [c, r, a] = anim(A, i0, i, 1);
+        const [sx, sy] = scat(A.ph[i]!);
+        put(c + (sx - c) * t, r + (sy - r) * t, 0, a * (1 - 0.5 * t), flat);
+      }
+    } else {
+      const t = ease((m - 0.5) * 2);
+      for (let j = 0; j < B.n; j++) {
+        const [c, r, a] = anim(B, i0 + 1, j, 1);
+        const [sx, sy] = scat(B.ph[j]!);
+        put(sx + (c - sx) * t, sy + (r - sy) * t, 0, a * (0.5 + 0.5 * t), flat);
+      }
+    }
+  } else {
+    // barrido: celda por celda, como un dithering que avanza de izquierda a derecha
+    const n = (c: number, r: number) => 0.6 * hash(Math.round(c), Math.round(r)) + 0.4 * (c / sc.cols);
+    const edge = 0.05;
+    for (let i = 0; i < A.n; i++) {
+      const [c, r, a] = anim(A, i0, i, 1);
+      const v = n(c, r);
+      if (v > m + edge) put(c, r, 0, a, flat, i0 === 0);
+      else if (v > m) put(c, r, 0, 1, flat);
+    }
+    for (let j = 0; j < B.n; j++) {
+      const [c, r, a] = anim(B, i0 + 1, j, 1);
+      const v = n(c, r);
+      if (v < m - edge) put(c, r, 0, a, flat);
+      else if (v < m) put(c, r, 0, Math.min(1, a + 0.5), flat);
+    }
+  }
   ctx.globalAlpha = 1;
 }
