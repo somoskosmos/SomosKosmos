@@ -126,24 +126,24 @@ const ES: KosmosHomeContent = {
     items: [
       {
         num: '01',
+        title: 'Branding',
+        text: 'Posicionamiento, identidad visual y sistemas de comunicación.',
+        price: 'Cotizamos por alcance',
+        href: pathFor('es', ['services', 'branding']),
+      },
+      {
+        num: '02',
         title: 'Diseño y desarrollo web',
         text: 'UX/UI, diseño y desarrollo de sitios rápidos, responsive y hechos a medida, sin plantillas.',
         price: price('Desde 650 €'),
         href: pathFor('es', ['services', 'websites']),
       },
       {
-        num: '02',
+        num: '03',
         title: 'SEO y plan mensual',
         text: 'Posicionamiento, contenido, ficha de Google, mantenimiento y cambios en tu web todo el año.',
         price: price('Desde 300 €/mes'),
         href: `${pathFor('es', ['services', 'websites'])}#pricing`,
-      },
-      {
-        num: '03',
-        title: 'Estrategia y branding',
-        text: 'Posicionamiento, identidad visual y sistemas de comunicación.',
-        price: 'Cotizamos por alcance',
-        href: pathFor('es', ['services', 'branding']),
       },
       {
         num: '04',
@@ -250,24 +250,24 @@ const EN: KosmosHomeContent = {
     items: [
       {
         num: '01',
+        title: 'Branding',
+        text: 'Positioning, visual identity and communication systems.',
+        price: 'Quoted by scope',
+        href: pathFor('en', ['services', 'branding']),
+      },
+      {
+        num: '02',
         title: 'Web design & development',
         text: 'UX/UI, design and development of fast, responsive, made-to-measure websites. No templates.',
         price: price('From €650'),
         href: pathFor('en', ['services', 'websites']),
       },
       {
-        num: '02',
+        num: '03',
         title: 'SEO & monthly plan',
         text: 'Search visibility, content, your Google profile, upkeep and changes to your website all year round.',
         price: price('From €300/month'),
         href: `${pathFor('en', ['services', 'websites'])}#pricing`,
-      },
-      {
-        num: '03',
-        title: 'Strategy & branding',
-        text: 'Positioning, visual identity and communication systems.',
-        price: 'Quoted by scope',
-        href: pathFor('en', ['services', 'branding']),
       },
       {
         num: '04',
