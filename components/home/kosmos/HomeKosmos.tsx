@@ -89,6 +89,9 @@ export function Square() {
   return <span className="ks-sq" aria-hidden="true" />;
 }
 
+/** "Iniciar un proyecto": el brief existe solo en español; en inglés, hasta que exista el suyo, abre un mail. */
+const briefHref = (locale: 'es' | 'en') => (locale === 'en' ? `mailto:${SITE.email}?subject=${encodeURIComponent('New project')}` : pathFor('es', ['brief']));
+
 export function KosmosHeader({ c, home = '#top', alt, skip = false }: { c: KosmosHomeContent; home?: string; alt?: string; skip?: boolean }) {
   const other = c.locale === 'es' ? 'en' : 'es';
   // en la home los enlaces son anclas; en otras páginas llevan a la home y a la sección
@@ -120,7 +123,7 @@ export function KosmosHeader({ c, home = '#top', alt, skip = false }: { c: Kosmo
         <Link href={alt ?? pathFor(other)} hrefLang={other} aria-label={c.header.switchAria} className="ks-hlink">
           {c.header.switchLang}
         </Link>
-        <a href={pathFor(c.locale, ['brief'])} data-cta="header" data-event="brief_click" className="ks-hcta">
+        <a href={briefHref(c.locale)} data-cta="header" data-event="brief_click" className="ks-hcta">
           <Square />
           <span className="ks-only-sm">{c.header.ctaShort}</span>
           <span className="ks-only-lg">{c.header.cta}</span>
@@ -135,7 +138,7 @@ export function KosmosHeader({ c, home = '#top', alt, skip = false }: { c: Kosmo
                 {label}
               </a>
             ))}
-            <a href={pathFor(c.locale, ['brief'])} data-cta="menu" data-event="brief_click" className="ks-btn ks-btn-light ks-menu-cta" data-menu-link="">
+            <a href={briefHref(c.locale)} data-cta="menu" data-event="brief_click" className="ks-btn ks-btn-light ks-menu-cta" data-menu-link="">
               {c.header.cta} <span aria-hidden="true">→</span>
             </a>
           </nav>
@@ -149,7 +152,7 @@ export function KosmosHeader({ c, home = '#top', alt, skip = false }: { c: Kosmo
 export function Ctas({ locale, start, call, light = false }: { locale: KosmosHomeContent['locale']; start: string; call: string; light?: boolean }) {
   return (
     <div className="ks-ctas">
-      <a href={pathFor(locale, ['brief'])} data-cta="brief" data-event="brief_click" className={`ks-btn${light ? ' ks-btn-light' : ''}`}>
+      <a href={briefHref(locale)} data-cta="brief" data-event="brief_click" className={`ks-btn${light ? ' ks-btn-light' : ''}`}>
         {start} <span aria-hidden="true">→</span>
       </a>
       <a
@@ -333,7 +336,7 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
                   );
                 })}
               </ol>
-              <a href={pathFor(c.locale, ['brief'])} data-cta="brief" data-event="brief_click" className="ks-tlink">
+              <a href={briefHref(c.locale)} data-cta="brief" data-event="brief_click" className="ks-tlink">
                 {c.about.more} →
               </a>
             </div>
