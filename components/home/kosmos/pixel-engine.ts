@@ -316,12 +316,64 @@ function piecesCells(zn: Zone, small: boolean): Pt[] {
   return pts;
 }
 
+// Marcas de las piezas del cierre (van en z, que en las transiciones planas no se usa como profundidad)
+const CUR = 1, BTN = 2, BAR = 3, CARD = 4;
+
 // Cursor de píxel (flecha clásica): X borde, o relleno.
 const CURSOR = [
   'X...........', 'XX..........', 'XoX.........', 'XooX........', 'XoooX.......', 'XooooX......', 'XoooooX.....',
   'XooooooX....', 'XoooooooX...', 'XooooooooX..', 'XoooooooooX.', 'XooooooXXXXX', 'XoooXooX....', 'XooXXooX....',
   'XoX..XooX...', 'XX...XooX...', 'X.....XooX..', '......XooX..', '.......XX...',
 ];
+
+/** Cierre en escritorio: el cursor hace clic en un botón grande y alrededor se ve que la web trabaja —
+ *  consultas que llegan (tarjetas arriba) y un gráfico de barras que sube (abajo). */
+function closingCells(zn: Zone): { pts: Pt[]; tip: { c: number; r: number; k: number } } {
+  const sub = (x: number, y: number, w: number, h: number): Zone => ({
+    c0: zn.c0 + Math.round(x * zn.fc), r0: zn.r0 + Math.round(y * zn.fr), fc: Math.round(w * zn.fc), fr: Math.round(h * zn.fr),
+  });
+  const cur = cursorCells(sub(0.14, 0.12, 0.52, 0.88));
+  const pts = cur.pts;
+  const t = cur.tip;
+  // botón: a la izquierda y arriba de la punta (no se pisa con el cuerpo del cursor)
+  const bx0 = Math.max(zn.c0, t.c - Math.round(zn.fc * 0.26) + 3); // nunca a la izquierda de su zona (ahí va el texto)
+  const bw = t.c + 3 - bx0, bh = Math.max(9, Math.round(t.k * 3.2));
+  const by0 = t.r - bh + 3;
+  for (let r = by0; r <= by0 + bh; r++) {
+    for (let c = bx0; c <= bx0 + bw; c++) {
+      const edge = r - by0 < 2 || by0 + bh - r < 2 || c - bx0 < 2 || bx0 + bw - c < 2;
+      if (edge) pts.push({ c, r, a: 0.95, z: BTN });
+      else if ((c + r) % 2 === 0) pts.push({ c, r, a: 0.22, z: BTN });
+    }
+  }
+  const midR = by0 + Math.round(bh / 2);
+  for (let c = bx0 + 5; c < bx0 + Math.round(bw * 0.62); c++) { pts.push({ c, r: midR, a: 0.85, z: BTN }); pts.push({ c, r: midR + 1, a: 0.85, z: BTN }); }
+  // consultas que llegan: tres tarjetas apiladas arriba a la derecha
+  const cards = sub(0.66, 0.02, 0.34, 0.36);
+  for (let i = 0; i < 3; i++) {
+    const h = Math.round(cards.fr / 3.4), y0 = cards.r0 + i * Math.round(cards.fr / 3), x0 = cards.c0 + i * 2, x1 = cards.c0 + cards.fc - (2 - i) * 2;
+    for (let r = y0; r <= y0 + h; r++) for (let c = x0; c <= x1; c++) {
+      const edge = r === y0 || r === y0 + h || c === x0 || c === x1;
+      if (edge) pts.push({ c, r, a: 0.7, z: CARD + i * 10 });
+    }
+    for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 3; dx++) pts.push({ c: x0 + 3 + dx, r: y0 + 3 + dy, a: 0.95, z: CARD + i * 10 });
+    for (let c = x0 + 9; c < x0 + Math.round((x1 - x0) * 0.75); c++) pts.push({ c, r: y0 + 3, a: 0.6, z: CARD + i * 10 });
+    for (let c = x0 + 9; c < x0 + Math.round((x1 - x0) * 0.5); c++) pts.push({ c, r: y0 + 5, a: 0.35, z: CARD + i * 10 });
+  }
+  // gráfico que sube: barras abajo a la derecha, cada una más alta que la anterior
+  const ch = sub(0.68, 0.6, 0.32, 0.38);
+  const n = 6, gap = 2, bwid = Math.max(3, Math.floor((ch.fc - gap * (n - 1)) / n));
+  for (let i = 0; i < n; i++) {
+    const hh = Math.round(ch.fr * (0.25 + (0.75 * i) / (n - 1)));
+    const x0 = ch.c0 + i * (bwid + gap);
+    for (let r = ch.r0 + ch.fr - hh; r < ch.r0 + ch.fr; r++) for (let c = x0; c < x0 + bwid; c++) {
+      const edge = c === x0 || c === x0 + bwid - 1 || r === ch.r0 + ch.fr - hh;
+      if (edge || (c + r) % 2 === 0) pts.push({ c, r, a: edge ? 0.9 : 0.3, z: BAR + i * 10 });
+    }
+  }
+  for (let c = ch.c0 - 2; c < ch.c0 + ch.fc + 2; c++) pts.push({ c, r: ch.r0 + ch.fr + 1, a: 0.5, z: BAR });
+  return { pts, tip: t };
+}
 
 /** Cierre: un cursor gigante de píxeles, listo para hacer clic. Devuelve también la punta. */
 function cursorCells(zn: Zone): { pts: Pt[]; tip: { c: number; r: number; k: number } } {
@@ -337,8 +389,8 @@ function cursorCells(zn: Zone): { pts: Pt[]; tip: { c: number; r: number; k: num
         for (let dx = 0; dx < k; dx++) {
           const c = left + rx * k + dx;
           const r = top + ry * k + dy;
-          if (v === 'X') { if (k < 3 || (dx % 2 === 0 && dy % 2 === 0)) pts.push({ c, r, a: 1 }); }
-          else if ((c + r) % 2 === 0) pts.push({ c, r, a: 0.3 });
+          if (v === 'X') { if (k < 3 || (dx % 2 === 0 && dy % 2 === 0)) pts.push({ c, r, a: 1, z: CUR }); }
+          else if ((c + r) % 2 === 0) pts.push({ c, r, a: 0.3, z: CUR });
         }
       }
     });
@@ -547,7 +599,7 @@ export function buildScenes(layout: Layout): Scenes {
 
   // 05: la marca en cada pieza · cierre: halo
   const L4 = piecesCells(fSys, small);
-  const cur = cursorCells(fClose);
+  const cur = small ? cursorCells(fClose) : closingCells(fClose);
 
   return { cols, rows, cell, vw, vh, layers: [L0, L1, L2, L3, L4, cur.pts].map((p) => toLayer(p, rand)), wordBox, tip: cur.tip };
 }
@@ -646,7 +698,13 @@ export function drawFrame(
         const scan = ((T * 0.012) % (sc.rows + 30)) - 15;
         const dist = Math.abs(r - scan);
         a *= 0.72 + (dist < 3 ? 0.28 * (1 - dist / 3) : 0) + 0.08 * Math.sin(T * 0.004 + c * 0.5);
-      } else if (k === 5) { c -= click * sc.tip.k * 0.6; r -= click * sc.tip.k * 0.6; }
+      } else if (k === 5) {
+        const tag = L.z[i]! % 10, idx = Math.floor(L.z[i]! / 10);
+        if (tag === CUR || L.z[i] === 0) { c -= click * sc.tip.k * 0.6; r -= click * sc.tip.k * 0.6; }
+        else if (tag === BTN) a = Math.min(1, a * (1 + click * 0.8));
+        else if (tag === BAR) a *= 0.75 + 0.35 * Math.max(0, Math.sin(T * 0.0025 - idx * 0.6));
+        else if (tag === CARD) a *= 0.55 + 0.45 * Math.max(0, Math.sin(T * 0.0016 - idx * 1.3));
+      }
     }
     return [c, r, a];
   };

@@ -137,7 +137,7 @@ export function initStage(story: HTMLElement): Cleanup {
       { x: -vw * 0.04, y: -vh * 0.06, w: vw * 1.08, h: vh * 1.12 }, // la red ocupa toda la pantalla y sale al corte
       { x: vw * 0.11, y: Math.max(hdr + u, blockTop), w: vw * 0.78, h: wordH },
       { x: 0, y: 0, w: vw, h: vh }, // las piezas usan toda la pantalla y salen al corte
-      { x: vw * 0.56, y: vh * 0.2, w: vw * 0.32, h: vh * 0.58 },
+      { x: vw * 0.46, y: vh * 0.14, w: vw * 0.5, h: vh * 0.74 }, // cierre: cursor, botón, consultas y gráfico
     ];
   };
 
