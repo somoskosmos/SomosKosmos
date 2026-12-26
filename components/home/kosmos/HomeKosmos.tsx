@@ -89,6 +89,14 @@ export function Square() {
 
 export function KosmosHeader({ c, home = '#top' }: { c: KosmosHomeContent; home?: string }) {
   const other = c.locale === 'es' ? 'en' : 'es';
+  // en la home los enlaces son anclas; en otras páginas llevan a la home y a la sección
+  const base = home === '#top' ? '' : home;
+  const links = [
+    [c.ids.services, c.header.nav.services],
+    [c.ids.work, c.header.nav.work],
+    [c.ids.about, c.header.nav.about],
+    [c.ids.contact, c.header.nav.contact],
+  ] as const;
   return (
     <header className="ks-hdr">
       <Link href={home} aria-label={c.header.homeAria} className="ks-logo">
@@ -97,6 +105,11 @@ export function KosmosHeader({ c, home = '#top' }: { c: KosmosHomeContent; home?
         </span>
         kosmos
       </Link>
+      <nav aria-label={c.header.navAria} className="ks-nav">
+        {links.map(([id, label]) => (
+          <a key={id} href={`${base}#${id}`} className="ks-nav-a">{label}</a>
+        ))}
+      </nav>
       <div className="ks-hdr-r">
         <Link href={pathFor(other)} hrefLang={other} aria-label={c.header.switchAria} className="ks-hlink">
           {c.header.switchLang}
@@ -106,6 +119,21 @@ export function KosmosHeader({ c, home = '#top' }: { c: KosmosHomeContent; home?
           <span className="ks-only-sm">{c.header.ctaShort}</span>
           <span className="ks-only-lg">{c.header.cta}</span>
         </a>
+        {/* celular: menú desplegable (funciona sin JS) */}
+        <details className="ks-menu">
+          <summary className="ks-menu-btn">{c.header.menu}</summary>
+          <nav aria-label={c.header.navAria} className="ks-menu-panel">
+            {links.map(([id, label], i) => (
+              <a key={id} href={`${base}#${id}`} data-menu-link="">
+                <span className="ks-menu-n">{String(i + 1).padStart(2, '0')}</span>
+                {label}
+              </a>
+            ))}
+            <a href={pathFor(c.locale, ['brief'])} data-cta="menu" data-event="brief_click" className="ks-btn ks-btn-light ks-menu-cta" data-menu-link="">
+              {c.header.cta} <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+        </details>
       </div>
     </header>
   );

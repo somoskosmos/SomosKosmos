@@ -27,7 +27,7 @@ export interface KosmosService {
 export interface KosmosHomeContent {
   locale: Locale;
   meta: { title: string; description: string; ogTitle: string; ogDescription: string };
-  header: { h1: string; cta: string; ctaShort: string; switchLang: string; switchAria: string; homeAria: string };
+  header: { h1: string; cta: string; ctaShort: string; switchLang: string; switchAria: string; homeAria: string; nav: { services: string; work: string; about: string; contact: string }; menu: string; navAria: string };
   hero: { lines: string[]; intro: string; meta: string[]; bar: [string, string, string] };
   marquee: string;
   process: { label: string; steps: { label: string; title: string; text: string }[] };
@@ -66,6 +66,9 @@ const ES: KosmosHomeContent = {
     switchLang: 'EN',
     switchAria: 'EN, English version',
     homeAria: 'Somos Kosmos, inicio',
+    nav: { services: 'Servicios', work: 'Casos', about: 'Nosotros', contact: 'Contacto' },
+    menu: 'Menú',
+    navAria: 'Navegación principal',
   },
   hero: {
     lines: ['Estudio de', 'branding y webs'],
@@ -187,6 +190,9 @@ const EN: KosmosHomeContent = {
     switchLang: 'ES',
     switchAria: 'ES, versión en español',
     homeAria: 'Somos Kosmos, home',
+    nav: { services: 'Services', work: 'Work', about: 'About', contact: 'Contact' },
+    menu: 'Menu',
+    navAria: 'Main navigation',
   },
   hero: {
     lines: ['Branding &', 'web studio'],

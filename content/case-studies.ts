@@ -86,7 +86,7 @@ export const CASE_TEXT: Record<string, Record<Locale, CaseText>> = {
   },
   'nude': {
    es: {
-    kind: "rebranding + diseño web · skincare",
+    kind: "web + SEO · skincare",
     lead: "Marca y sitio web para una marca de skincare natural.",
     tags: ["Identidad de marca", "Tipografía", "Sistema visual", "Experiencia digital", "Dirección de fotografía", "Packaging", "Redes"],
     task: "Rediseñar la identidad y presencia web de Nude, una marca de skincare natural. Necesitaban un sistema visual que reflejara sus valores (ingredientes honestos, fórmulas mínimas, sin aditivos innecesarios) y que destacara en un mercado saturado.",
@@ -95,7 +95,7 @@ export const CASE_TEXT: Record<string, Record<Locale, CaseText>> = {
     result: "Una marca fiel al producto. La experiencia web guía a los visitantes con claridad, y el sistema escala a nuevos productos y canales sin perder nitidez.",
    },
    en: {
-    kind: "rebrand + web design · skincare",
+    kind: "web + SEO · skincare",
     lead: "Brand and website for a natural skincare brand.",
     tags: ["Brand identity", "Typography", "Visual system", "Digital experience", "Photography direction", "Packaging", "Social media"],
     task: "Redesign the identity and web presence of Nude, a natural skincare brand. They needed a visual system that reflected their values—honest ingredients, minimal formulas, no unnecessary additives—while standing out in a crowded market. The goal was a brand that felt clean, trustworthy and distinctly ownable.",
@@ -186,7 +186,7 @@ export const CASE_TEXT: Record<string, Record<Locale, CaseText>> = {
   },
   'mareboats': {
    es: {
-    kind: "diseño web · turismo náutico en Hvar",
+    kind: "branding + web + SEO · turismo náutico en Hvar",
     lead: "Sitio web para MareBoats, empresa de tours privados en barco en Hvar.",
     tags: ["Identidad de marca", "Tipografía", "Sistema visual", "Experiencia digital"],
     task: "Diseñar la identidad visual y la presencia digital de MareBoats, una empresa de tours privados en barco en Hvar. El objetivo: comunicar una experiencia clara, atractiva y confiable para turistas internacionales.",
@@ -195,7 +195,7 @@ export const CASE_TEXT: Record<string, Record<Locale, CaseText>> = {
     result: "MareBoats cuenta ahora con una presencia digital alineada a su propuesta, facilitando la comunicación de sus tours y mejorando la experiencia de los usuarios interesados en reservar.",
    },
    en: {
-    kind: "web design · boat tours in Hvar",
+    kind: "branding + web + SEO · boat tours in Hvar",
     lead: "Website for MareBoats, a private boat tour company in Hvar.",
     tags: ["Brand identity", "Typography", "Visual system", "Digital experience"],
     task: "Design the visual identity and digital presence for MareBoats, a private boat tour company in Hvar. The goal was to create a clear, attractive and trustworthy experience for international visitors.",

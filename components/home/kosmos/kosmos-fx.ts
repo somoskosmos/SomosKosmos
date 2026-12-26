@@ -608,10 +608,26 @@ export function initPageFx(root: HTMLElement): Cleanup {
     root.querySelectorAll('[data-reveal]').forEach((el) => rio!.observe(el));
   }
 
+  // menú del celular: se cierra al elegir una opción o con Escape
+  const menu = root.querySelector<HTMLDetailsElement>('.ks-menu');
+  const closeMenu = () => { if (menu) menu.open = false; };
+  root.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', closeMenu));
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeMenu(); };
+  window.addEventListener('keydown', onKey);
+  // la sección que se está viendo queda marcada en la navegación
+  const navLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('.ks-nav-a'))
+    .map((a) => ({ a, el: document.getElementById(a.hash.slice(1)) }))
+    .filter((x) => x.el && a_inPage(x.a));
+
   let raf = 0;
   const update = () => {
     raf = 0;
     const y = window.scrollY;
+    const mid = window.innerHeight * 0.4;
+    navLinks.forEach(({ a, el }) => {
+      const r = el!.getBoundingClientRect();
+      a.classList.toggle('is-on', r.top <= mid && r.bottom > mid);
+    });
     if (header) {
       const probe = header.offsetHeight / 2;
       const dark = darks.some((d) => {
@@ -675,7 +691,13 @@ export function initPageFx(root: HTMLElement): Cleanup {
     root.classList.remove('ks-rv');
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', onScroll);
+    window.removeEventListener('keydown', onKey);
   };
+}
+
+/** El enlace apunta a una sección de esta misma página. */
+function a_inPage(a: HTMLAnchorElement) {
+  return a.pathname === window.location.pathname;
 }
 
 /** Arranca todo lo de la home sobre la raíz .ks. */
