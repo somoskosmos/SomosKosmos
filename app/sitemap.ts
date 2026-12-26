@@ -17,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: ['services', 'content-motion'], priority: 0.9 },
     { path: ['project'], priority: 0.7 },
     { path: ['brief'], priority: 0.7 },
-    { path: ['privacidad'], priority: 0.3 },
   ];
   const enRoutes: { path: string[]; priority?: number }[] = [
     { path: [], priority: 0.9 },
