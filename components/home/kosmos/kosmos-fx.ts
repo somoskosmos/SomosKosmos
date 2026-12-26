@@ -1,6 +1,7 @@
 // Animaciones de la home, en funciones sueltas (sin React) para poder usarlas también en vistas previas.
 // Todo es decorativo: el texto ya está completo en el HTML y se lee sin JS y con movimiento reducido.
 // Los píxeles siempre son cuadrados (fillRect).
+import { INK_LIFE, inkColorAt, inkHue, inkPts, inkSample } from './ink';
 import {
   buildScenes, drawFrame, flicker, makeBackdrop, orbitPlace, rng, CLOSE_STYLES, FOCAL, NET_STYLES, STATE_COUNT, TRANS_STYLES, WORD_STYLES,
   type Avoid, type Backdrop, type Camera, type CloseStyle, type NetStyle, type Rect, type TransStyle, type Scenes, type WordStyle,
@@ -339,7 +340,17 @@ export function initStage(story: HTMLElement): Cleanup {
     if (!reduced && time - lastFlicker > 90) { flicker(backdrop, 0.012, rand); lastFlicker = time; }
     placeTexts(cam.pos);
     if (cam.pos < 1.05) updateCollab(time);
-    drawFrame(ctx, scenes, backdrop, cam, time, dpr, reduced, avoid, transStyle);
+    // la estela de color del cursor también tiñe los píxeles de la ilustración
+    let tint: ((x: number, y: number) => string | null) | undefined;
+    if (!reduced && !touch) {
+      const now = performance.now();
+      const ink = inkSample(now);
+      if (ink.length) {
+        const rc = canvas.getBoundingClientRect();
+        tint = (x, y) => inkColorAt(rc.left + x, rc.top + y, now, ink);
+      }
+    }
+    drawFrame(ctx, scenes, backdrop, cam, time, dpr, reduced, avoid, transStyle, tint);
     if (visible && !document.hidden && (!reduced || s !== target)) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
@@ -756,8 +767,7 @@ export function initInk(root: HTMLElement): Cleanup {
   if (reducedNow() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {};
   const els = Array.from(root.querySelectorAll<HTMLElement>(INK_SEL));
   if (!els.length) return () => {};
-  const LIFE = 900; // ms que dura la estela
-  const pts: { x: number; y: number; t: number }[] = [];
+  const pts = inkPts;
   const visible = new Set<HTMLElement>();
   const painted = new Set<HTMLElement>();
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -766,7 +776,6 @@ export function initInk(root: HTMLElement): Cleanup {
   }));
   els.forEach((el) => io.observe(el));
   let raf = 0, hx = -1e4, hy = -1e4;
-  const started = performance.now();
   const clear = (el: HTMLElement) => {
     if (!painted.has(el)) return;
     painted.delete(el);
@@ -784,12 +793,8 @@ export function initInk(root: HTMLElement): Cleanup {
   const frame = () => {
     raf = 0;
     const now = performance.now();
-    while (pts.length && now - pts[0]!.t > LIFE) pts.shift();
-    if (pts.length > 48) pts.splice(0, pts.length - 48);
-    // hasta 9 muestras de la estela, de la más vieja a la más nueva
-    const step = Math.max(1, Math.ceil(pts.length / 9));
-    const sample = pts.filter((_, i) => i % step === 0 || i === pts.length - 1);
-    const hue = (((now - started) / 6000) * 360 + 250) % 360; // arranca en violeta y recorre el círculo
+    const sample = inkSample(now); // hasta 9 muestras, de la más vieja a la más nueva
+    const hue = inkHue(now);
     // lecturas primero, escrituras después
     const jobs: [HTMLElement, string | null][] = [];
     visible.forEach((el) => {
@@ -797,7 +802,7 @@ export function initInk(root: HTMLElement): Cleanup {
       const near = sample.some((p) => p.x > r.left - 140 && p.x < r.right + 140 && p.y > r.top - 140 && p.y < r.bottom + 140);
       if (!near) { jobs.push([el, null]); return; }
       const g = sample.map((p) => {
-        const k = 1 - (now - p.t) / LIFE; // 1 recién pasado, 0 a punto de irse
+        const k = 1 - (now - p.t) / INK_LIFE; // 1 recién pasado, 0 a punto de irse
         const rad = Math.round(36 + 74 * k);
         const h = Math.round((hue - (1 - k) * 90 + 360) % 360);
         const a = (0.95 * k).toFixed(2);

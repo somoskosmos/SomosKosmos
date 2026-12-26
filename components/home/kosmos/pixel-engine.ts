@@ -706,6 +706,7 @@ export function drawFrame(
   reduced: boolean,
   avoid: Avoid[] = [],
   trans: TransStyle = 'profundidad',
+  tint?: (x: number, y: number) => string | null, // color de la estela del cursor en (x, y), o null
 ): void {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const bx = Math.round(-cam.x * 0.04 * dpr) - Math.round(sc.cell * dpr * 0.5);
@@ -741,7 +742,10 @@ export function drawFrame(
     const sq = Math.max(1, size * 0.68 * dpr);
     if (sx < -size || sy < -size || sx > sc.vw + size || sy > sc.vh + size) return;
     ctx.globalAlpha = Math.min(1, a);
+    const col = tint ? tint(sx, sy) : null;
+    if (col) ctx.fillStyle = col;
     ctx.fillRect(Math.round(sx * dpr - sq / 2), Math.round(sy * dpr - sq / 2), Math.round(sq), Math.round(sq));
+    if (col) ctx.fillStyle = '#f2f2f0';
   };
   // animación propia de cada capa (sin transición): posición y brillo de un píxel
   const anim = (L: PixelLayer, k: number, i: number, fade: number): [number, number, number] => {
