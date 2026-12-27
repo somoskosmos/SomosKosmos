@@ -26,7 +26,6 @@
 .sv-inc { display: block; margin-top: 4px; color: var(--ks-ink); }
 .sv-rows a:focus-visible { outline: 2px solid var(--ks-ink); outline-offset: 3px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .sv-rows a:hover .sv-row-end { transform: translateX(6px); } }
-.ks a.sv-all { display: inline-block; margin-top: 28px; }
 
 /* ——— Cómo trabajamos, en la grilla oscura ——— */
 .sv-how { padding: 90px var(--pad) 130px; background: #0e0e0e; color: #f2f2f0; }

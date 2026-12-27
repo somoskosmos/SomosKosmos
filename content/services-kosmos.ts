@@ -61,7 +61,7 @@ const ES: Record<ServiceSlug, ServiceContent> = {
       label: 'SEO y plan mensual',
       text: 'Una web publicada recién empieza. Con el plan mensual nos ocupamos todo el año del SEO, el contenido, tu ficha de Google y los cambios en tu web, con un informe cada mes.',
     },
-    work: ['mareboats', 'calmo', 'the-red-guild', 'ethperience', 'fede-garcia', 'deltarowling'],
+    work: ['mareboats', 'nude', 'calmo', 'the-red-guild'],
     plans: true,
     steps: [
       { title: 'Brief', text: 'Un cuestionario para entender tu negocio, tus objetivos y tus referencias.' },
@@ -104,7 +104,7 @@ const ES: Record<ServiceSlug, ServiceContent> = {
       { title: 'Archivos editables', text: 'Al final del proyecto, la marca es tuya, con todos sus archivos.' },
     ],
     note: 'Si también necesitás la web, trabajamos marca y sitio en paralelo, con el mismo equipo.',
-    work: ['security-alliance', 'nude', 'orbita', 'pancito', 'calmo', 'the-red-guild'],
+    work: ['calmo', 'the-red-guild', 'nude', 'mareboats'],
     steps: [
       { title: 'Brief', text: 'Un cuestionario para entender el negocio, el cliente y la competencia.' },
       { title: 'Moodboard', text: 'Dirección visual y referencias, antes de diseñar.' },
@@ -230,7 +230,7 @@ const EN: Record<ServiceSlug, ServiceContent> = {
       label: 'SEO & monthly plan',
       text: 'Launch day is just the start. With the monthly plan we look after your SEO, content, Google profile and website changes all year round, with a report every month.',
     },
-    work: ['mareboats', 'calmo', 'the-red-guild', 'ethperience', 'fede-garcia', 'deltarowling'],
+    work: ['mareboats', 'nude', 'calmo', 'the-red-guild'],
     plans: true,
     steps: [
       { title: 'Brief', text: 'A questionnaire to understand your business, goals and references.' },
@@ -273,7 +273,7 @@ const EN: Record<ServiceSlug, ServiceContent> = {
       { title: 'Editable files', text: 'When the project ends, the brand is yours, with all its files.' },
     ],
     note: 'If you also need a website, we work on brand and site in parallel, with the same team.',
-    work: ['security-alliance', 'nude', 'orbita', 'pancito', 'calmo', 'the-red-guild'],
+    work: ['calmo', 'the-red-guild', 'nude', 'mareboats'],
     steps: [
       { title: 'Brief', text: 'A questionnaire to understand the business, the customer and the competition.' },
       { title: 'Moodboard', text: 'Visual direction and references, before designing.' },

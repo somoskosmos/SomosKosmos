@@ -49,6 +49,7 @@ Pendiente:
 - Cada una: descripción, qué incluye, cómo trabajamos, preguntas y un contacto igual para todas. Ilustración de píxeles propia.
 - Sin dron y sin "en código" (decisiones de Coti). Diseño web muestra los planes sin montos (pedido de Coti: no condicionar
   cada propuesta), y diseño web, branding y contenido listan proyectos con enlace a cada caso (decisión de Fede). Los H1 no cambiaron. `#pricing` lleva al bloque "SEO y plan mensual".
+- Proyectos en los servicios: solo MareBoats, Nude, Calmo y The Red Guild por ahora (pedido de Coti). Cada plan lleva al contacto de la página.
 - Los componentes de `components/sections/` quedan en el repo sin uso.
 
 ## 2026-12-27 · Márgenes, retícula e ilustraciones (pedido de Coti)

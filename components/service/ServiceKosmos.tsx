@@ -20,8 +20,8 @@ import { ServiceArt } from './ServiceArt';
 // Server component: todo el texto está en el HTML; las animaciones son decorativas (kosmos-fx y CSS).
 
 const T = {
-  es: { services: 'Servicios', about: 'El servicio', includes: 'Qué incluye', how: 'Cómo trabajamos', faq: 'Preguntas frecuentes', work: 'Proyectos', all: 'Ver todos los proyectos', plans: 'Planes', quote: 'Cotizamos cada proyecto por alcance. Te pasamos el número en la primera llamada.' },
-  en: { services: 'Services', about: 'The service', includes: 'What’s included', how: 'How we work', faq: 'FAQs', work: 'Projects', all: 'See all projects', plans: 'Plans', quote: 'We quote every project by scope. You get the number on the first call.' },
+  es: { services: 'Servicios', about: 'El servicio', includes: 'Qué incluye', how: 'Cómo trabajamos', faq: 'Preguntas frecuentes', work: 'Proyectos', plans: 'Planes', quote: 'Cotizamos cada proyecto por alcance. Te pasamos el número en la primera llamada.' },
+  en: { services: 'Services', about: 'The service', includes: 'What’s included', how: 'How we work', faq: 'FAQs', work: 'Projects', plans: 'Plans', quote: 'We quote every project by scope. You get the number on the first call.' },
 } as const;
 
 function Block({ id, label, className = '', children }: { id: string; label: string; className?: string; children: React.ReactNode }) {
@@ -91,7 +91,6 @@ export function ServiceKosmos({ slug, locale }: { slug: ServiceSlug; locale: Loc
                 </li>
               ))}
             </ul>
-            <Link href={pathFor(locale, ['project'])} className="ks-tlink sv-all" data-reveal="">{t.all} →</Link>
           </Block>
         ) : null}
         {s.extra ? <Block id={s.extra.id} label={s.extra.label}><p className="kc-big" data-reveal="">{s.extra.text}</p></Block> : null}
@@ -100,14 +99,14 @@ export function ServiceKosmos({ slug, locale }: { slug: ServiceSlug; locale: Loc
             <ul className="sv-rows sv-plans">
               {plans.map((p) => (
                 <li key={p.id} data-reveal="">
-                  <Link href={`${pathFor(locale, ['brief'])}?plan=${p.id}`} data-cta={`plan-${p.id}`} data-event="brief_click">
+                  <a href={`#${c.ids.contact}`} data-cta={`plan-${p.id}`}>
                     <h3>{p.name}</h3>
                     <p>
                       {p.lead}
                       <span className="sv-inc">{p.details.join(' · ')}</span>
                     </p>
                     {showPrices ? <span className="sv-row-end">{p.price}</span> : <span className="sv-row-end" aria-hidden="true">→</span>}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
