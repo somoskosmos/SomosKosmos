@@ -15,6 +15,8 @@ export interface CaseRecording {
 
 export interface CaseMedia {
   cover?: string;
+  /** portada para celular (4:3), si la de escritorio se corta mal */
+  coverMobile?: string;
   gallery?: CaseImage[];
   /** imagen del caso cuando aparece como "siguiente caso" (4:3) */
   next?: string;
@@ -27,6 +29,7 @@ export interface CaseMedia {
 }
 
 const NUDE = '/projects/nude';
+const CALMO = '/projects/calmo';
 
 export const CASE_MEDIA: Record<string, CaseMedia> = {
   nude: {
@@ -44,6 +47,25 @@ export const CASE_MEDIA: Record<string, CaseMedia> = {
       color: '#dba38a',
       desktop: { video: `${NUDE}/web-desktop.mp4`, poster: `${NUDE}/web-desktop.webp` },
       mobile: { video: `${NUDE}/web-mobile.mp4`, poster: `${NUDE}/web-mobile.webp` },
+    },
+  },
+  calmo: {
+    cover: `${CALMO}/portada.webp`,
+    coverMobile: `${CALMO}/portada-mobile.webp`,
+    gallery: [
+      { src: `${CALMO}/galeria-1.webp`, mobile: `${CALMO}/galeria-1-mobile.webp` },
+      { src: `${CALMO}/galeria-2.webp` },
+      { src: `${CALMO}/galeria-3.webp` },
+      { src: `${CALMO}/galeria-4.webp` },
+      { src: `${CALMO}/galeria-5.webp` },
+      { src: `${CALMO}/galeria-6.webp` },
+      { src: `${CALMO}/galeria-7.webp`, mobile: `${CALMO}/siguiente.webp` },
+    ],
+    next: `${CALMO}/siguiente.webp`,
+    web: {
+      color: '#c6b3c2',
+      desktop: { video: `${CALMO}/web-desktop.mp4`, poster: `${CALMO}/web-desktop.webp` },
+      mobile: { video: `${CALMO}/web-mobile.mp4`, poster: `${CALMO}/web-mobile.webp` },
     },
   },
 };
