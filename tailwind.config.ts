@@ -9,7 +9,7 @@ const config: Config = {
     './lib/**/*.{ts,tsx}',
   ],
   theme: {
-    container: { center: true, padding: '1.5rem', screens: { '2xl': '1160px' } },
+    container: { center: true, padding: { DEFAULT: 'clamp(1.5rem, calc(26.67vw - 4.5rem), 2rem)', md: '4rem', lg: '7rem' }, screens: { '2xl': '1384px' } },
     extend: {
       colors: {
         bg: 'var(--color-bg)',

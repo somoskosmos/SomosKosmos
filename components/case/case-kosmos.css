@@ -78,11 +78,11 @@ html.kc-hold .kc.ks-rv .kc-hero [data-reveal]:not(.kc-name).in { opacity: 0; tra
 
 /* ——— Bloques de texto ——— */
 .kc-block {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 24px;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: 24px;
   padding: 150px var(--pad) 0; scroll-margin-top: calc(var(--hdr) + 70px);
 }
 .kc-block > .ks-label { grid-column: 1 / 4; align-self: start; }
-.kc-block-body { grid-column: 4 / 12; }
+.kc-block-body { grid-column: 4 / 13; }
 .kc-big { margin: 0; font-size: clamp(26px, 2.5vw, 40px); line-height: 1.18; letter-spacing: -0.025em; font-weight: 400; }
 
 /* qué hicimos: cada disciplina como un objeto seleccionado */
@@ -101,7 +101,7 @@ html.kc-hold .kc.ks-rv .kc-hero [data-reveal]:not(.kc-name).in { opacity: 0; tra
 
 /* ——— Galería desestructurada ——— */
 .kc-gal {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 80px; align-items: start;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: 80px; align-items: start;
   padding: 160px var(--pad) 0; scroll-margin-top: calc(var(--hdr) + 70px);
 }
 .kc-gi { margin: 0; }
@@ -143,7 +143,7 @@ html.kc-hold .kc.ks-rv .kc-hero [data-reveal]:not(.kc-name).in { opacity: 0; tra
 .kc-web-btn:focus-visible { outline: 2px solid var(--ks-ink); outline-offset: 3px; }
 
 /* ——— La solución: puntos numerados ——— */
-.kc-items { list-style: none; padding: 0; margin: 72px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.kc-items { list-style: none; padding: 0; margin: 72px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--gut); }
 .kc-items li { border-top: 1px solid var(--ks-line); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
 .kc-items-n { font-size: 13px; color: var(--ks-grey); }
 .kc-items h3 { margin: 0; font-size: 21px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 450; }
@@ -156,7 +156,7 @@ html.kc-hold .kc.ks-rv .kc-hero [data-reveal]:not(.kc-name).in { opacity: 0; tra
 
 /* ——— Siguiente caso ——— */
 .kc-next { padding: 150px var(--pad) 170px; }
-.kc-next-link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; row-gap: 18px; align-items: end; color: inherit; }
+.kc-next-link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gut); row-gap: 18px; align-items: end; color: inherit; }
 .kc-next-link > .ks-label { grid-column: 1; }
 .kc-next-name { grid-column: 1; font-size: clamp(48px, 6vw, 96px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 430; }
 .kc-next-lead { grid-column: 1; font-size: 17px; color: var(--ks-grey); max-width: 36ch; }
