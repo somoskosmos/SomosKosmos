@@ -5,8 +5,10 @@ export interface CaseImage {
   src: string;
   /** versión para celular, con su propio encuadre */
   mobile?: string;
-  /** a todo el ancho y entera, con su proporción (ej. '16 / 9'), sin importar su lugar en la galería */
-  full?: string;
+  /** lugar propio en la galería, sin importar su orden: a todo el ancho, o a la derecha de la imagen anterior */
+  place?: 'wide' | 'side';
+  /** proporción con la que se ve entera (ej. '16 / 9'); va junto con `place` */
+  ratio?: string;
   /** qué se ve en la imagen; si falta, el texto alternativo es "imagen N" */
   alt?: { es: string; en: string };
 }
@@ -69,10 +71,10 @@ export const CASE_MEDIA: Record<string, CaseMedia> = {
       { src: `${CALMO}/galeria-5.webp` },
       { src: `${CALMO}/galeria-6.webp` },
       {
-        src: `${CALMO}/construccion-logo.webp`, mobile: `${CALMO}/construccion-logo-mobile.webp`, full: '2560 / 924',
+        src: `${CALMO}/construccion-logo.webp`, place: 'side', ratio: '1640 / 1510',
         alt: { es: 'construcción del logo con sus proporciones', en: 'logo construction with its proportions' },
       },
-      { src: `${CALMO}/galeria-7.webp`, mobile: `${CALMO}/siguiente.webp`, full: '16 / 9' },
+      { src: `${CALMO}/galeria-7.webp`, mobile: `${CALMO}/siguiente.webp`, place: 'wide', ratio: '16 / 9' },
     ],
     next: `${CALMO}/siguiente.webp`,
     web: {
