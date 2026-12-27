@@ -47,7 +47,8 @@ Pendiente:
 ## 2026-12-27 · Páginas de servicio con el estilo de la home (pedido de Coti)
 - Diseño web, Branding, Contenido para redes y Automatizaciones, en español e inglés, en las mismas direcciones de antes.
 - Cada una: descripción, qué incluye, cómo trabajamos, preguntas y un contacto igual para todas. Ilustración de píxeles propia.
-- Sin precios, sin dron y sin "en código" (decisiones de Coti). Los H1 no cambiaron. `#pricing` lleva al bloque "SEO y plan mensual".
+- Sin dron y sin "en código" (decisiones de Coti). Diseño web muestra los precios "desde" y las páginas de diseño web, branding
+  y contenido listan proyectos con enlace a cada caso (decisión de Fede). Los H1 no cambiaron. `#pricing` lleva al bloque "SEO y plan mensual".
 - Los componentes de `components/sections/` quedan en el repo sin uso.
 
 ## 2026-12-27 · Márgenes, retícula e ilustraciones (pedido de Coti)

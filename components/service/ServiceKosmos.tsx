@@ -6,6 +6,8 @@ import Link from 'next/link';
 import type { Locale } from '@/lib/site';
 import { pathFor } from '@/lib/urls';
 import type { ServiceSlug } from '@/content/services';
+import { projects } from '@/content/projects';
+import { getPlans, showPrices } from '@/content/plans';
 import { SERVICE_CONTACT, SERVICE_PAGES } from '@/content/services-kosmos';
 import { KOSMOS_HOME } from '@/content/home-kosmos';
 import { kosmosSans, kosmosMono } from '@/components/home/kosmos/fonts';
@@ -18,8 +20,8 @@ import { ServiceArt } from './ServiceArt';
 // Server component: todo el texto está en el HTML; las animaciones son decorativas (kosmos-fx y CSS).
 
 const T = {
-  es: { services: 'Servicios', about: 'El servicio', includes: 'Qué incluye', how: 'Cómo trabajamos', faq: 'Preguntas frecuentes' },
-  en: { services: 'Services', about: 'The service', includes: 'What’s included', how: 'How we work', faq: 'FAQs' },
+  es: { services: 'Servicios', about: 'El servicio', includes: 'Qué incluye', how: 'Cómo trabajamos', faq: 'Preguntas frecuentes', work: 'Proyectos', all: 'Ver todos los proyectos', plans: 'Cuánto cuesta' },
+  en: { services: 'Services', about: 'The service', includes: 'What’s included', how: 'How we work', faq: 'FAQs', work: 'Projects', all: 'See all projects', plans: 'Pricing' },
 } as const;
 
 function Block({ id, label, className = '', children }: { id: string; label: string; className?: string; children: React.ReactNode }) {
@@ -35,6 +37,8 @@ export function ServiceKosmos({ slug, locale }: { slug: ServiceSlug; locale: Loc
   const t = T[locale];
   const s = SERVICE_PAGES[locale][slug];
   const home = pathFor(locale);
+  const work = (s.work ?? []).flatMap((w) => projects.find((p) => p.slug === w) ?? []);
+  const plans = s.plans && showPrices ? getPlans(locale) : [];
   const base = KOSMOS_HOME[locale];
   const c = { ...base, contact: { ...base.contact, ...SERVICE_CONTACT[locale] } };
 
@@ -74,7 +78,38 @@ export function ServiceKosmos({ slug, locale }: { slug: ServiceSlug; locale: Loc
           </ul>
           {s.note ? <p className="sv-note" data-reveal="">{s.note}</p> : null}
         </Block>
+        {work.length ? (
+          <Block id="work" label={t.work}>
+            <ul className="sv-rows">
+              {work.map((p) => (
+                <li key={p.slug} data-reveal="">
+                  <Link href={pathFor(locale, ['project', p.slug])}>
+                    <h3>{locale === 'es' ? p.name : (p.nameEN ?? p.name)}</h3>
+                    <p>{locale === 'es' ? p.oneLine : (p.oneLineEN ?? p.oneLine)}</p>
+                    <span className="sv-row-end" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href={pathFor(locale, ['project'])} className="ks-tlink sv-all" data-reveal="">{t.all} →</Link>
+          </Block>
+        ) : null}
         {s.extra ? <Block id={s.extra.id} label={s.extra.label}><p className="kc-big" data-reveal="">{s.extra.text}</p></Block> : null}
+        {plans.length ? (
+          <Block id="planes" label={t.plans}>
+            <ul className="sv-rows sv-plans">
+              {plans.map((p) => (
+                <li key={p.id} data-reveal="">
+                  <Link href={`${pathFor(locale, ['brief'])}?plan=${p.id}`} data-cta={`plan-${p.id}`} data-event="brief_click">
+                    <h3>{p.name}</h3>
+                    <p>{p.lead}</p>
+                    <span className="sv-row-end">{p.price}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Block>
+        ) : null}
         <div className="kc-gap" aria-hidden="true" />
 
         <Band from="#f7f7f7" to="#0e0e0e" />
