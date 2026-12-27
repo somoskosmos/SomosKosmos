@@ -67,7 +67,7 @@ export function CaseKosmos({ project, text, locale }: { project: ProjectCase; te
   const media = CASE_MEDIA[project.slug];
   const cover = media?.cover ?? project.image;
   const gallery: CaseImage[] = media?.gallery ?? (project.gallery ?? []).map((src) => ({ src }));
-  const web = media?.web;
+  const web = (locale === 'en' ? media?.webEN : undefined) ?? media?.web;
   const next = nextCase(project.slug);
   const nextText = next ? caseText(next.slug, locale) : undefined;
   const nextImage = next ? CASE_MEDIA[next.slug]?.next ?? next.image : undefined;
@@ -164,13 +164,13 @@ export function CaseKosmos({ project, text, locale }: { project: ProjectCase; te
         {gallery.length ? (
           // con pocas imágenes (suelen ser mosaicos largos) se muestran enteras, sin recortar
           <section id={ids.gallery} className={`kc-gal${gallery.length <= 2 ? ' kc-gal-full' : ''}`} aria-label={`${name}: ${t.gallery}`}>
-            {gallery.map(({ src, mobile }, i) => (
+            {gallery.map(({ src, mobile, alt }, i) => (
               <figure key={src} className={`kc-gi${mobile ? ' kc-gi-alt' : ''}`} data-reveal="" style={{ '--d': i % 3 } as React.CSSProperties}>
                 <div className="kc-gi-img" data-speed={[0, 0.06, -0.04, 0.05, -0.03, 0.04][i % 6]}>
                   <picture>
                     {mobile ? <source media="(max-width: 767px)" srcSet={mobile} /> : null}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={`${name}, ${t.image} ${i + 1}`} loading="lazy" decoding="async" />
+                    <img src={src} alt={`${name}, ${alt?.[locale] ?? `${t.image} ${i + 1}`}`} loading="lazy" decoding="async" />
                   </picture>
                 </div>
               </figure>

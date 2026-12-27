@@ -5,12 +5,22 @@ export interface CaseImage {
   src: string;
   /** versión para celular, con su propio encuadre */
   mobile?: string;
+  /** qué se ve en la imagen; si falta, el texto alternativo es "imagen N" */
+  alt?: { es: string; en: string };
 }
 
 /** Grabación de la web recorriéndose sola. La imagen fija se ve mientras carga, sin JS y con movimiento reducido. */
 export interface CaseRecording {
   video: string;
   poster: string;
+}
+
+/** La web del cliente, en su versión de escritorio y de celular. */
+export interface CaseWebMedia {
+  /** color de fondo, tomado de la marca del cliente */
+  color: string;
+  desktop: CaseRecording;
+  mobile: CaseRecording;
 }
 
 export interface CaseMedia {
@@ -20,12 +30,9 @@ export interface CaseMedia {
   gallery?: CaseImage[];
   /** imagen del caso cuando aparece como "siguiente caso" (4:3) */
   next?: string;
-  web?: {
-    /** color de fondo, tomado de la marca del cliente */
-    color: string;
-    desktop: CaseRecording;
-    mobile: CaseRecording;
-  };
+  web?: CaseWebMedia;
+  /** la web en inglés, para la versión en inglés del caso; si falta, se usa `web` */
+  webEN?: CaseWebMedia;
 }
 
 const NUDE = '/projects/nude';
@@ -56,7 +63,7 @@ export const CASE_MEDIA: Record<string, CaseMedia> = {
       { src: `${CALMO}/galeria-1.webp`, mobile: `${CALMO}/galeria-1-mobile.webp` },
       { src: `${CALMO}/galeria-2.webp` },
       { src: `${CALMO}/galeria-3.webp` },
-      { src: `${CALMO}/galeria-4.webp` },
+      { src: `${CALMO}/galeria-4-flores.webp`, alt: { es: 'flores blancas y rosadas en movimiento', en: 'white and pink flowers in motion' } },
       { src: `${CALMO}/galeria-5.webp` },
       { src: `${CALMO}/galeria-6.webp` },
       { src: `${CALMO}/galeria-7.webp`, mobile: `${CALMO}/siguiente.webp` },
@@ -66,6 +73,11 @@ export const CASE_MEDIA: Record<string, CaseMedia> = {
       color: '#c6b3c2',
       desktop: { video: `${CALMO}/web-desktop.mp4`, poster: `${CALMO}/web-desktop.webp` },
       mobile: { video: `${CALMO}/web-mobile.mp4`, poster: `${CALMO}/web-mobile.webp` },
+    },
+    webEN: {
+      color: '#c6b3c2',
+      desktop: { video: `${CALMO}/web-desktop-en.mp4`, poster: `${CALMO}/web-desktop-en.webp` },
+      mobile: { video: `${CALMO}/web-mobile-en.mp4`, poster: `${CALMO}/web-mobile-en.webp` },
     },
   },
   // mismas imágenes de projects.ts, en un formato mucho más liviano
