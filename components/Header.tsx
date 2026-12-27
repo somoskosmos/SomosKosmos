@@ -51,7 +51,7 @@ export function Header({
     : { services: 'services', plans: 'plans', cases: 'work', contact: 'contact' };
   return (
     <header
-      className={`site-header ${variant === 'page' ? 'sticky' : 'fixed'} left-0 right-0 top-0 z-50 flex items-center gap-1.5 px-3 py-3 sm:gap-3 sm:px-6 sm:py-4`}
+      className={`site-header ${variant === 'page' ? 'sticky' : 'fixed'} left-0 right-0 top-0 z-50 flex items-center gap-1.5 px-3 py-3 min-[380px]:px-8 sm:gap-3 sm:py-4 md:px-16 lg:px-28`}
     >
       <div className="flex min-w-0 flex-1 md:basis-0">
         <Link
