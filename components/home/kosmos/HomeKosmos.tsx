@@ -293,7 +293,6 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
         <section id={c.ids.work} className="ks-sec" aria-labelledby="ks-work-h">
           <div className="ks-sec-top">
             <h2 id="ks-work-h" className="ks-label" data-reveal=""><Square />{c.work.label}</h2>
-            <Link href={c.work.allHref} className="ks-tlink" data-reveal="">{c.work.all} →</Link>
           </div>
           <ul className="ks-work">
             {c.work.items.map((p, i) => (

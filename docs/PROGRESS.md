@@ -59,4 +59,5 @@ Pendiente:
 ## 2026-12-27 · Las páginas que seguían con el estilo anterior (pedido de Coti)
 - Formulario, todos los proyectos, privacidad y 404 pasan al lenguaje de la home, en español e inglés. Mismos textos, H1 y direcciones.
 - Todos los proyectos: arriba los que tienen imágenes nuevas (la selección de la home), abajo el resto en una lista. Se va la esfera.
+- La home ya no enlaza a "Todos los proyectos" (pedido de Coti): alcanza con la sección Proyectos, la del menú.
 - Revisados todos los enlaces internos: ninguna página enlazada queda con el estilo anterior.

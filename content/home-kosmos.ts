@@ -41,7 +41,7 @@ export interface KosmosHomeContent {
   scenes: StoryScene[];
   closing: { statement: string; cta: string; call: string };
   services: { label: string; h2: string; items: KosmosService[] };
-  work: { label: string; h2: string; items: CaseItem[]; all: string; allHref: string };
+  work: { label: string; h2: string; items: CaseItem[] };
   about: { label: string; h2: string; text: string; more: string };
   contact: { label: string; h2: string; text: string; cta: string; call: string; emailPrefix: string };
   footer: { nav: string; talk: string; top: string; serviceLinks: { label: string; href: string }[]; work: string; privacy: string; build: string };
@@ -162,8 +162,6 @@ const ES: KosmosHomeContent = {
     label: 'Proyectos',
     h2: 'Proyectos',
     items: [...HOME.es.cases.featured, ...HOME.es.cases.more],
-    all: 'Ver todos los proyectos',
-    allHref: pathFor('es', ['project']),
   },
   about: { label: 'Sobre nosotros', h2: HOME.es.about.h2, text: HOME.es.about.text, more: 'Iniciar un proyecto' },
   contact: {
@@ -286,8 +284,6 @@ const EN: KosmosHomeContent = {
     label: 'Projects',
     h2: 'Projects',
     items: [...HOME.en.cases.featured, ...HOME.en.cases.more],
-    all: 'See all projects',
-    allHref: pathFor('en', ['project']),
   },
   about: { label: 'About', h2: HOME.en.about.h2, text: HOME.en.about.text, more: 'Start a project' },
   contact: {
