@@ -23,6 +23,7 @@
 .sv-row-end { grid-column: 9; justify-self: end; font-size: 16px; white-space: nowrap; transition: transform 0.3s; }
 .sv-plans p { grid-column: 4 / 8; }
 .sv-plans .sv-row-end { grid-column: 8 / 10; font-size: 18px; }
+.sv-inc { display: block; margin-top: 4px; color: var(--ks-ink); }
 .sv-rows a:focus-visible { outline: 2px solid var(--ks-ink); outline-offset: 3px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .sv-rows a:hover .sv-row-end { transform: translateX(6px); } }
 .ks a.sv-all { display: inline-block; margin-top: 28px; }

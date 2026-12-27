@@ -14,7 +14,7 @@ const CANONICAL = pathFor(LOCALE, PATH);
 export const metadata: Metadata = {
   title: 'Iniciar un proyecto',
   description:
-    'Mandanos tu brief: nombre, email y qué necesitás. Te escribimos y te pasamos el link para una llamada de 20 minutos. Planes de diseño web desde 650 €.',
+    'Mandanos tu brief: nombre, email y qué necesitás. Te escribimos y te pasamos el link para una llamada de 20 minutos. Diseño web, branding, SEO y contenido.',
   alternates: {
     canonical: CANONICAL,
     languages: hreflangFor(PATH, true),

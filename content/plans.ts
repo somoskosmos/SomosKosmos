@@ -5,8 +5,9 @@ import type { Locale } from '@/lib/site';
 // alcance"), plan mensual Base desde 300 €/mes y Plus desde 550 €/mes, mínimo 6 meses.
 // Para apagar los precios en todo el sitio: showPrices = false (las tarjetas quedan sin la línea de precio
 // y el plan mensual sin los precios de Base y Plus).
-export const showPrices = true;
-/** La home va sin precios (diseño de Coti); se ven en la página de diseño web (decisión de Fede, 26/12/2026). */
+// 27/12/2026: apagados. Coti pidió no publicar montos para no condicionar cada propuesta (lo pasó Fede).
+export const showPrices = false;
+/** La home va sin precios (diseño de Coti, 26/12/2026). */
 export const showHomePrices = false;
 
 export type PlanId = 'esencial' | 'completo' | 'a-medida' | 'mensual';

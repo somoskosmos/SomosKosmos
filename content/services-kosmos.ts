@@ -1,11 +1,11 @@
 import type { Locale } from '@/lib/site';
 import type { ServiceSlug } from '@/content/services';
-import { lowestPrice, priceSummary } from './plans';
+import { priceSummary } from './plans';
 
 // Textos de las páginas de servicio con el estilo de la home nueva (dic 2026, pedido de Coti): descripción, cómo
 // trabajamos y preguntas frecuentes. El contacto es el mismo para todas (SERVICE_CONTACT).
 // Los H1 y los títulos de Google son los que ya estaban publicados.
-// Precios "desde": solo en diseño web y siempre desde content/plans.ts (decisión de Fede, 27/12).
+// Sin montos en ninguna página (pedido de Coti, 27/12): los planes dicen qué incluyen y se cotiza por alcance.
 // Reglas de copy: sin "en código", IA ni que las webs se preparan para Google o las IAs, y sin dron.
 
 export interface TitledText { title: string; text: string }
@@ -24,17 +24,12 @@ export interface ServiceContent {
   extra?: { id: string; label: string; text: string };
   /** proyectos que se listan con enlace al caso (los nombres y textos salen de content/projects.ts) */
   work?: string[];
-  /** lista de planes con precio "desde" (content/plans.ts) */
+  /** lista de planes con lo que incluye cada uno (content/plans.ts) */
   plans?: boolean;
   steps: TitledText[];
   stepsNote: string;
   faq: { q: string; a: string }[];
 }
-
-const FROM = {
-  es: lowestPrice('es') ? ` Planes ${lowestPrice('es')!.toLowerCase()}.` : '',
-  en: lowestPrice('en') ? ` Plans ${lowestPrice('en')!.toLowerCase()}.` : '',
-};
 
 const ES: Record<ServiceSlug, ServiceContent> = {
   websites: {
@@ -44,7 +39,7 @@ const ES: Record<ServiceSlug, ServiceContent> = {
       title: 'Diseño de páginas web para pymes',
       description: 'Diseñamos tu web a medida, sin plantillas: landings, sitios corporativos y páginas para turismo o comercios. Diseño, SEO base y publicación en 1–4 semanas.',
       ogTitle: 'Diseño de páginas web para pymes — Somos Kosmos',
-      ogDescription: `Sitios a medida, sin plantillas. Diseño UX/UI, SEO base, formularios y publicación.${FROM.es}`,
+      ogDescription: 'Sitios a medida, sin plantillas. Diseño UX/UI, SEO base, formularios y publicación.',
     },
     schema: {
       name: 'Diseño de páginas web para pymes',
@@ -79,7 +74,7 @@ const ES: Record<ServiceSlug, ServiceContent> = {
       { q: '¿Cuánto tarda una web?', a: 'Una landing page para un negocio tarda entre 1 y 4 semanas, un sitio de 7 páginas entre 2 y 3 semanas y un sitio de artista entre 3 y 4 semanas. Depende de que tengas los textos y las fotos listos.' },
       { q: '¿Voy a poder modificarla después?', a: 'Sí. Si querés gestionarla por tu cuenta, la armamos para que edites textos e imágenes sin ayuda. Si preferís no ocuparte, podés sumar el plan mensual.' },
       { q: '¿Trabajan con Wix u otros constructores?', a: 'No. Diseñamos cada web desde cero, sin plantillas ni constructores. El resultado es un sitio rápido, único y que puede crecer con tu negocio.' },
-      { q: '¿Cuánto cuesta una página web?', a: priceSummary('es') ?? 'Depende del alcance: cuántas páginas, qué funciones y en cuántos idiomas. Te pasamos el número en la primera llamada.' },
+      { q: '¿Cuánto cuesta una página web?', a: priceSummary('es') ?? 'Depende del alcance: cuántas páginas necesitás, si lleva funciones como tienda o reservas y en cuántos idiomas va. Cotizamos cada proyecto por separado y te pasamos el número en la primera llamada.' },
       { q: '¿Cómo es el pago?', a: 'Trabajamos con transferencia: 50% al comenzar el proyecto y 50% al entregar.' },
       { q: '¿La web puede estar en varios idiomas?', a: 'Sí. Lo definimos al principio, así entra en la propuesta.' },
       { q: '¿Trabajan solo en Argentina?', a: 'No. Trabajamos de forma online con empresas de todo el mundo.' },
@@ -213,7 +208,7 @@ const EN: Record<ServiceSlug, ServiceContent> = {
       title: 'Website design for small businesses',
       description: 'Made-to-measure websites, no templates: landings, business sites and pages for tourism or retail. Design, baseline SEO and launch in 1–4 weeks.',
       ogTitle: 'Website design for small businesses — Somos Kosmos',
-      ogDescription: `Made-to-measure websites, no templates. UX/UI design, baseline SEO, forms and launch.${FROM.en}`,
+      ogDescription: 'Made-to-measure websites, no templates. UX/UI design, baseline SEO, forms and launch.',
     },
     schema: {
       name: 'Website design for small businesses',
@@ -248,7 +243,7 @@ const EN: Record<ServiceSlug, ServiceContent> = {
       { q: 'How long does a website take?', a: 'A landing takes 1 to 4 weeks, a 7-page site 2–3 weeks and an artist website 3–4 weeks. It depends on having copy and photos ready.' },
       { q: 'Will I be able to change it later?', a: 'Yes. If you want to manage it on your own, we set it up so you can edit text and images without help. If you would rather not, you can add the monthly plan.' },
       { q: 'Do you work with Wix or other site builders?', a: 'No. We design every website from scratch, without templates or builders. The result is a fast, one-of-a-kind site that can grow with your business.' },
-      { q: 'How much does it cost?', a: priceSummary('en') ?? "It depends on scope: how many pages, which features and how many languages. We'll give you the number on the first call." },
+      { q: 'How much does it cost?', a: priceSummary('en') ?? "It depends on scope: how many pages you need, whether it has features like a store or bookings, and how many languages. We quote each project individually and give you the number on the first call." },
       { q: 'How does payment work?', a: 'Bank transfer: 50% at kickoff and 50% at delivery.' },
       { q: 'Can the website be in several languages?', a: 'Yes. We define it at the start, so it is part of the proposal.' },
       { q: 'Where do you work?', a: 'We work online with businesses all over the world.' },

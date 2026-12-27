@@ -20,8 +20,8 @@ import { ServiceArt } from './ServiceArt';
 // Server component: todo el texto está en el HTML; las animaciones son decorativas (kosmos-fx y CSS).
 
 const T = {
-  es: { services: 'Servicios', about: 'El servicio', includes: 'Qué incluye', how: 'Cómo trabajamos', faq: 'Preguntas frecuentes', work: 'Proyectos', all: 'Ver todos los proyectos', plans: 'Cuánto cuesta' },
-  en: { services: 'Services', about: 'The service', includes: 'What’s included', how: 'How we work', faq: 'FAQs', work: 'Projects', all: 'See all projects', plans: 'Pricing' },
+  es: { services: 'Servicios', about: 'El servicio', includes: 'Qué incluye', how: 'Cómo trabajamos', faq: 'Preguntas frecuentes', work: 'Proyectos', all: 'Ver todos los proyectos', plans: 'Planes', quote: 'Cotizamos cada proyecto por alcance. Te pasamos el número en la primera llamada.' },
+  en: { services: 'Services', about: 'The service', includes: 'What’s included', how: 'How we work', faq: 'FAQs', work: 'Projects', all: 'See all projects', plans: 'Plans', quote: 'We quote every project by scope. You get the number on the first call.' },
 } as const;
 
 function Block({ id, label, className = '', children }: { id: string; label: string; className?: string; children: React.ReactNode }) {
@@ -38,7 +38,7 @@ export function ServiceKosmos({ slug, locale }: { slug: ServiceSlug; locale: Loc
   const s = SERVICE_PAGES[locale][slug];
   const home = pathFor(locale);
   const work = (s.work ?? []).flatMap((w) => projects.find((p) => p.slug === w) ?? []);
-  const plans = s.plans && showPrices ? getPlans(locale) : [];
+  const plans = s.plans ? getPlans(locale) : [];
   const base = KOSMOS_HOME[locale];
   const c = { ...base, contact: { ...base.contact, ...SERVICE_CONTACT[locale] } };
 
@@ -102,12 +102,16 @@ export function ServiceKosmos({ slug, locale }: { slug: ServiceSlug; locale: Loc
                 <li key={p.id} data-reveal="">
                   <Link href={`${pathFor(locale, ['brief'])}?plan=${p.id}`} data-cta={`plan-${p.id}`} data-event="brief_click">
                     <h3>{p.name}</h3>
-                    <p>{p.lead}</p>
-                    <span className="sv-row-end">{p.price}</span>
+                    <p>
+                      {p.lead}
+                      <span className="sv-inc">{p.details.join(' · ')}</span>
+                    </p>
+                    {showPrices ? <span className="sv-row-end">{p.price}</span> : <span className="sv-row-end" aria-hidden="true">→</span>}
                   </Link>
                 </li>
               ))}
             </ul>
+            {showPrices ? null : <p className="sv-note" data-reveal="">{t.quote}</p>}
           </Block>
         ) : null}
         <div className="kc-gap" aria-hidden="true" />
