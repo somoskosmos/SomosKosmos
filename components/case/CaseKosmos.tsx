@@ -16,6 +16,7 @@ import { Band, Chars, KosmosFooter, KosmosHeader, Square } from '@/components/ho
 import { SUCCESS, projectName } from './CaseStudy';
 import { CASE_MEDIA, type CaseImage } from './case-media';
 import { CaseWeb } from './CaseWeb';
+import { CaseLoader } from './CaseLoader';
 
 // Caso de estudio con el lenguaje de la home nueva: grilla oscura de caracteres, marco de selección tipo Figma,
 // textos que aparecen con el scroll, galería desestructurada y pasos de píxel entre bloques.
@@ -84,6 +85,7 @@ export function CaseKosmos({ project, text, locale }: { project: ProjectCase; te
     <div id="top" className={`ks kc ${kosmosSans.variable} ${kosmosMono.variable}`}>
       <KosmosHeader c={c} home={home} alt={pathFor(locale === 'es' ? 'en' : 'es', ['project', project.slug])} />
       <LangAuto />
+      <CaseLoader slug={project.slug} />
       <KosmosFx />
 
       <main>

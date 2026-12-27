@@ -46,4 +46,33 @@ export const CASE_MEDIA: Record<string, CaseMedia> = {
       mobile: { video: `${NUDE}/web-mobile.mp4`, poster: `${NUDE}/web-mobile.webp` },
     },
   },
+  // mismas imágenes de projects.ts, en un formato mucho más liviano
+  'security-alliance': {
+    gallery: [
+      { src: '/projects/security-alliance/gallery-1.webp' },
+      { src: '/projects/security-alliance/gallery-2.webp' },
+      { src: '/projects/security-alliance/gallery-3.webp' },
+      { src: '/projects/security-alliance/gallery-4.webp' },
+    ],
+  },
+  'the-red-guild': {
+    gallery: [
+      { src: '/projects/the-red-guild/gallery-1.webp' },
+      { src: '/projects/the-red-guild/gallery-2.webp' },
+      { src: '/projects/the-red-guild/gallery-3.webp' },
+      { src: '/projects/the-red-guild/gallery-4.webp' },
+      { src: '/projects/the-red-guild/gallery-5.webp' },
+      { src: '/projects/the-red-guild/gallery-6.webp' },
+    ],
+  },
+  orbita: {
+    gallery: [
+      { src: '/projects/orbita/orbita-01.webp' },
+      { src: '/projects/orbita/orbita-02.webp' },
+      { src: '/projects/orbita/orbita-03.webp' },
+      { src: '/projects/orbita/orbita-04.webp' },
+      { src: '/projects/orbita/orbita-05.webp' },
+      { src: '/projects/orbita/orbita-06.webp' },
+    ],
+  },
 };

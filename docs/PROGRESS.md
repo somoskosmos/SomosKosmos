@@ -37,3 +37,9 @@ Pendiente:
 - Fuentes de `optional` a `swap`: antes, con conexión lenta, quedaba la fuente del sistema toda la visita.
 - Escena 04 (pedido de Coti): los píxeles forman el logo (minúscula y píxel final) en vez de KOSMOS en mayúscula. En
   celular va en dos líneas (kos / mos.), más grande y centrado. También se centró la red de la 03 en celular. Se fueron las variantes `?k=` de la palabra.
+
+## 2026-12-27 · Loader al entrar a cada caso (pedido de Coti)
+- El logo de la home, más corto, mientras se cargan la portada y la galería completa (`components/case/CaseLoader.tsx`). Mínimo
+  ~1,2 s; a los 4 s se abre igual. Una vez por caso y por visita (y al recargar), también navegando desde la home.
+- Las imágenes ya no esperan al scroll para pedirse, y cada una se descubre recién cuando está lista.
+- Galerías de The Red Guild, Security Alliance y Órbita en WebP: mismas imágenes, mucho más livianas.
