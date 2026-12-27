@@ -493,3 +493,11 @@ html.motion .ks-loader.is-out .ks-ld-logo i { animation: ks-ld-out 1ms var(--out
 }
 @keyframes ks-ld-blink { 0% { opacity: 1; } 50% { opacity: 0.15; } }
 @keyframes ks-ld-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* celulares angostos: el header entra completo dentro de los márgenes */
+@media (max-width: 379px) {
+  .ks .ks-hdr-r { gap: 8px; }
+  .ks .ks-logo { margin-right: 6px; }
+  .ks .ks-hskip { font-size: 14px; }
+  .ks .ks-hskip span { display: none; }
+}
