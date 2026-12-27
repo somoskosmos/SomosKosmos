@@ -114,6 +114,17 @@
 .kc-gal-full .kc-gi:nth-child(n) { grid-column: 1 / 13; margin-top: 0; width: auto; margin-left: 0; }
 .kc-gal-full .kc-gi:nth-child(n) img { aspect-ratio: auto; height: auto; }
 
+/* ——— La web recorriéndose sola, sobre un color de la marca ——— */
+.kc-web { padding: 160px var(--pad) 0; scroll-margin-top: calc(var(--hdr) + 70px); }
+.kc-web-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.kc-web-stage { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; }
+.kc-web-win { position: relative; width: 76%; aspect-ratio: 16 / 10; overflow: hidden; }
+.kc-web-win img, .kc-web-win video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.kc-web-win video { opacity: 0; }
+.kc-web-win video.on { opacity: 1; }
+.kc-web-btn { position: absolute; right: 16px; bottom: 16px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 0; background: var(--ks-ink); color: #f7f7f7; font: inherit; font-size: 15px; cursor: pointer; }
+.kc-web-btn:focus-visible { outline: 2px solid var(--ks-ink); outline-offset: 3px; }
+
 /* ——— La solución: puntos numerados ——— */
 .kc-items { list-style: none; padding: 0; margin: 72px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .kc-items li { border-top: 1px solid var(--ks-line); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
@@ -176,6 +187,14 @@
   .kc-tags { gap: 16px 16px; }
   .kc-tag { font-size: 17px; padding: 10px 16px; }
   .kc-gal { padding-top: 72px; }
+  /* imagen con encuadre propio para celular: entera */
+  .kc-gi.kc-gi-alt:nth-child(n) img { aspect-ratio: auto; height: auto; }
+  .kc-web { padding-top: 72px; }
+  .kc-web-top { margin-bottom: 16px; }
+  /* la web en su versión de celular, con lugar abajo para el botón */
+  .kc-web-stage { aspect-ratio: 5 / 7; align-items: start; }
+  .kc-web-win { width: 62%; margin-top: 8%; aspect-ratio: 390 / 720; }
+  .kc-web-btn { right: 8px; bottom: 8px; }
   .kc-items { margin-top: 32px; gap: 24px; }
   .kc-gap { height: 72px; }
   .kc-result { padding: 48px var(--pad) 88px; gap: 24px; }
