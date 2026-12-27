@@ -41,6 +41,7 @@ export interface CaseMedia {
 
 const NUDE = '/projects/nude';
 const CALMO = '/projects/calmo';
+const MAREBOATS = '/projects/mareboats';
 
 export const CASE_MEDIA: Record<string, CaseMedia> = {
   nude: {
@@ -86,6 +87,33 @@ export const CASE_MEDIA: Record<string, CaseMedia> = {
       color: '#c6b3c2',
       desktop: { video: `${CALMO}/web-desktop-en.mp4`, poster: `${CALMO}/web-desktop-en.webp` },
       mobile: { video: `${CALMO}/web-mobile-en.mp4`, poster: `${CALMO}/web-mobile-en.webp` },
+    },
+  },
+  mareboats: {
+    cover: `${MAREBOATS}/portada.webp`,
+    coverMobile: `${MAREBOATS}/portada-mobile.webp`,
+    gallery: [
+      { src: `${MAREBOATS}/galeria-1.webp`, mobile: `${MAREBOATS}/galeria-1-mobile.webp` },
+      { src: `${MAREBOATS}/galeria-2.webp` },
+      { src: `${MAREBOATS}/galeria-3.webp` },
+      { src: `${MAREBOATS}/galeria-4.webp` },
+      { src: `${MAREBOATS}/galeria-5.webp` },
+      { src: `${MAREBOATS}/galeria-6.webp` },
+      {
+        src: `${MAREBOATS}/galeria-7.webp`, place: 'side', ratio: '4 / 5',
+        alt: { es: 'posteo con la calificación 5.0 de sus clientes', en: 'social post with its 5.0 guest rating' },
+      },
+      {
+        src: `${MAREBOATS}/galeria-8.webp`, mobile: `${MAREBOATS}/siguiente.webp`, place: 'wide', ratio: '16 / 9',
+        alt: { es: 'almohadones con el logo en la lancha', en: 'cushions with the logo on the boat' },
+      },
+    ],
+    next: `${MAREBOATS}/siguiente.webp`,
+    // mareboatshvar.com está solo en inglés: la misma grabación va en los dos idiomas
+    web: {
+      color: '#3cc9db',
+      desktop: { video: `${MAREBOATS}/web-desktop.mp4`, poster: `${MAREBOATS}/web-desktop.webp` },
+      mobile: { video: `${MAREBOATS}/web-mobile.mp4`, poster: `${MAREBOATS}/web-mobile.webp` },
     },
   },
   // mismas imágenes de projects.ts, en un formato mucho más liviano
