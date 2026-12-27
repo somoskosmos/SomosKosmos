@@ -55,3 +55,8 @@ Pendiente:
 ## 2026-12-27 · Márgenes, retícula e ilustraciones (pedido de Coti)
 - Toda la web en 12 columnas, con márgenes cuatro veces más grandes en compu (de 28 a 112 px o más). Tablet 64, celular hasta 32.
 - Ilustraciones de los servicios redibujadas con el mismo píxel de la primera pantalla de la home, de arriba a abajo y al corte.
+
+## 2026-12-27 · Las páginas que seguían con el estilo anterior (pedido de Coti)
+- Formulario, todos los proyectos, privacidad y 404 pasan al lenguaje de la home, en español e inglés. Mismos textos, H1 y direcciones.
+- Todos los proyectos: arriba los que tienen imágenes nuevas (la selección de la home), abajo el resto en una lista. Se va la esfera.
+- Revisados todos los enlaces internos: ninguna página enlazada queda con el estilo anterior.

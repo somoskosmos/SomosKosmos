@@ -353,20 +353,25 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
   );
 }
 
-/** Contacto + pie oscuro (con la grilla de caracteres). En otras páginas, `home` lleva los enlaces a la home. */
-export function KosmosFooter({ c, home = '', top = '#top' }: { c: KosmosHomeContent; home?: string; top?: string }) {
+/** Contacto + pie oscuro (con la grilla de caracteres). En otras páginas, `home` lleva los enlaces a la home.
+    `contact={false}` deja solo el pie, sin el título grande ni los botones (para el formulario, que ya es el contacto). */
+export function KosmosFooter({ c, home = '', top = '#top', contact = true }: { c: KosmosHomeContent; home?: string; top?: string; contact?: boolean }) {
   return (
   <footer id={c.ids.contact} className="ks-foot" data-dark="" data-grid="">
     <canvas className="ks-foot-canvas" aria-hidden="true" />
     <div className="ks-sec-top">
       <p className="ks-label" data-reveal=""><Square />{c.footer.nav}</p>
-      <p className="ks-label" data-reveal="">{c.contact.label}</p>
+      {contact ? <p className="ks-label" data-reveal="">{c.contact.label}</p> : null}
     </div>
-    <h2 className="ks-foot-big" data-reveal=""><Chars text={c.contact.h2} /></h2>
+    {contact ? <h2 className="ks-foot-big" data-reveal=""><Chars text={c.contact.h2} /></h2> : null}
     <div className="ks-foot-grid">
       <div className="ks-foot-col" data-reveal="">
-        <p className="ks-mono-p">{c.contact.text}</p>
-        <Ctas locale={c.locale} start={c.contact.cta} call={c.contact.call} light />
+        {contact ? (
+          <>
+            <p className="ks-mono-p">{c.contact.text}</p>
+            <Ctas locale={c.locale} start={c.contact.cta} call={c.contact.call} light />
+          </>
+        ) : <Wordmark />}
       </div>
       <div className="ks-foot-col ks-mono-p" data-reveal="" style={{ '--d': 1 } as React.CSSProperties}>
         <p>{c.footer.talk}</p>

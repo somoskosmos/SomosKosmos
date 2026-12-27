@@ -1,0 +1,74 @@
+/* Páginas sueltas (formulario, todos los proyectos, privacidad, 404) con el lenguaje de la home. Todo bajo .kp (dentro de .ks.kc). */
+
+/* ——— Portada: más baja que la de los casos; con formulario, mitad y mitad en 12 columnas ——— */
+.kp-hero { min-height: 62vh; padding: calc(var(--hdr) + 96px) var(--pad) 88px; background: #0e0e0e; color: #f2f2f0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: end; }
+.kp-hero-text { grid-column: 1 / 11; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; min-width: 0; }
+.kp .kp-title { font-size: clamp(48px, 7.4vw, 128px); line-height: 0.95; letter-spacing: -0.055em; font-weight: 430; }
+.kp .kc-lead { max-width: 38ch; color: #d6d6d3; }
+.kp-split { min-height: 100vh; min-height: 100svh; align-items: center; }
+.kp-split .kp-hero-text { grid-column: 1 / 7; padding-right: var(--gut); }
+.kp-split .kp-title { font-size: clamp(44px, 5vw, 88px); line-height: 1; letter-spacing: -0.045em; }
+.kp-split .kc-lead { font-size: clamp(19px, 1.5vw, 24px); line-height: 1.35; }
+.kp-direct { font-size: 16px; color: #bdbdba; }
+.kp-direct a { color: #f2f2f0; text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ——— Formulario: panel claro de esquinas rectas ——— */
+.kp-form { grid-column: 7 / 13; background: var(--ks-bg); color: var(--ks-ink); padding: 40px; }
+.kp .brief-form { gap: 22px; }
+.kp .brief-label { font-size: 15px; font-weight: 450; color: var(--ks-ink); gap: 8px; }
+.kp .brief-hint { font-size: 14px; color: var(--ks-grey); margin-top: -4px; }
+.kp .brief-input { background-color: #fff; border: 1px solid #8a8a8a; border-radius: 0; padding: 14px 16px; min-height: 52px; color: var(--ks-ink); }
+.kp .brief-input:hover { border-color: var(--ks-ink); }
+.kp .brief-input:focus-visible { outline: 2px solid var(--ks-ink); outline-offset: 0; border-color: var(--ks-ink); }
+.kp .brief-btn { border-radius: 0; font-weight: 500; font-size: 16px; min-height: 56px; padding: 0 24px; background: var(--ks-ink); color: #f7f7f7; display: flex; align-items: center; justify-content: center; }
+.kp .brief-btn:focus-visible { outline: 2px solid var(--ks-ink); outline-offset: 3px; }
+.kp .brief-after { font-size: 14px; color: var(--ks-grey); }
+.kp .brief-done { background: none; border-radius: 0; padding: 0; }
+.kp .brief-done p { margin: 0 0 16px; }
+.kp .brief-done a:not(.brief-btn) { text-decoration: underline; text-underline-offset: 4px; }
+.kp .brief-done-title { font-family: var(--sans); font-weight: 450; font-size: 30px; line-height: 1.12; letter-spacing: -0.03em; }
+
+/* ——— Cuerpo ——— */
+.kp .kp-first { padding-top: 100px; }
+.kp-label { margin-bottom: 48px !important; }
+.kp .kp-more { padding-top: 40px; }
+.kp-note { margin-top: 20px !important; font-size: 17px; line-height: 1.55; color: var(--ks-grey); max-width: 60ch; }
+.kp-list { margin-top: 56px !important; border-top: 1px solid var(--ks-line); }
+.kp-list li { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gut); align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--ks-line); font-size: 19px; line-height: 1.4; }
+.kp-list li > :first-child { font-size: 13px; color: var(--ks-grey); }
+.kp-list li > :last-child { grid-column: 2 / 10; }
+
+/* texto largo (privacidad): en las columnas 4 a 10 */
+.kp-text { padding: 100px var(--pad) 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); font-size: 17px; line-height: 1.6; }
+.kp-text > * { grid-column: 4 / 11; }
+.kp-text h2 { margin: 56px 0 16px; font-size: 26px; line-height: 1.2; letter-spacing: -0.025em; }
+.kp-text h2:first-child { margin-top: 0; }
+.kp-text p + ul { margin-top: 16px; }
+.kp-text ul { display: flex; flex-direction: column; gap: 14px; }
+.kp-text li { position: relative; padding-left: 20px; }
+.kp-text li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: currentColor; }
+.kp-text a { text-decoration: underline; text-underline-offset: 3px; }
+.kp-text strong { font-weight: 550; }
+
+@media (max-width: 1100px) {
+  .kp-split .kp-hero-text { grid-column: 1 / 13; padding-right: 0; }
+  .kp-form { grid-column: 1 / 13; margin-top: 48px; }
+  .kp-text > * { grid-column: 1 / 13; }
+}
+@media (max-width: 767px) {
+  .kp-hero { min-height: 48vh; padding: calc(var(--hdr) + 48px) var(--pad) 48px; }
+  .kp-hero-text { grid-column: 1 / 13; gap: 16px; }
+  .kp .kp-title { font-size: var(--t-h1); line-height: 1; }
+  .kp-hero .kc-lead { font-size: var(--t-lead); line-height: 1.4; }
+  .kp-form { margin: 32px calc(-1 * var(--pad) + 12px) 0; padding: 28px calc(var(--pad) - 12px) 32px; }
+  .kp .kp-first { padding-top: 48px; }
+  .kp-label { margin-bottom: 32px !important; }
+  .kp .kp-more { padding-top: 0; }
+  .kp-list { margin-top: 32px !important; }
+  .kp-list li { grid-template-columns: 32px minmax(0, 1fr); column-gap: 0; padding: 16px 0; font-size: var(--t-body); }
+  .kp-list li > :last-child { grid-column: 2; }
+  .kp-text { padding-top: 48px; font-size: var(--t-body); }
+  .kp-text h2 { margin-top: 40px; font-size: var(--t-h3); }
+}
+/* pie sin bloque de contacto: aire entre la etiqueta y el logo */
+.kp-slim .ks-foot .ks-sec-top { margin-bottom: 32px; }
