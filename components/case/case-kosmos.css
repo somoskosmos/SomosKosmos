@@ -50,6 +50,19 @@
 .ks-rv .kc-cover img { clip-path: inset(0 0 100% 0); transition: clip-path 1.4s cubic-bezier(.7, 0, .2, 1); }
 .ks-rv .kc-cover.in img { clip-path: inset(0); }
 
+/* ——— Loader de entrada: el de la home, más corto ——— */
+html.motion .kc .ks-ld-logo i { animation-duration: 0.7s; animation-delay: calc(0.08s + var(--in) * 0.6); }
+html.motion .kc .ks-ld-logo i.is-dot { animation-duration: 0.95s, 0.9s; animation-delay: 0.08s, 1.2s; }
+html.motion .kc .ks-loader.is-out .ks-ld-logo i { animation-duration: 1ms; animation-delay: var(--out); }
+/* el nombre y los textos del comienzo esperan a que la pantalla se abra */
+html.kc-hold .kc.ks-rv .kc-hero .kc-name.in .ch { transform: translateY(110%) rotate(6deg); }
+html.kc-hold .kc.ks-rv .kc-hero [data-reveal]:not(.kc-name).in { opacity: 0; transform: translateY(32px); }
+/* ninguna imagen se descubre hasta estar cargada */
+.kc.ks-rv .kc-cover.in img[data-wait] { clip-path: inset(0 0 100% 0); }
+.kc.ks-rv .kc-gi.in .kc-gi-img img[data-wait] { clip-path: inset(100% 0 0 0); }
+/* mientras tanto queda su lugar en gris, no un hueco */
+.kc .kc-gi-img:has(img[data-wait]) { background: #e6e6e4; }
+
 /* ——— Índice pegado arriba ——— */
 .kc-nav {
   position: sticky; top: var(--hdr); z-index: 20; margin-top: 120px;

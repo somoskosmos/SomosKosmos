@@ -31,14 +31,21 @@ const pixels = rects.map(([x, y, s], i) => {
   };
 });
 
+/** El logo que se arma con los píxeles (también en el loader de los casos). */
+export function LoaderLogo() {
+  return (
+    <div className="ks-ld-logo" style={{ '--w': W, '--h': H } as React.CSSProperties}>
+      {pixels.map((p, i) => <i key={i} className={p.last ? 'is-dot' : undefined} style={p.style} />)}
+    </div>
+  );
+}
+
 export function Loader() {
   return (
     <>
       <script id="ks-loader-js" dangerouslySetInnerHTML={{ __html: SCRIPT }} />
       <div className="ks-loader" aria-hidden="true">
-        <div className="ks-ld-logo" style={{ '--w': W, '--h': H } as React.CSSProperties}>
-          {pixels.map((p, i) => <i key={i} className={p.last ? 'is-dot' : undefined} style={p.style} />)}
-        </div>
+        <LoaderLogo />
       </div>
     </>
   );
