@@ -65,3 +65,7 @@ Pendiente:
 ## 2026-12-27 · Se saca "Todos los proyectos" (pedido de Coti)
 - `/project/` y `/en/project/` dejan de ser páginas y llevan a la sección Proyectos de la home. Cada caso conserva su dirección.
 - Salen del sitemap y de las migas de los casos.
+
+## 2026-12-27 · Desplegable de servicios en el menú (pedido de Coti)
+- "Servicios" sigue llevando a la sección; al pasar el mouse (o con el teclado) se abren los cuatro servicios, cada uno a su página.
+- En celular, los cuatro van listados debajo de "Servicios" en el menú.
