@@ -130,8 +130,11 @@ export function CaseKosmos({ project, text, locale }: { project: ProjectCase; te
         {/* ——— Portada a todo el ancho ——— */}
         {cover ? (
           <figure className="kc-cover" data-reveal="">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={cover} alt={`${name}, ${t.cover}`} fetchPriority="high" decoding="async" />
+            <picture>
+              {media?.coverMobile ? <source media="(max-width: 767px)" srcSet={media.coverMobile} /> : null}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={cover} alt={`${name}, ${t.cover}`} fetchPriority="high" decoding="async" />
+            </picture>
           </figure>
         ) : null}
 
