@@ -119,6 +119,9 @@ html.kc-hold .kc.ks-rv .kc-hero [data-reveal]:not(.kc-name).in { opacity: 0; tra
 .kc-gi:nth-child(6n + 4) img { aspect-ratio: 16 / 10; }
 .kc-gi:nth-child(6n + 5) img { aspect-ratio: 1 / 1; }
 .kc-gi:nth-child(6n + 6) img { aspect-ratio: 16 / 9; }
+/* imagen a todo el ancho, entera, en cualquier lugar de la galería */
+.kc-gi.kc-gi-wide:nth-child(n) { grid-column: 1 / -1; width: 100%; margin: 0; }
+.kc-gi.kc-gi-wide:nth-child(n) img { aspect-ratio: var(--ar); }
 .ks-rv .kc-gi[data-reveal] { transform: translateY(40px); }
 .ks-rv .kc-gi .kc-gi-img img { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s cubic-bezier(.7, 0, .2, 1); transition-delay: calc(var(--d, 0) * 90ms + 100ms); }
 .ks-rv .kc-gi.in .kc-gi-img img { clip-path: inset(0); }
