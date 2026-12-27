@@ -79,7 +79,8 @@
 .ks-menu[open] .ks-menu-panel a:nth-child(3) { animation-delay: 0.1s; }
 .ks-menu[open] .ks-menu-panel a:nth-child(4) { animation-delay: 0.15s; }
 @keyframes ks-menu-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@media (max-width: 1023px) { .ks-nav { gap: 20px; } }
+@media (max-width: 1199px) { .ks-nav { gap: 20px; } }
+@media (min-width: 900px) and (max-width: 1199px) { .ks-hcta { white-space: nowrap; } .ks-hcta .ks-only-lg { display: none; } .ks-hcta .ks-only-sm { display: inline; } .ks-hdr-r { gap: 14px; } }
 /* tablet vertical: el menú deja de ir centrado en la pantalla y se reparte entre el logo y el idioma, para no pisarse */
 @media (min-width: 768px) and (max-width: 899px) { .ks-nav { position: static; transform: none; gap: 12px; margin-left: 16px; } .ks-hdr-r { gap: 12px; } .ks-hcta { white-space: nowrap; } .ks-hcta .ks-only-lg { display: none; } .ks-hcta .ks-only-sm { display: inline; } }
 
