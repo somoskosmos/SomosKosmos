@@ -271,7 +271,7 @@ function piecesCells(zn: Zone, small: boolean): Pt[] {
 const CUR = 1, BTN = 2, BAR = 3, CARD = 4, GHOST = 5;
 
 // Cursor de píxel (flecha clásica): X borde, o relleno.
-const CURSOR = [
+export const CURSOR = [
   'X...........', 'XX..........', 'XoX.........', 'XooX........', 'XoooX.......', 'XooooX......', 'XoooooX.....',
   'XooooooX....', 'XoooooooX...', 'XooooooooX..', 'XoooooooooX.', 'XooooooXXXXX', 'XoooXooX....', 'XooXXooX....',
   'XoX..XooX...', 'XX...XooX...', 'X.....XooX..', '......XooX..', '.......XX...',

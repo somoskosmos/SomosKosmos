@@ -49,3 +49,7 @@ Pendiente:
 - Cada una: descripción, qué incluye, cómo trabajamos, preguntas y un contacto igual para todas. Ilustración de píxeles propia.
 - Sin precios, sin dron y sin "en código" (decisiones de Coti). Los H1 no cambiaron. `#pricing` lleva al bloque "SEO y plan mensual".
 - Los componentes de `components/sections/` quedan en el repo sin uso.
+
+## 2026-12-27 · Márgenes, retícula e ilustraciones (pedido de Coti)
+- Toda la web en 12 columnas, con márgenes cuatro veces más grandes en compu (de 28 a 112 px o más). Tablet 64, celular hasta 32.
+- Ilustraciones de los servicios redibujadas con el mismo píxel de la primera pantalla de la home, de arriba a abajo y al corte.

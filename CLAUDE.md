@@ -114,6 +114,11 @@ lo de acá. La paleta y las tipografías de "Modo diseño" siguen valiendo para 
 
 - Todo el texto va en el HTML (server components). Las animaciones son decorativas y el contenido se lee sin JS
   y con `prefers-reduced-motion`.
+- Retícula (dic 2026, pedido de Coti, toda la web): 12 columnas con `--pad` (margen), `--gut` y `--col`, definidos en
+  `kosmos.css`. Márgenes: 112 px o 8vw en compu, 64 en tablet, 24–32 en celular. No achicarlos.
+- Ilustraciones de hero (dic 2026, pedido de Coti, todas las páginas): mismo ancho de píxel que la primera pantalla de la
+  home (`--cell`), nunca agrandado. Para llenar la pantalla se dibuja más, no se escala: ocupan toda su zona y salen al
+  corte, sin espacios vacíos (ver `components/service/service-art.ts`).
 - Home: los píxeles son SIEMPRE cuadrados (`fillRect`); nunca círculos, arcos ni sprites redondos. Sin imaginería espacial.
 - Home: lenguaje editorial (dic 2026, pedido de Coti): fondo claro #f7f7f7, escala contenida, todo en minúscula
   normal (nada de mayúsculas forzadas); la historia vive en una grilla oscura de celdas chicas (10 px, 8 px en mobile)
