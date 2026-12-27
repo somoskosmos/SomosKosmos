@@ -8,8 +8,10 @@ export const dynamic = 'force-static';
 const LAST = '2026-10-26';
 const KOSMOS = '2026-12-26'; // home y casos "Del caos a Kosmos", /en/brief/ y FAQ de diseño web
 
+const SERVICIOS = '2026-12-27'; // páginas de servicio con el estilo de la home nueva
+
 /** Páginas que cambiaron con la home nueva (ES y EN). */
-const UPDATED = new Set(['', 'services/websites', 'brief']);
+const UPDATED = new Set(['', 'brief']);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const esRoutes: { path: string[]; priority?: number }[] = [
@@ -31,15 +33,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: ['brief'], priority: 0.6 },
   ];
 
+  const lastModified = (path: string[]) => (path[0] === 'services' ? SERVICIOS : UPDATED.has(path.join('/')) ? KOSMOS : LAST);
   const es = esRoutes.map(({ path, priority }) => ({
     url: absoluteUrl(pathFor('es', path)),
-    lastModified: UPDATED.has(path.join('/')) ? KOSMOS : LAST,
+    lastModified: lastModified(path),
     changeFrequency: 'monthly' as const,
     priority,
   }));
   const en = enRoutes.map(({ path, priority }) => ({
     url: absoluteUrl(pathFor('en', path)),
-    lastModified: UPDATED.has(path.join('/')) ? KOSMOS : LAST,
+    lastModified: lastModified(path),
     changeFrequency: 'monthly' as const,
     priority,
   }));

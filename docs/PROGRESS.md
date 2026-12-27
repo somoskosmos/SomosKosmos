@@ -43,3 +43,15 @@ Pendiente:
   ~1,2 s; a los 4 s se abre igual. Una vez por caso y por visita (y al recargar), también navegando desde la home.
 - Las imágenes ya no esperan al scroll para pedirse, y cada una se descubre recién cuando está lista.
 - Galerías de The Red Guild, Security Alliance y Órbita en WebP: mismas imágenes, mucho más livianas.
+
+## 2026-12-27 · Páginas de servicio con el estilo de la home (pedido de Coti)
+- Diseño web, Branding, Contenido para redes y Automatizaciones, en español e inglés, en las mismas direcciones de antes.
+- Cada una: descripción, qué incluye, cómo trabajamos, preguntas y un contacto igual para todas. Ilustración de píxeles propia.
+- Sin dron y sin "en código" (decisiones de Coti). Diseño web muestra los planes sin montos (pedido de Coti: no condicionar
+  cada propuesta), y diseño web, branding y contenido listan proyectos con enlace a cada caso (decisión de Fede). Los H1 no cambiaron. `#pricing` lleva al bloque "SEO y plan mensual".
+- Proyectos en los servicios: solo MareBoats, Nude, Calmo y The Red Guild por ahora (pedido de Coti). Cada plan lleva al contacto de la página.
+- Los componentes de `components/sections/` quedan en el repo sin uso.
+
+## 2026-12-27 · Márgenes, retícula e ilustraciones (pedido de Coti)
+- Toda la web en 12 columnas, con márgenes cuatro veces más grandes en compu (de 28 a 112 px o más). Tablet 64, celular hasta 32.
+- Ilustraciones de los servicios redibujadas con el mismo píxel de la primera pantalla de la home, de arriba a abajo y al corte.
