@@ -651,7 +651,17 @@ export function initPageFx(root: HTMLElement): Cleanup {
   const menu = root.querySelector<HTMLDetailsElement>('.ks-menu');
   const closeMenu = () => { if (menu) menu.open = false; };
   root.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', closeMenu));
-  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeMenu(); };
+  // desplegable de servicios: Escape lo cierra; vuelve a abrirse al salir y entrar de nuevo
+  const drop = root.querySelector<HTMLElement>('.ks-nav-drop');
+  const reopen = () => drop?.classList.remove('is-shut');
+  drop?.addEventListener('mouseleave', reopen);
+  drop?.addEventListener('focusout', (e) => { if (!drop.contains(e.relatedTarget as Node | null)) reopen(); });
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key !== 'Escape') return;
+    closeMenu();
+    if (drop?.querySelector('.ks-nav-sub')?.contains(document.activeElement)) drop.querySelector<HTMLElement>('.ks-nav-a')?.focus();
+    if (drop?.matches(':hover, :focus-within')) drop.classList.add('is-shut');
+  };
   window.addEventListener('keydown', onKey);
   menu?.addEventListener('toggle', () => onScroll());
   // la sección que se está viendo queda marcada en la navegación
@@ -749,7 +759,7 @@ function a_inPage(a: HTMLAnchorElement) {
  * Solo con mouse y sin movimiento reducido; sin JS el texto queda igual que siempre.
  */
 const INK_SEL = [
-  '.ks-hdr .ks-nav-a', '.ks-hdr .ks-hlink', '.ks-hdr .ks-hcta', '.ks-hdr .ks-hskip', '.ks-menu-btn',
+  '.ks-hdr .ks-nav-a', '.ks-nav-sub a', '.ks-hdr .ks-hlink', '.ks-hdr .ks-hcta', '.ks-hdr .ks-hskip', '.ks-menu-btn',
   '.ks-btn', '.ks-tlink', '.ks-skip', '.ks-totop', '.ks-foot-nav a', '.ks-foot-col a',
   '.ks-story .ks-kicker', '.ks-story .ks-lead', '.ks-story .ks-body', '.ks-story .ks-statement',
   '.kc-hero h1', '.kc-hero p',

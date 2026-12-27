@@ -110,7 +110,19 @@ export function KosmosHeader({ c, home = '#top', alt, skip = false }: { c: Kosmo
       </Link>
       <nav aria-label={c.header.navAria} className="ks-nav">
         {links.map(([id, label]) => (
-          <a key={id} href={`${base}#${id}`} className="ks-nav-a">{label}</a>
+          id === c.ids.services ? (
+            // el enlace lleva a la sección; con el mouse o el teclado se despliegan los cuatro servicios (sin JS)
+            <div key={id} className="ks-nav-drop">
+              <a href={`${base}#${id}`} className="ks-nav-a">{label}</a>
+              <ul className="ks-nav-sub">
+                {c.footer.serviceLinks.map((s) => (
+                  <li key={s.href}><Link href={s.href}>{s.label}</Link></li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <a key={id} href={`${base}#${id}`} className="ks-nav-a">{label}</a>
+          )
         ))}
       </nav>
       <div className="ks-hdr-r">
@@ -133,10 +145,19 @@ export function KosmosHeader({ c, home = '#top', alt, skip = false }: { c: Kosmo
           <summary className="ks-menu-btn">{c.header.menu}</summary>
           <nav aria-label={c.header.navAria} className="ks-menu-panel">
             {links.map(([id, label], i) => (
-              <a key={id} href={`${base}#${id}`} data-menu-link="">
-                <span className="ks-menu-n">{String(i + 1).padStart(2, '0')}</span>
-                {label}
-              </a>
+              <div key={id} className="ks-menu-item">
+                <a href={`${base}#${id}`} data-menu-link="">
+                  <span className="ks-menu-n">{String(i + 1).padStart(2, '0')}</span>
+                  {label}
+                </a>
+                {id === c.ids.services ? (
+                  <ul className="ks-menu-sub">
+                    {c.footer.serviceLinks.map((s) => (
+                      <li key={s.href}><Link href={s.href} data-menu-link="">{s.label}</Link></li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
             ))}
             <a href={briefHref(c.locale)} data-cta="menu" data-event="brief_click" className="ks-btn ks-btn-light ks-menu-cta" data-menu-link="">
               {c.header.cta} <span aria-hidden="true">→</span>

@@ -61,3 +61,7 @@ Pendiente:
 - Todos los proyectos: arriba los que tienen imágenes nuevas (la selección de la home), abajo el resto en una lista. Se va la esfera.
 - La home ya no enlaza a "Todos los proyectos" (pedido de Coti): alcanza con la sección Proyectos, la del menú.
 - Revisados todos los enlaces internos: ninguna página enlazada queda con el estilo anterior.
+
+## 2026-12-27 · Desplegable de servicios en el menú (pedido de Coti)
+- "Servicios" sigue llevando a la sección; al pasar el mouse (o con el teclado) se abren los cuatro servicios, cada uno a su página.
+- En celular, los cuatro van listados debajo de "Servicios" en el menú.
