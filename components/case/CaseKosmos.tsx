@@ -66,7 +66,7 @@ export function CaseKosmos({ project, text, locale }: { project: ProjectCase; te
   const media = CASE_MEDIA[project.slug];
   const cover = media?.cover ?? project.image;
   const gallery: CaseImage[] = media?.gallery ?? (project.gallery ?? []).map((src) => ({ src }));
-  const web = media?.web;
+  const web = (locale === 'en' ? media?.webEN : undefined) ?? media?.web;
   const next = nextCase(project.slug);
   const nextText = next ? caseText(next.slug, locale) : undefined;
   const nextImage = next ? CASE_MEDIA[next.slug]?.next ?? next.image : undefined;

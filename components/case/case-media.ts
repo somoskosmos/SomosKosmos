@@ -13,6 +13,14 @@ export interface CaseRecording {
   poster: string;
 }
 
+/** La web del cliente, en su versión de escritorio y de celular. */
+export interface CaseWebMedia {
+  /** color de fondo, tomado de la marca del cliente */
+  color: string;
+  desktop: CaseRecording;
+  mobile: CaseRecording;
+}
+
 export interface CaseMedia {
   cover?: string;
   /** portada para celular (4:3), si la de escritorio se corta mal */
@@ -20,12 +28,9 @@ export interface CaseMedia {
   gallery?: CaseImage[];
   /** imagen del caso cuando aparece como "siguiente caso" (4:3) */
   next?: string;
-  web?: {
-    /** color de fondo, tomado de la marca del cliente */
-    color: string;
-    desktop: CaseRecording;
-    mobile: CaseRecording;
-  };
+  web?: CaseWebMedia;
+  /** la web en inglés, para la versión en inglés del caso; si falta, se usa `web` */
+  webEN?: CaseWebMedia;
 }
 
 const NUDE = '/projects/nude';
@@ -66,6 +71,11 @@ export const CASE_MEDIA: Record<string, CaseMedia> = {
       color: '#c6b3c2',
       desktop: { video: `${CALMO}/web-desktop.mp4`, poster: `${CALMO}/web-desktop.webp` },
       mobile: { video: `${CALMO}/web-mobile.mp4`, poster: `${CALMO}/web-mobile.webp` },
+    },
+    webEN: {
+      color: '#c6b3c2',
+      desktop: { video: `${CALMO}/web-desktop-en.mp4`, poster: `${CALMO}/web-desktop-en.webp` },
+      mobile: { video: `${CALMO}/web-mobile-en.mp4`, poster: `${CALMO}/web-mobile-en.webp` },
     },
   },
 };
