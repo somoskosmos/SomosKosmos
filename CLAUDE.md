@@ -32,7 +32,7 @@ Si el pedido empieza con **MODO DISEÑO**, o viene de Coti, o es un cambio de es
 ### Qué NO podés tocar (archivos SEO protegidos, los revisa Fede)
 La lista exacta está en `.github/CODEOWNERS`. En resumen: `app/**` salvo `globals.css` (metadata,
 schema, FAQ), `content/**` (textos, títulos, H1, meta), `lib/**` salvo `lib/motion/`,
-`components/JsonLd.tsx`, `components/case/casePage.tsx`, `components/case/CasesWallPage.tsx`,
+`components/JsonLd.tsx`, `components/case/casePage.tsx`,
 `public/**/*.html`, `public/CNAME`, `robots`, `sitemap`, `manifest.json`, `next.config.mjs`,
 `package*.json`, `scripts/`, `seo/`, `.github/`, `.claude/`, este `CLAUDE.md`.
 
@@ -104,7 +104,7 @@ texto o un título):
 | Resto de páginas | `app/` (ES en la raíz, EN en `app/en/`), header/footer compartidos en `components/` |
 | Casos | `content/projects.ts` → `app/project/[slug]` |
 | Páginas de servicio | textos `content/services-kosmos.ts` · SEO `lib/service-seo.ts` · diseño `components/service/` (el contacto es el mismo en todas) |
-| Formulario, todos los proyectos, privacidad y 404 | armazón y estilos en `components/page/` (`KosmosPage`, `PageHero`); `CasesWall.tsx` (la esfera anterior) queda sin uso |
+| Formulario, privacidad y 404 | armazón y estilos en `components/page/` (`KosmosPage`, `PageHero`). `/project/` y `/en/project/` redirigen a la sección Proyectos de la home (`public/**/project/index.html`) |
 | Datos del negocio | `lib/site.ts` · precios en `content/plans.ts` |
 | Plan SEO | `seo/` |
 

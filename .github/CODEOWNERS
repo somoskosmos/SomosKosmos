@@ -19,7 +19,6 @@
 # Componentes que generan metadata o schema
 /components/JsonLd.tsx         @FedericoSecchi
 /components/case/casePage.tsx  @FedericoSecchi
-/components/case/CasesWallPage.tsx @FedericoSecchi
 
 # Dominio, robots, sitemap, manifest y redirecciones de URLs viejas
 /public/CNAME                  @FedericoSecchi
