@@ -14,6 +14,8 @@ import { LangAuto } from '@/components/home/kosmos/LangAuto';
 import { KosmosFx } from '@/components/home/kosmos/KosmosFx';
 import { Band, Chars, KosmosFooter, KosmosHeader, Square } from '@/components/home/kosmos/HomeKosmos';
 import { SUCCESS, projectName } from './CaseStudy';
+import { CASE_MEDIA, type CaseImage } from './case-media';
+import { CaseWeb } from './CaseWeb';
 
 // Caso de estudio con el lenguaje de la home nueva: grilla oscura de caracteres, marco de selección tipo Figma,
 // textos que aparecen con el scroll, galería desestructurada y pasos de píxel entre bloques.
@@ -25,11 +27,13 @@ const T = {
     caseOf: 'caso', success: 'caso de éxito', project: 'proyecto', did: 'qué hicimos', web: 'web', visit: 'visitar web',
     task: 'la tarea', idea: 'la idea', gallery: 'el trabajo', solution: 'la solución', result: 'el resultado',
     next: 'siguiente caso', all: 'todos los casos', image: 'imagen', cover: 'portada', sections: 'Secciones del caso',
+    site: 'la web', siteAlt: 'recorrido por la web', play: 'reproducir', pause: 'pausar',
   },
   en: {
     caseOf: 'case', success: 'success story', project: 'project', did: 'what we did', web: 'website', visit: 'visit website',
     task: 'the brief', idea: 'the idea', gallery: 'the work', solution: 'the solution', result: 'the result',
     next: 'next case', all: 'all work', image: 'image', cover: 'cover', sections: 'Case sections',
+    site: 'the website', siteAlt: 'a walk through the website', play: 'play', pause: 'pause',
   },
 } as const;
 
@@ -59,15 +63,20 @@ export function CaseKosmos({ project, text, locale }: { project: ProjectCase; te
   const c = KOSMOS_HOME[locale];
   const home = pathFor(locale);
   const name = projectName(project, locale);
-  const gallery = project.gallery ?? [];
+  const media = CASE_MEDIA[project.slug];
+  const cover = media?.cover ?? project.image;
+  const gallery: CaseImage[] = media?.gallery ?? (project.gallery ?? []).map((src) => ({ src }));
+  const web = media?.web;
   const next = nextCase(project.slug);
   const nextText = next ? caseText(next.slug, locale) : undefined;
+  const nextImage = next ? CASE_MEDIA[next.slug]?.next ?? next.image : undefined;
   const ids = locale === 'es'
-    ? { task: 'tarea', idea: 'idea', did: 'que-hicimos', gallery: 'trabajo', solution: 'solucion', result: 'resultado' }
-    : { task: 'brief', idea: 'idea', did: 'what-we-did', gallery: 'work', solution: 'solution', result: 'result' };
+    ? { task: 'tarea', idea: 'idea', did: 'que-hicimos', gallery: 'trabajo', site: 'web', solution: 'solucion', result: 'resultado' }
+    : { task: 'brief', idea: 'idea', did: 'what-we-did', gallery: 'work', site: 'website', solution: 'solution', result: 'result' };
   const nav = [
     [ids.task, t.task], [ids.idea, t.idea], [ids.did, t.did],
     ...(gallery.length ? [[ids.gallery, t.gallery]] : []),
+    ...(web ? [[ids.site, t.site]] : []),
     [ids.solution, t.solution], [ids.result, t.result],
   ] as [string, string][];
 
@@ -117,10 +126,10 @@ export function CaseKosmos({ project, text, locale }: { project: ProjectCase; te
         <Band from="#0e0e0e" to="#f7f7f7" />
 
         {/* ——— Portada a todo el ancho ——— */}
-        {project.image ? (
+        {cover ? (
           <figure className="kc-cover" data-reveal="">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={project.image} alt={`${name}, ${t.cover}`} fetchPriority="high" decoding="async" />
+            <img src={cover} alt={`${name}, ${t.cover}`} fetchPriority="high" decoding="async" />
           </figure>
         ) : null}
 
@@ -150,14 +159,32 @@ export function CaseKosmos({ project, text, locale }: { project: ProjectCase; te
         {gallery.length ? (
           // con pocas imágenes (suelen ser mosaicos largos) se muestran enteras, sin recortar
           <section id={ids.gallery} className={`kc-gal${gallery.length <= 2 ? ' kc-gal-full' : ''}`} aria-label={`${name}: ${t.gallery}`}>
-            {gallery.map((src, i) => (
-              <figure key={src} className="kc-gi" data-reveal="" style={{ '--d': i % 3 } as React.CSSProperties}>
+            {gallery.map(({ src, mobile }, i) => (
+              <figure key={src} className={`kc-gi${mobile ? ' kc-gi-alt' : ''}`} data-reveal="" style={{ '--d': i % 3 } as React.CSSProperties}>
                 <div className="kc-gi-img" data-speed={[0, 0.06, -0.04, 0.05, -0.03, 0.04][i % 6]}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={src} alt={`${name}, ${t.image} ${i + 1}`} loading="lazy" decoding="async" />
+                  <picture>
+                    {mobile ? <source media="(max-width: 767px)" srcSet={mobile} /> : null}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt={`${name}, ${t.image} ${i + 1}`} loading="lazy" decoding="async" />
+                  </picture>
                 </div>
               </figure>
             ))}
+          </section>
+        ) : null}
+
+        {/* ——— La web, recorriéndose sola ——— */}
+        {web ? (
+          <section id={ids.site} className="kc-web" aria-labelledby={`${ids.site}-h`}>
+            <div className="kc-web-top">
+              <h2 id={`${ids.site}-h`} className="ks-label" data-reveal=""><Square />{t.site}</h2>
+              {project.externalUrl ? (
+                <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" data-event="case_visit" className="ks-tlink" data-reveal="">
+                  {t.visit} <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
+            </div>
+            <CaseWeb web={web} alt={`${name}, ${t.siteAlt}`} play={t.play} pause={t.pause} />
           </section>
         ) : null}
 
@@ -195,10 +222,10 @@ export function CaseKosmos({ project, text, locale }: { project: ProjectCase; te
               <span className="ks-label"><Square />{t.next}</span>
               <span className="kc-next-name">{projectName(next, locale)} <span aria-hidden="true">→</span></span>
               {nextText ? <span className="kc-next-lead">{nextText.lead}</span> : null}
-              {next.image ? (
+              {nextImage ? (
                 <span className="kc-next-img">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={next.image} alt="" loading="lazy" decoding="async" />
+                  <img src={nextImage} alt="" loading="lazy" decoding="async" />
                 </span>
               ) : null}
             </Link>
