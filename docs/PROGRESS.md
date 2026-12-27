@@ -55,3 +55,7 @@ Pendiente:
 ## 2026-12-27 · Márgenes, retícula e ilustraciones (pedido de Coti)
 - Toda la web en 12 columnas, con márgenes cuatro veces más grandes en compu (de 28 a 112 px o más). Tablet 64, celular hasta 32.
 - Ilustraciones de los servicios redibujadas con el mismo píxel de la primera pantalla de la home, de arriba a abajo y al corte.
+
+## 2026-12-27 · Desplegable de servicios en el menú (pedido de Coti)
+- "Servicios" sigue llevando a la sección; al pasar el mouse (o con el teclado) se abren los cuatro servicios, cada uno a su página.
+- En celular, los cuatro van listados debajo de "Servicios" en el menú.
