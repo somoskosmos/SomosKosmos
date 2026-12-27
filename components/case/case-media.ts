@@ -5,6 +5,8 @@ export interface CaseImage {
   src: string;
   /** versión para celular, con su propio encuadre */
   mobile?: string;
+  /** qué se ve en la imagen; si falta, el texto alternativo es "imagen N" */
+  alt?: { es: string; en: string };
 }
 
 /** Grabación de la web recorriéndose sola. La imagen fija se ve mientras carga, sin JS y con movimiento reducido. */
@@ -61,7 +63,7 @@ export const CASE_MEDIA: Record<string, CaseMedia> = {
       { src: `${CALMO}/galeria-1.webp`, mobile: `${CALMO}/galeria-1-mobile.webp` },
       { src: `${CALMO}/galeria-2.webp` },
       { src: `${CALMO}/galeria-3.webp` },
-      { src: `${CALMO}/galeria-4.webp` },
+      { src: `${CALMO}/galeria-4-flores.webp`, alt: { es: 'flores blancas y rosadas en movimiento', en: 'white and pink flowers in motion' } },
       { src: `${CALMO}/galeria-5.webp` },
       { src: `${CALMO}/galeria-6.webp` },
       { src: `${CALMO}/galeria-7.webp`, mobile: `${CALMO}/siguiente.webp` },
