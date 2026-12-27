@@ -43,3 +43,9 @@ Pendiente:
   ~1,2 s; a los 4 s se abre igual. Una vez por caso y por visita (y al recargar), también navegando desde la home.
 - Las imágenes ya no esperan al scroll para pedirse, y cada una se descubre recién cuando está lista.
 - Galerías de The Red Guild, Security Alliance y Órbita en WebP: mismas imágenes, mucho más livianas.
+
+## 2026-12-27 · Páginas de servicio con el estilo de la home (pedido de Coti)
+- Diseño web, Branding, Contenido para redes y Automatizaciones, en español e inglés, en las mismas direcciones de antes.
+- Cada una: descripción, qué incluye, cómo trabajamos, preguntas y un contacto igual para todas. Ilustración de píxeles propia.
+- Sin precios, sin dron y sin "en código" (decisiones de Coti). Los H1 no cambiaron. `#pricing` lleva al bloque "SEO y plan mensual".
+- Los componentes de `components/sections/` quedan en el repo sin uso.

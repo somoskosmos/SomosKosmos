@@ -103,6 +103,7 @@ texto o un título):
 | Home anterior (v5.1) | `components/home/HomeV4.tsx` + `content/home.ts` (sin uso en la home, se conserva) |
 | Resto de páginas | `app/` (ES en la raíz, EN en `app/en/`), header/footer compartidos en `components/` |
 | Casos | `content/projects.ts` → `app/project/[slug]` |
+| Páginas de servicio | textos `content/services-kosmos.ts` · SEO `lib/service-seo.ts` · diseño `components/service/` (el contacto es el mismo en todas) |
 | Datos del negocio | `lib/site.ts` · precios en `content/plans.ts` |
 | Plan SEO | `seo/` |
 
