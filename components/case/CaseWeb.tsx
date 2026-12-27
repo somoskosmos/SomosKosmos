@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { CaseMedia } from './case-media';
+import type { CaseWebMedia } from './case-media';
 
 // La web del cliente recorriéndose sola, en loop y sin sonido, sobre un color de su marca.
 // El video se pide recién cuando el bloque está por entrar en pantalla y se frena al salir.
 // Con movimiento reducido (o sin JS) queda la imagen fija y el video solo arranca si la persona lo pide.
-export function CaseWeb({ web, alt, play, pause }: { web: NonNullable<CaseMedia['web']>; alt: string; play: string; pause: string }) {
+export function CaseWeb({ web, alt, play, pause }: { web: CaseWebMedia; alt: string; play: string; pause: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const wanted = useRef(true);
   const [ready, setReady] = useState(false);
