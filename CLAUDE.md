@@ -104,6 +104,7 @@ texto o un título):
 | Resto de páginas | `app/` (ES en la raíz, EN en `app/en/`), header/footer compartidos en `components/` |
 | Casos | `content/projects.ts` → `app/project/[slug]` |
 | Páginas de servicio | textos `content/services-kosmos.ts` · SEO `lib/service-seo.ts` · diseño `components/service/` (el contacto es el mismo en todas) |
+| Formulario, todos los proyectos, privacidad y 404 | armazón y estilos en `components/page/` (`KosmosPage`, `PageHero`); `CasesWall.tsx` (la esfera anterior) queda sin uso |
 | Datos del negocio | `lib/site.ts` · precios en `content/plans.ts` |
 | Plan SEO | `seo/` |
 

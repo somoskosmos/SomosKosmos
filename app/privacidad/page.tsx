@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
+import { KosmosPage, PageHero } from '@/components/page/KosmosPage';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/schema';
 import { pathFor } from '@/lib/urls';
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
 
 function Mail() {
   return (
-    <a href={`mailto:${SITE.email}`} className="link">
+    <a href={`mailto:${SITE.email}`}>
       {SITE.email}
     </a>
   );
@@ -33,22 +32,20 @@ export default function PrivacyPage() {
           { name: 'Privacidad', path: pathFor('es', ['privacidad']) },
         ])}
       />
-      <Header locale={LOCALE} />
-      <main className="container py-16 max-w-3xl">
-        <span className="eyebrow block mb-3">Política</span>
-        <h1 className="text-5xl md:text-7xl mb-10">Privacidad.</h1>
-
-        <section className="space-y-6 text-fg leading-relaxed">
-          <h2 className="text-2xl mt-10">1. Responsable.</h2>
+      <KosmosPage locale={LOCALE} auto={false}>
+        <main>
+        <PageHero label="Política" title="Privacidad." />
+        <section className="kp-text">
+          <h2>1. Responsable.</h2>
           <p>
             Somos Kosmos. Para cualquier consulta sobre tus datos escribinos a <Mail />.
           </p>
 
-          <h2 className="text-2xl mt-10">2. Qué datos recibimos.</h2>
+          <h2>2. Qué datos recibimos.</h2>
           <p>Solo recibimos lo que vos nos mandás por alguno de estos canales:</p>
-          <ul className="list-disc pl-6 space-y-2">
+          <ul>
             <li>
-              <strong>Formulario de brief</strong> (en la home y en <a href="/brief/" className="link">/brief/</a>).
+              <strong>Formulario de brief</strong> (en la home y en <a href="/brief/">/brief/</a>).
               Tu nombre, tu email, el plan que elegiste y, si lo completás, lo que escribas en
               &quot;Contanos un poco&quot;. También guardamos el idioma y la página desde donde lo mandaste y, si
               llegaste desde una campaña, los parámetros <code>utm</code> del enlace.
@@ -65,31 +62,32 @@ export default function PrivacyPage() {
             </li>
           </ul>
 
-          <h2 className="text-2xl mt-10">3. Dónde se procesan y se guardan.</h2>
+          <h2>3. Dónde se procesan y se guardan.</h2>
           <p>
             Usamos servicios externos de alojamiento web y de gestión de consultas para recibir y guardar
             tus datos.
           </p>
 
-          <h2 className="text-2xl mt-10">4. Analítica y cookies.</h2>
+          <h2>4. Analítica y cookies.</h2>
           <p>
             Esta web no usa herramientas de analítica ni cookies de seguimiento. Las fuentes
             tipográficas se sirven desde el mismo sitio.
           </p>
 
-          <h2 className="text-2xl mt-10">5. Para qué los usamos.</h2>
+          <h2>5. Para qué los usamos.</h2>
           <p>
             Para responder tu consulta. Si después avanzamos, también para hacer la llamada, armar la
             propuesta y trabajar en el proyecto. No vendemos ni cedemos tus datos.
           </p>
 
-          <h2 className="text-2xl mt-10">6. Ver, corregir o borrar tus datos.</h2>
+          <h2>6. Ver, corregir o borrar tus datos.</h2>
           <p>
             Pedínoslo por email a <Mail /> y lo hacemos.
           </p>
         </section>
-      </main>
-      <Footer locale={LOCALE} />
+        <div className="kc-gap" aria-hidden="true" />
+        </main>
+      </KosmosPage>
     </>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
+import { KosmosPage, PageHero } from '@/components/page/KosmosPage';
+import { Square } from '@/components/home/kosmos/HomeKosmos';
 import { BriefForm } from '@/components/BriefForm';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/schema';
@@ -46,53 +46,44 @@ export default function BriefPage() {
           { name: 'Start a project', path: CANONICAL },
         ])}
       />
-      <Header locale={LOCALE} />
-      <main>
-        <section className="relative" data-hero>
-          <div className="container grid gap-10 py-12 md:grid-cols-[1fr_1.1fr] md:items-start md:py-20">
-            <div className="flex flex-col gap-6">
-              <span className="eyebrow">Start a project</span>
-              <h1 className="font-display text-5xl md:text-7xl leading-[0.95]">
-                Tell us what you need.
-              </h1>
-              <p className="text-fg-muted text-lg md:text-xl max-w-xl">
-                Your name, your email and the plan you&apos;re interested in are enough. We&apos;ll write back with a link
+      <KosmosPage locale={LOCALE} path={PATH} contact={false}>
+        <main>
+          <PageHero
+            label="Start a project"
+            title="Tell us what you need."
+            aside={<div className="kp-form"><BriefForm locale={LOCALE} idPrefix="brief" /></div>}
+          >
+            <p className="kc-lead" data-reveal="">
+              Your name, your email and the plan you&apos;re interested in are enough. We&apos;ll write back with a link
                 to book a 20-minute call.
-              </p>
-              <p className="text-sm text-fg-muted">
-                Rather write directly?{' '}
-                <a href={`mailto:${SITE.email}`} className="link" data-event="email_click">{SITE.email}</a>
-              </p>
-            </div>
-            <div className="rounded-2xl bg-accent p-6 md:p-10">
-              <BriefForm locale={LOCALE} idPrefix="brief" />
-            </div>
-          </div>
-        </section>
+            </p>
+            <p className="kp-direct" data-reveal="">
+              Rather write directly?{' '}
+              <a href={`mailto:${SITE.email}`} data-event="email_click">{SITE.email}</a>
+            </p>
+          </PageHero>
 
-        <section className="section">
-          <div className="container grid gap-10 md:grid-cols-[1fr_1.4fr] md:items-start">
-            <div>
-              <span className="eyebrow block mb-3">What helps to bring</span>
-              <h2 className="text-3xl md:text-5xl">It helps to start with these answers.</h2>
-              <p className="text-fg-muted mt-4">
+          <section className="kc-block kp-first" aria-labelledby="traer-h">
+            <p className="ks-label" data-reveal=""><Square />What helps to bring</p>
+            <div className="kc-block-body">
+              <h2 id="traer-h" className="kc-big" data-reveal="">It helps to start with these answers.</h2>
+              <p className="kp-note" data-reveal="">
                 It&apos;s optional. If you don&apos;t have the answers, we&apos;ll work them out together on the call.
                 If you do, add them under &quot;Tell us a bit&quot; and we&apos;ll go straight to scope.
               </p>
+              <ol className="kp-list">
+                {QUESTIONS.map((q, i) => (
+                  <li key={q} data-reveal="">
+                    <span>0{i + 1}</span>
+                    <span>{q}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <ol className="space-y-4">
-              {QUESTIONS.map((q, i) => (
-                <li key={q} className="flex items-start gap-4 border-t border-line pt-4">
-                  <span className="font-body font-bold text-fg-muted text-sm tracking-widest">0{i + 1}</span>
-                  <span className="text-lg leading-snug">{q}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-      </main>
-      <Footer locale={LOCALE} />
+          </section>
+          <div className="kc-gap" aria-hidden="true" />
+        </main>
+      </KosmosPage>
     </>
   );
 }
