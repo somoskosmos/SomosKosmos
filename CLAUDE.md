@@ -79,7 +79,7 @@ texto o un título):
 `.github/workflows/seo-guard.yml` corre en cada PR:
 - **seo-guard**: compara el HTML exportado del PR contra el de `main` página por página. Falla si
   aparece un problema nuevo (sin title/description/canonical, ≠1 H1, imagen sin alt, JSON-LD roto,
-  noindex, página borrada) o si un PR que no toca archivos SEO cambió title, description, H1, schema,
+  noindex, página borrada sin redirección) o si un PR que no toca archivos SEO cambió title, description, H1, schema,
   canonical, hreflang, sitemap o robots.
 - **lighthouse**: SEO ≥ 95 bloquea; accesibilidad y performance avisan (`lighthouserc.json`).
 

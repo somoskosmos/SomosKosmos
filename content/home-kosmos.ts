@@ -3,6 +3,7 @@ import { SITE } from '@/lib/site';
 import { pathFor } from '@/lib/urls';
 import { showHomePrices } from '@/content/plans';
 import { HOME, type CaseItem } from '@/content/home';
+import { projects, type ProjectService } from '@/content/projects';
 
 // Textos de la home "Del caos a Kosmos" (scrollytelling, dic 2026). Prompt y decisiones:
 // claude/01-prompt-home-scrollytelling.md del proyecto Kosmos en claude.ai.
@@ -24,6 +25,29 @@ export interface KosmosService {
   href: string;
 }
 
+/** Caso que va solo como texto (todavía sin imágenes nuevas). */
+export interface CaseLink {
+  slug: string;
+  name: string;
+  kind: string;
+}
+
+const KIND: Record<Locale, Record<ProjectService, string>> = {
+  es: { branding: 'branding', websites: 'web', 'content-motion': 'contenido', 'systems-automation': 'automatización' },
+  en: { branding: 'branding', websites: 'web', 'content-motion': 'content', 'systems-automation': 'automation' },
+};
+
+/** Los casos que no están en la grilla con imagen. Al sumar uno a la grilla, sale solo de esta lista. */
+function moreCases(locale: Locale, shown: CaseItem[]): CaseLink[] {
+  return projects
+    .filter((p) => !shown.some((c) => c.slug === p.slug))
+    .map((p) => ({
+      slug: p.slug,
+      name: locale === 'en' ? p.nameEN ?? p.name : p.name,
+      kind: p.services.map((x) => KIND[locale][x]).join(' + '),
+    }));
+}
+
 export interface KosmosHomeContent {
   locale: Locale;
   meta: { title: string; description: string; ogTitle: string; ogDescription: string };
@@ -41,7 +65,7 @@ export interface KosmosHomeContent {
   scenes: StoryScene[];
   closing: { statement: string; cta: string; call: string };
   services: { label: string; h2: string; items: KosmosService[] };
-  work: { label: string; h2: string; items: CaseItem[] };
+  work: { label: string; h2: string; items: CaseItem[]; moreLabel: string; more: CaseLink[] };
   about: { label: string; h2: string; text: string; more: string };
   contact: { label: string; h2: string; text: string; cta: string; call: string; emailPrefix: string };
   footer: { nav: string; talk: string; top: string; serviceLinks: { label: string; href: string }[]; work: string; privacy: string; build: string };
@@ -162,6 +186,8 @@ const ES: KosmosHomeContent = {
     label: 'Proyectos',
     h2: 'Proyectos',
     items: [...HOME.es.cases.featured, ...HOME.es.cases.more],
+    moreLabel: 'Más proyectos',
+    more: moreCases('es', [...HOME.es.cases.featured, ...HOME.es.cases.more]),
   },
   about: { label: 'Sobre nosotros', h2: HOME.es.about.h2, text: HOME.es.about.text, more: 'Iniciar un proyecto' },
   contact: {
@@ -284,6 +310,8 @@ const EN: KosmosHomeContent = {
     label: 'Projects',
     h2: 'Projects',
     items: [...HOME.en.cases.featured, ...HOME.en.cases.more],
+    moreLabel: 'More projects',
+    more: moreCases('en', [...HOME.en.cases.featured, ...HOME.en.cases.more]),
   },
   about: { label: 'About', h2: HOME.en.about.h2, text: HOME.en.about.text, more: 'Start a project' },
   contact: {

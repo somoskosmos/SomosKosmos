@@ -334,6 +334,21 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
               </li>
             ))}
           </ul>
+          {/* el resto de los casos, solo texto: sin esta lista nadie los enlaza */}
+          <div className="ks-more">
+            <h3 className="ks-label" data-reveal="">{c.work.moreLabel}</h3>
+            <ul>
+              {c.work.more.map((p) => (
+                <li key={p.slug} data-reveal="">
+                  <Link href={pathFor(c.locale, ['project', p.slug])}>
+                    <span>{p.name}</span>
+                    <span className="ks-more-kind">{p.kind}</span>
+                    <span className="ks-more-go" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* ——— Nosotros ——— */}

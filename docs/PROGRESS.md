@@ -65,6 +65,8 @@ Pendiente:
 ## 2026-12-27 · Se saca "Todos los proyectos" (pedido de Coti)
 - `/project/` y `/en/project/` dejan de ser páginas y llevan a la sección Proyectos de la home. Cada caso conserva su dirección.
 - Salen del sitemap y de las migas de los casos.
+- La home suma "Más proyectos": lista de texto con los casos que no están en la grilla, para que sigan enlazados (decisión de Fede).
+- La guardia SEO acepta sacar una página si su dirección redirige a otra que existe y el PR toca archivos SEO.
 
 ## 2026-12-27 · Desplegable de servicios en el menú (pedido de Coti)
 - "Servicios" sigue llevando a la sección; al pasar el mouse (o con el teclado) se abren los cuatro servicios, cada uno a su página.
