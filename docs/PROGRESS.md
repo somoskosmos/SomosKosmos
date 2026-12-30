@@ -71,3 +71,7 @@ Pendiente:
 ## 2026-12-27 · Desplegable de servicios en el menú (pedido de Coti)
 - "Servicios" sigue llevando a la sección; al pasar el mouse (o con el teclado) se abren los cuatro servicios, cada uno a su página.
 - En celular, los cuatro van listados debajo de "Servicios" en el menú.
+
+## 2026-12-30 · Revisión final
+- Privacidad en inglés (`/en/privacidad/`; la guardia no admite páginas nuevas sin indexar, así que esta se indexa y no va en el sitemap). Se corrige que el formulario ya no está en la home.
+- La página de error suma una línea y un botón en inglés.

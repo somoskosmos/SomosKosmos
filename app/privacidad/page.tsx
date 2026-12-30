@@ -32,7 +32,7 @@ export default function PrivacyPage() {
           { name: 'Privacidad', path: pathFor('es', ['privacidad']) },
         ])}
       />
-      <KosmosPage locale={LOCALE} auto={false}>
+      <KosmosPage locale={LOCALE} path={['privacidad']}>
         <main>
         <PageHero label="Política" title="Privacidad." />
         <section className="kp-text">
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
           <p>Solo recibimos lo que vos nos mandás por alguno de estos canales:</p>
           <ul>
             <li>
-              <strong>Formulario de brief</strong> (en la home y en <a href="/brief/">/brief/</a>).
+              <strong>Formulario de brief</strong> (en <a href="/brief/">/brief/</a>).
               Tu nombre, tu email, el plan que elegiste y, si lo completás, lo que escribas en
               &quot;Contanos un poco&quot;. También guardamos el idioma y la página desde donde lo mandaste y, si
               llegaste desde una campaña, los parámetros <code>utm</code> del enlace.
