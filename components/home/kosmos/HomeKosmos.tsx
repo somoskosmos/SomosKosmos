@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Wordmark } from './Wordmark';
 import { SITE } from '@/lib/site';
 import { pathFor } from '@/lib/urls';
-import type { KosmosHomeContent } from '@/content/home-kosmos';
+import { KOSMOS_HOME, type KosmosHomeContent } from '@/content/home-kosmos';
 import { kosmosSans, kosmosMono } from './fonts';
 import { PixelStage } from './PixelStage';
 import { LangAuto } from './LangAuto';
@@ -312,6 +312,8 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
 
         {/* ——— Proyectos ——— */}
         <section id={c.ids.work} className="ks-sec" aria-labelledby="ks-work-h">
+          {/* ancla del otro idioma: si LangAuto cambia de idioma, /#casos y /en/#work llegan igual a esta sección */}
+          <span id={KOSMOS_HOME[c.locale === 'es' ? 'en' : 'es'].ids.work} className="ks-anchor" aria-hidden="true" />
           <div className="ks-sec-top">
             <h2 id="ks-work-h" className="ks-label" data-reveal=""><Square />{c.work.label}</h2>
           </div>

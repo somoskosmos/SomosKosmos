@@ -20,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: ['services', 'branding'], priority: 0.9 },
     { path: ['services', 'systems-automation'], priority: 0.9 },
     { path: ['services', 'content-motion'], priority: 0.9 },
-    { path: ['project'], priority: 0.7 },
     { path: ['brief'], priority: 0.7 },
   ];
   const enRoutes: { path: string[]; priority?: number }[] = [
@@ -29,7 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: ['services', 'branding'], priority: 0.8 },
     { path: ['services', 'systems-automation'], priority: 0.8 },
     { path: ['services', 'content-motion'], priority: 0.8 },
-    { path: ['project'], priority: 0.6 },
     { path: ['brief'], priority: 0.6 },
   ];
 

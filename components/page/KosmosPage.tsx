@@ -11,7 +11,7 @@ import { LangAuto } from '@/components/home/kosmos/LangAuto';
 import { KosmosFx } from '@/components/home/kosmos/KosmosFx';
 import { Band, KosmosFooter, KosmosHeader, Square } from '@/components/home/kosmos/HomeKosmos';
 
-// Armazón de las páginas sueltas (formulario, todos los proyectos, privacidad y 404) con el lenguaje de la home:
+// Armazón de las páginas sueltas (formulario, privacidad y 404) con el lenguaje de la home:
 // header y pie de la home, portada oscura con la grilla y cuerpo claro en 12 columnas.
 // Server component: el texto está en el HTML; las animaciones son decorativas.
 

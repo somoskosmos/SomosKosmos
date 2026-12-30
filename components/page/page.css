@@ -1,4 +1,4 @@
-/* Páginas sueltas (formulario, todos los proyectos, privacidad, 404) con el lenguaje de la home. Todo bajo .kp (dentro de .ks.kc). */
+/* Páginas sueltas (formulario, privacidad, 404) con el lenguaje de la home. Todo bajo .kp (dentro de .ks.kc). */
 
 /* ——— Portada: más baja que la de los casos; con formulario, mitad y mitad en 12 columnas ——— */
 .kp-hero { min-height: 62vh; padding: calc(var(--hdr) + 96px) var(--pad) 88px; background: #0e0e0e; color: #f2f2f0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: end; }
@@ -31,7 +31,6 @@
 /* ——— Cuerpo ——— */
 .kp .kp-first { padding-top: 100px; }
 .kp-label { margin-bottom: 48px !important; }
-.kp .kp-more { padding-top: 40px; }
 .kp-note { margin-top: 20px !important; font-size: 17px; line-height: 1.55; color: var(--ks-grey); max-width: 60ch; }
 .kp-list { margin-top: 56px !important; border-top: 1px solid var(--ks-line); }
 .kp-list li { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gut); align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--ks-line); font-size: 19px; line-height: 1.4; }
@@ -63,7 +62,6 @@
   .kp-form { margin: 32px calc(-1 * var(--pad) + 12px) 0; padding: 28px calc(var(--pad) - 12px) 32px; }
   .kp .kp-first { padding-top: 48px; }
   .kp-label { margin-bottom: 32px !important; }
-  .kp .kp-more { padding-top: 0; }
   .kp-list { margin-top: 32px !important; }
   .kp-list li { grid-template-columns: 32px minmax(0, 1fr); column-gap: 0; padding: 16px 0; font-size: var(--t-body); }
   .kp-list li > :last-child { grid-column: 2; }

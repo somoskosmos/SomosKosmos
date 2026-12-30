@@ -158,7 +158,7 @@ const es: HomeContent = {
       { slug: 'calmo', name: 'Calmo', kind: 'branding + web', line: '', image: '/projects/calmo/hero.png', alt: 'Identidad de Calmo', color: '#ED7BF5' },
     ],
     all: 'Ver todos los proyectos →',
-    allHref: pathFor('es', ['project']),
+    allHref: `${pathFor('es')}#casos`,
   },
   about: {
     chip: 'quiénes somos',
@@ -284,7 +284,7 @@ const en: HomeContent = {
       { slug: 'calmo', name: 'Calmo', kind: 'branding + web', line: '', image: '/projects/calmo/hero.png', alt: 'Calmo brand identity', color: '#ED7BF5' },
     ],
     all: 'See all projects →',
-    allHref: pathFor('en', ['project']),
+    allHref: `${pathFor('en')}#work`,
   },
   about: {
     chip: 'about us',

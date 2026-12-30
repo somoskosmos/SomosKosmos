@@ -70,7 +70,7 @@ export function Header({
         <a href={anchor(ids.services)} className="hnav">{c.services}</a>
         <a href={anchor(ids.plans)} className="hnav">{c.plans}</a>
         <a
-          href={pathFor(locale, ['project'])}
+          href={`${pathFor(locale)}#${locale === 'es' ? 'casos' : 'work'}`}
           className={`hnav${active === 'cases' ? ' hnav-on' : ''}`}
           aria-current={active === 'cases' ? 'page' : undefined}
         >

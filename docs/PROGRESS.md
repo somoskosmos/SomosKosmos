@@ -62,6 +62,16 @@ Pendiente:
 - La home ya no enlaza a "Todos los proyectos" (pedido de Coti): alcanza con la sección Proyectos, la del menú.
 - Revisados todos los enlaces internos: ninguna página enlazada queda con el estilo anterior.
 
+## 2026-12-27 · Se saca "Todos los proyectos" (pedido de Coti)
+- `/project/` y `/en/project/` dejan de ser páginas y llevan a la sección Proyectos de la home. Cada caso conserva su dirección.
+- Salen del sitemap y de las migas de los casos.
+- En el sitio se ven y se enlazan solo MareBoats, Nude, Calmo y The Red Guild (decisión de Coti, 29/12). Las páginas de los otros siete casos siguen publicadas, sin enlaces.
+- La guardia SEO acepta sacar una página si su dirección redirige a otra que existe y el PR toca archivos SEO.
+
 ## 2026-12-27 · Desplegable de servicios en el menú (pedido de Coti)
 - "Servicios" sigue llevando a la sección; al pasar el mouse (o con el teclado) se abren los cuatro servicios, cada uno a su página.
 - En celular, los cuatro van listados debajo de "Servicios" en el menú.
+
+## 2026-12-30 · Revisión final
+- Privacidad en inglés (`/en/privacidad/`; la guardia no admite páginas nuevas sin indexar, así que esta se indexa y no va en el sitemap). Se corrige que el formulario ya no está en la home.
+- La página de error suma una línea y un botón en inglés.

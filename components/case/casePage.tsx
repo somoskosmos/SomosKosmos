@@ -14,8 +14,8 @@ import { CaseKosmos } from './CaseKosmos';
 // Diseño: CaseKosmos (lenguaje de la home nueva, dic 2026). La plantilla anterior (CaseStudy) se conserva.
 
 const L = {
-  es: { title: (n: string) => `${n}: caso de estudio`, home: 'Somos Kosmos', wall: 'Casos de éxito' },
-  en: { title: (n: string) => `${n}: case study`, home: 'Somos Kosmos', wall: 'Work' },
+  es: { title: (n: string) => `${n}: caso de estudio`, home: 'Somos Kosmos' },
+  en: { title: (n: string) => `${n}: case study`, home: 'Somos Kosmos' },
 } as const;
 
 export const caseParams = () => projects.filter((p) => caseText(p.slug, 'es')).map((p) => ({ slug: p.slug }));
@@ -55,7 +55,6 @@ export function CasePage({ slug, locale }: { slug: string; locale: Locale }) {
       <JsonLd
         data={breadcrumbSchema([
           { name: L[locale].home, path: pathFor(locale) },
-          { name: L[locale].wall, path: pathFor(locale, ['project']) },
           { name, path: canonical },
         ])}
       />

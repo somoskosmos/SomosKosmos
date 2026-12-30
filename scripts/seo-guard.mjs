@@ -89,11 +89,17 @@ function analyze(html) {
 
 function snapshot(dir) {
   const pages = {};
+  const redirects = {};
   for (const file of walk(dir)) {
     const html = fs.readFileSync(file, 'utf8');
     // Stubs de redirección (URLs viejas) y 404: no son páginas indexables.
-    if (/http-equiv="refresh"/i.test(html)) continue;
     const rel = '/' + path.relative(dir, file).replace(/\\/g, '/').replace(/index\.html$/, '');
+    if (/http-equiv="refresh"/i.test(html)) {
+      // Solo cuenta la redirección inmediata y dentro del sitio (Google la toma como permanente).
+      const to = (metaContent(html, 'http-equiv', 'refresh') ?? '').match(/^\s*0\s*;\s*url=(\/[^#?\s]*)/i)?.[1];
+      if (to) redirects[rel] = to;
+      continue;
+    }
     if (rel === '/404.html' || rel === '/404/') continue;
     pages[rel] = analyze(html);
   }
@@ -101,6 +107,7 @@ function snapshot(dir) {
   const sitemap = read('sitemap.xml');
   return {
     pages,
+    redirects,
     sitemap: sitemap ? [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort() : null,
     robots: read('robots.txt'),
   };
@@ -124,7 +131,11 @@ function compare(base, head, seoFilesTouched) {
   const errors = [];
   const changes = [];
   for (const [url, bp] of Object.entries(base.pages)) {
-    if (!head.pages[url]) errors.push(`${url}: la página desapareció`);
+    if (head.pages[url]) continue;
+    // Sacar una página se acepta solo si su dirección redirige a otra que existe y el PR toca archivos SEO (lo revisa Fede).
+    const to = head.redirects?.[url];
+    if (to && head.pages[to] && seoFilesTouched) changes.push(`${url}: se sacó la página y redirige a ${to}`);
+    else errors.push(`${url}: la página desapareció${to ? ` (redirige a ${to})` : ''}`);
   }
   for (const [url, hp] of Object.entries(head.pages)) {
     const bp = base.pages[url];
