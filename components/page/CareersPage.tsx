@@ -4,12 +4,13 @@ import '@/components/service/service.css';
 import './careers.css';
 import type React from 'react';
 import { SITE, type Locale } from '@/lib/site';
-import { applyHref, CAREERS } from '@/content/careers';
+import { applyHref, CAREERS, openHref } from '@/content/careers';
 import { Band, Chars, Square } from '@/components/home/kosmos/HomeKosmos';
 import { ServiceArt } from '@/components/service/ServiceArt';
 import { KosmosPage } from './KosmosPage';
 
-// Careers: portada con ilustración (como los servicios), el puesto, qué hace, qué buscamos y cómo postularse.
+// Careers: portada con ilustración (como los servicios), el rol abierto, qué hace, qué buscamos,
+// cómo postularse y la postulación abierta.
 // Server component: todo el texto está en el HTML.
 
 function Block({ id, label, className = '', children }: { id: string; label: string; className?: string; children: React.ReactNode }) {
@@ -23,11 +24,6 @@ function Block({ id, label, className = '', children }: { id: string; label: str
 
 export function CareersPage({ locale }: { locale: Locale }) {
   const c = CAREERS[locale];
-  const apply = (light: boolean) => (
-    <a href={applyHref(locale)} data-cta="careers" data-event="careers_apply_click" className={`ks-btn${light ? ' ks-btn-light' : ''}`}>
-      {c.apply} <span aria-hidden="true">→</span>
-    </a>
-  );
   return (
     <KosmosPage locale={locale} path={['careers']} contact={false}>
       <main className="sv cr">
@@ -38,8 +34,8 @@ export function CareersPage({ locale }: { locale: Locale }) {
             <p className="kc-name sv-name" data-reveal="" style={{ '--len': c.name.length } as React.CSSProperties}><Chars text={c.name} /></p>
             <h1 className="sv-h1" data-reveal="">{c.h1}</h1>
             <div className="ks-ctas">
-              {apply(true)}
-              <a href="#role" className="ks-tlink">{c.see} <span aria-hidden="true">↓</span></a>
+              <a href="#role" className="ks-btn ks-btn-light">{c.see} <span aria-hidden="true">↓</span></a>
+              <a href={openHref(locale)} data-cta="careers-open" data-event="careers_apply_click" className="ks-tlink">{c.open.cta} <span aria-hidden="true">→</span></a>
             </div>
           </div>
           <ServiceArt slug="careers" />
@@ -79,8 +75,16 @@ export function CareersPage({ locale }: { locale: Locale }) {
           <p className="kc-big" data-reveal="">{c.how.title}</p>
           <p className="cr-how" data-reveal="">{c.how.text}</p>
           <div className="ks-ctas cr-cta" data-reveal="">
-            {apply(false)}
+            <a href={applyHref(locale)} data-cta="careers" data-event="careers_apply_click" className="ks-btn">{c.apply} <span aria-hidden="true">→</span></a>
             <p className="cr-direct">{c.how.direct} <a href={applyHref(locale)} data-event="careers_apply_click">{SITE.email}</a></p>
+          </div>
+        </Block>
+
+        <Block id="open" label={c.open.label}>
+          <p className="kc-big" data-reveal="">{c.open.title}</p>
+          <p className="cr-how" data-reveal="">{c.open.text}</p>
+          <div className="ks-ctas cr-cta" data-reveal="">
+            <a href={openHref(locale)} data-cta="careers-open" data-event="careers_apply_click" className="ks-btn">{c.open.button} <span aria-hidden="true">→</span></a>
           </div>
         </Block>
         <div className="kc-gap" aria-hidden="true" />
