@@ -105,6 +105,7 @@ texto o un título):
 | Casos | `content/projects.ts` → `app/project/[slug]` |
 | Páginas de servicio | textos `content/services-kosmos.ts` · SEO `lib/service-seo.ts` · diseño `components/service/` (el contacto es el mismo en todas) |
 | Formulario, privacidad y 404 | armazón y estilos en `components/page/` (`KosmosPage`, `PageHero`). `/project/` y `/en/project/` redirigen a la sección Proyectos de la home (`public/**/project/index.html`) |
+| Careers | textos `content/careers.ts` · diseño `components/page/CareersPage.tsx` · ilustración `components/service/service-art.ts` (`team`) |
 | Datos del negocio | `lib/site.ts` · precios en `content/plans.ts` |
 | Plan SEO | `seo/` |
 

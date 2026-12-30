@@ -44,7 +44,7 @@ export interface KosmosHomeContent {
   work: { label: string; h2: string; items: CaseItem[] };
   about: { label: string; h2: string; text: string; more: string };
   contact: { label: string; h2: string; text: string; cta: string; call: string; emailPrefix: string };
-  footer: { nav: string; talk: string; top: string; serviceLinks: { label: string; href: string }[]; work: string; privacy: string; build: string };
+  footer: { nav: string; talk: string; top: string; serviceLinks: { label: string; href: string }[]; work: string; careers: string; privacy: string; build: string };
   ids: { story: string; services: string; plans: string; work: string; about: string; contact: string };
 }
 
@@ -172,7 +172,7 @@ const ES: KosmosHomeContent = {
     call: 'Agendar una llamada de 20 min',
     emailPrefix: 'O escribinos a',
   },
-  footer: { nav: 'Navegar', talk: 'Hablemos', top: 'Volver arriba', serviceLinks: serviceLinks('es', ['Diseño web', 'Branding', 'Contenido para redes', 'Automatizaciones']), work: 'Proyectos', privacy: 'Privacidad', build: 'versión' },
+  footer: { nav: 'Navegar', talk: 'Hablemos', top: 'Volver arriba', serviceLinks: serviceLinks('es', ['Diseño web', 'Branding', 'Contenido para redes', 'Automatizaciones']), work: 'Proyectos', careers: 'Careers', privacy: 'Privacidad', build: 'versión' },
   ids: { story: 'historia', services: 'servicios', plans: 'planes', work: 'casos', about: 'nosotros', contact: 'contacto' },
 };
 
@@ -294,7 +294,7 @@ const EN: KosmosHomeContent = {
     call: 'Book a 20-min call',
     emailPrefix: 'Or email us at',
   },
-  footer: { nav: 'Navigate', talk: "Let's talk", top: 'Back to top', serviceLinks: serviceLinks('en', ['Web design', 'Branding', 'Social content', 'Automation']), work: 'Projects', privacy: 'Privacy', build: 'build' },
+  footer: { nav: 'Navigate', talk: "Let's talk", top: 'Back to top', serviceLinks: serviceLinks('en', ['Web design', 'Branding', 'Social content', 'Automation']), work: 'Projects', careers: 'Careers', privacy: 'Privacy', build: 'build' },
   ids: { story: 'story', services: 'services', plans: 'plans', work: 'work', about: 'about', contact: 'contact' },
 };
 
