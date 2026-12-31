@@ -1,0 +1,27 @@
+/* Careers: lo propio de la página. La portada y los bloques son los de los servicios (service.css). Todo bajo .cr. */
+.cr .cr-title { font-size: clamp(44px, 5vw, 88px); line-height: 1; letter-spacing: -0.045em; font-weight: 430; }
+.cr .cr-text { margin-top: 32px; }
+.cr-facts { margin: 72px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--gut); }
+.cr-facts > div { border-top: 1px solid var(--ks-line); padding-top: 18px; }
+.cr-facts dt { font-size: 14px; color: var(--ks-grey); margin-bottom: 6px; }
+.cr-facts dd { margin: 0; font-size: 19px; line-height: 1.35; letter-spacing: -0.01em; }
+.cr-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ks-line); }
+.cr-list li { padding: 22px 0; border-bottom: 1px solid var(--ks-line); font-size: clamp(19px, 1.5vw, 24px); line-height: 1.35; letter-spacing: -0.015em; }
+.cr .cr-plus { margin: 72px 0 20px; font-size: 17px; font-weight: 450; }
+.cr .cr-how { margin-top: 28px; font-size: 19px; line-height: 1.5; color: var(--ks-grey); max-width: 56ch; }
+.cr-cta { margin-top: 40px; }
+.cr .cr-direct { font-size: 16px; color: var(--ks-grey); }
+.cr-direct a { color: var(--ks-ink); text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 767px) {
+  .cr .cr-title { font-size: var(--t-h1); }
+  .cr .cr-text { margin-top: 16px; }
+  .cr-facts { grid-template-columns: 1fr; gap: 0; margin-top: 32px; }
+  .cr-facts > div { padding: 14px 0; }
+  .cr-facts dt { margin-bottom: 2px; }
+  .cr-facts dd, .cr-list li, .cr .cr-how, .cr .cr-direct { font-size: var(--t-body); }
+  .cr-list li { padding: 16px 0; }
+  .cr .cr-plus { margin: 40px 0 14px; font-size: var(--t-body); }
+  .cr .cr-how { margin-top: 16px; }
+  .cr-cta { margin-top: 24px; }
+}

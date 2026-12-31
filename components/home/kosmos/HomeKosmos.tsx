@@ -404,6 +404,7 @@ export function KosmosFooter({ c, home = '', top = '#top', contact = true }: { c
       <nav aria-label={c.locale === 'es' ? 'Enlaces del pie' : 'Footer links'} className="ks-foot-col ks-mono-p ks-foot-nav" data-reveal="" style={{ '--d': 2 } as React.CSSProperties}>
         {c.footer.serviceLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         <a href={`${home}#${c.ids.work}`}>{c.footer.work}</a>
+        <Link href={pathFor(c.locale, ['careers'])}>{c.footer.careers}</Link>
         <Link href={pathFor(c.locale, ['privacidad'])}>{c.footer.privacy}</Link>
       </nav>
     </div>

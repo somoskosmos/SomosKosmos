@@ -10,6 +10,8 @@ const KOSMOS = '2026-12-26'; // home y casos "Del caos a Kosmos", /en/brief/ y F
 
 const SERVICIOS = '2026-12-27'; // páginas de servicio con el estilo de la home nueva
 
+const CAREERS = '2026-12-30';
+
 /** Páginas que cambiaron con la home nueva (ES y EN). */
 const UPDATED = new Set(['', 'brief']);
 
@@ -21,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: ['services', 'systems-automation'], priority: 0.9 },
     { path: ['services', 'content-motion'], priority: 0.9 },
     { path: ['brief'], priority: 0.7 },
+    { path: ['careers'], priority: 0.5 },
   ];
   const enRoutes: { path: string[]; priority?: number }[] = [
     { path: [], priority: 0.9 },
@@ -29,9 +32,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: ['services', 'systems-automation'], priority: 0.8 },
     { path: ['services', 'content-motion'], priority: 0.8 },
     { path: ['brief'], priority: 0.6 },
+    { path: ['careers'], priority: 0.5 },
   ];
 
-  const lastModified = (path: string[]) => (path[0] === 'services' ? SERVICIOS : UPDATED.has(path.join('/')) ? KOSMOS : LAST);
+  const lastModified = (path: string[]) => (path[0] === 'services' ? SERVICIOS : path[0] === 'careers' ? CAREERS : UPDATED.has(path.join('/')) ? KOSMOS : LAST);
   const es = esRoutes.map(({ path, priority }) => ({
     url: absoluteUrl(pathFor('es', path)),
     lastModified: lastModified(path),

@@ -6,6 +6,9 @@ import { CURSOR } from '@/components/home/kosmos/pixel-engine';
 import { inkColorAt, inkSample } from '@/components/home/kosmos/ink';
 import { rects } from '@/components/home/kosmos/logo';
 
+/** Los cuatro servicios y la página de Careers. */
+export type ArtSlug = ServiceSlug | 'careers';
+
 /** Lo que ocupa un píxel dentro de su celda (igual que en drawFrame, la historia de la home). */
 const DOT = 0.68;
 const STEP = 50; // ms entre cuadros: el movimiento va a saltos de celda
@@ -293,11 +296,57 @@ const flow: Scene = (g, t) => {
   }
 };
 
-const SCENES: Record<ServiceSlug, Scene> = { websites: web, branding: brand, 'content-motion': content, 'systems-automation': flow };
-/** Momento de cada dibujo que se ve quieto con movimiento reducido. */
-const STILL: Record<ServiceSlug, number> = { websites: 4600, branding: 3500, 'content-motion': 9000, 'systems-automation': 3700 };
+/** Un equipo con un lugar vacío: el cursor lo elige y la persona que faltaba aparece. Los retratos salen al corte. */
+const FACES = [
+  ['...XXXXXX...', '..XXXXXXXX..', '..XXoooooX..', '..XooooooX..', '..oXooooXo..', '..oooooooo..', '...ooXXoo...', '....oooo....', '...XXooXX...', '.XXXXXXXXXX.', 'XXXXXXXXXXXX', 'XXXXXXXXXXXX'],
+  ['....XXXX....', '..XXXXXXXX..', '.XXXooooXXX.', '.XXooooooXX.', '.XXXooooXXX.', '.XXooooooXX.', '.XXooXXooXX.', '.XXXooooXXX.', '.XX.oooo.XX.', '..oooooooo..', '.oooooooooo.', 'oooooooooooo'],
+  ['.....XX.....', '....XXXX....', '...XXXXXX...', '..XooooooX..', '..oXooooXo..', '..oooooooo..', '...ooXXoo...', '....oooo....', '..XXXooXXX..', '.XX.XXXX.XX.', 'XX.XXXXXX.XX', 'X.XXXXXXXX.X'],
+  ['..XX.XX.XX..', '.XXXXXXXXXX.', '.XXooooooXX.', '..XooooooX..', '.XXXXooXXXX.', '..XXXooXXX..', '...oooooo...', '....oXXo....', '...oooooo...', '.oooXXXXooo.', 'ooooXXXXoooo', 'ooooXXXXoooo'],
+];
+const team: Scene = (g, t) => {
+  const { w: W, h: H, small } = g;
+  const T = (t / 6500) % 1;
+  const gap = small ? 3 : 6, k = max(2, floor((W * 0.36) / 14)), s = k * 14;
+  const x0 = round(W * 0.05), y0 = round(H * (small ? 0.14 : 0.13)), pitch = s + gap;
+  const seat = { c: 1, r: H > pitch * 2 ? 1 : 0 };
+  const sx = x0 + seat.c * pitch, sy = y0 + seat.r * pitch;
+  const on = seg(T, 0.36, 0.52) * (1 - seg(T, 0.92, 1));
+  const face = (n: number, x: number, y: number, show: number, blink: boolean) => FACES[n]!.forEach((row, r) => [...row].forEach((v, c) => {
+    if (v === '.' || (show < 1 && hash(c + n, r) > show)) return;
+    const eye = r === 4 && v === 'X' && (c === 3 || c === 8);
+    for (let j = 0; j < k; j++) for (let i = 0; i < k; i++) {
+      const px = x + k + c * k + i, py = y + k * 2 + r * k + j;
+      g.set(px, py, v === 'X' && !(eye && blink) ? 0.95 : (px + py) % 2 === 0 ? 0.42 : 0);
+    }
+  }));
+  for (let r = 0; y0 + r * pitch < H; r++) for (let c = 0; x0 + c * pitch < W; c++) {
+    if (c === seat.c && r === seat.r) continue;
+    const x = x0 + c * pitch, y = y0 + r * pitch;
+    g.box(x, y, s, s, 'none', 0.5, 1);
+    face((c + r * 3) % 4, x, y, 1, floor(t / 160 + c * 7 + r * 11) % 26 === 0);
+  }
+  // el lugar libre: borde punteado que corre y un "+", hasta que alguien lo ocupa
+  const run = floor(t / 120), edge = small ? 1 : 2, dash = small ? 3 : 5;
+  for (let i = 0; i < s; i++) if (on > 0.5 || floor((i + run) / dash) % 2 === 0) for (let e = 0; e < edge; e++) {
+    g.set(sx + i, sy + e, 1); g.set(sx + s - 1 - i, sy + s - 1 - e, 1); g.set(sx + e, sy + s - 1 - i, 1); g.set(sx + s - 1 - e, sy + i, 1);
+  }
+  if (on > 0) face(2, sx, sy, on, false);
+  else {
+    const m = sx + (s >> 1), n = sy + (s >> 1), a = max(3, k * 2), b = max(1, k >> 1);
+    g.bar(m - a, n - b, a * 2, b * 2, 1); g.bar(m - b, n - a, b * 2, a * 2, 1);
+  }
+  const p1 = ease(seg(T, 0.08, 0.3)), p2 = ease(seg(T, 0.6, 0.85));
+  const A = [W * 0.88, H * 0.86], B = [sx + s * 0.62, sy + s * 0.62], C = [sx + s + 1, sy + s + 1];
+  const at = (i: 0 | 1) => A[i]! + (B[i]! - A[i]!) * p1 + (C[i]! - B[i]!) * ease(seg(T, 0.36, 0.46)) + (A[i]! - C[i]!) * p2;
+  g.click(B[0]!, B[1]!, seg(T, 0.3, 0.42));
+  g.cursor(at(0), at(1), max(1, floor(min(W / 50, H / 60))));
+};
 
-export function initServiceArt(canvas: HTMLCanvasElement, slug: ServiceSlug): () => void {
+const SCENES: Record<ArtSlug, Scene> = { websites: web, branding: brand, 'content-motion': content, 'systems-automation': flow, careers: team };
+/** Momento de cada dibujo que se ve quieto con movimiento reducido. */
+const STILL: Record<ArtSlug, number> = { websites: 4600, branding: 3500, 'content-motion': 9000, 'systems-automation': 3700, careers: 1000 };
+
+export function initServiceArt(canvas: HTMLCanvasElement, slug: ArtSlug): () => void {
   const zone = canvas.parentElement;
   const hero = canvas.closest<HTMLElement>('.sv-hero');
   const ctx = canvas.getContext('2d');

@@ -75,3 +75,8 @@ Pendiente:
 ## 2026-12-30 · Revisión final
 - Privacidad en inglés (`/en/privacidad/`; la guardia no admite páginas nuevas sin indexar, así que esta se indexa y no va en el sitemap). Se corrige que el formulario ya no está en la home.
 - La página de error suma una línea y un botón en inglés.
+
+## 2026-12-30 · Careers (pedido de Coti)
+- Página nueva `/careers/` y `/en/careers/`, enlazada desde el pie de todas las páginas. Portada general, un rol abierto (Business Developer, remoto) y postulación abierta para quien no encuentra el suyo.
+- No habla de sueldo (decisión de Coti). Las postulaciones llegan por email a hello@somoskosmos.com con el asunto ya escrito.
+- Ilustración propia: un equipo con un lugar vacío que se completa. Textos en `content/careers.ts`.
