@@ -490,6 +490,13 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 .ks .ks-ink { text-shadow: none; }
 .ks .ks-t .ks-ink { filter: drop-shadow(0 0 10px rgba(14, 14, 14, 0.95)) drop-shadow(0 0 4px rgba(14, 14, 14, 0.9)); }
 .ks .ks-ink-fill { background-repeat: no-repeat; }
+/* menú abierto: la cruz se tiñe igual que las letras (el botón se recorta con la forma de la cruz) */
+.ks .ks-menu[open] .ks-menu-btn.ks-ink {
+  --x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1z'/%3E%3C/svg%3E");
+  -webkit-background-clip: border-box; background-clip: border-box;
+  -webkit-mask: var(--x) right center / 21px 21px no-repeat; mask: var(--x) right center / 21px 21px no-repeat;
+}
+.ks .ks-menu[open] .ks-menu-btn.ks-ink .ks-menu-x { opacity: 0; }
 
 /* ——— Loader de entrada: un píxel se multiplica y arma el logo ——— */
 .ks-loader { display: none; --lu: 8px; --lg: 1px; }
