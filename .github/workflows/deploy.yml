@@ -31,7 +31,7 @@ jobs:
           # Función de Netlify (proyecto kosmos-avisos) que recibe el brief. Sin la variable, el formulario abre el mail (mailto:).
           NEXT_PUBLIC_BRIEF_WEBHOOK_URL: https://kosmos-avisos.netlify.app/webhook/kosmos-brief
           # Llave pública del proyecto de PostHog de Kosmos (analítica sin cookies). Vacía: no se mide nada.
-          NEXT_PUBLIC_POSTHOG_KEY: ''
+          NEXT_PUBLIC_POSTHOG_KEY: phc_yKT4ZBLtU7WFkz3rN2mAr3FuiGRPtsphrQZ3hT682Dxt
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
