@@ -352,7 +352,6 @@ export function initServiceArt(canvas: HTMLCanvasElement, slug: ArtSlug): () => 
   const ctx = canvas.getContext('2d');
   if (!zone || !hero || !ctx) return () => {};
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const touch = window.matchMedia('(hover: none)').matches;
   let sheet: Sheet | null = null;
   let cell = 6, dpr = 1, ox = 0, oy = 0, raf = 0, visible = false, last = -STEP;
   const t0 = performance.now();
@@ -366,7 +365,7 @@ export function initServiceArt(canvas: HTMLCanvasElement, slug: ArtSlug): () => 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const s = cell * dpr, sq = round(s * DOT), inset = (s - sq) / 2;
-    const ink = still || touch ? [] : inkSample(now);
+    const ink = still ? [] : inkSample(now);
     const rc = ink.length ? canvas.getBoundingClientRect() : null;
     ctx.fillStyle = '#f2f2f0';
     for (let i = 0; i < g.a.length; i++) {
