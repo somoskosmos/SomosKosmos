@@ -425,6 +425,7 @@ export function KosmosFooter({ c, home = '', top = '#top', contact = true }: { c
         <a href={`${home}#${c.ids.work}`}>{c.footer.work}</a>
         <Link href={pathFor(c.locale, ['careers'])}>{c.footer.careers}</Link>
         <Link href={pathFor(c.locale, ['privacidad'])}>{c.footer.privacy}</Link>
+        <a href={SITE.instagramUrl} target="_blank" rel="noopener" data-event="instagram_click">Instagram</a>
       </nav>
     </div>
     <p className="ks-mono-p ks-muted ks-build">
