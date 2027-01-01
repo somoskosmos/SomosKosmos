@@ -41,13 +41,13 @@ export default function PrivacyPage() {
           </p>
 
           <h2>2. What data we receive.</h2>
-          <p>We only receive what you send us through one of these channels:</p>
+          <p>We only receive your contact details if you send them through one of these channels:</p>
           <ul>
             <li>
               <strong>Brief form</strong> (at <a href="/en/brief/">/en/brief/</a>). Your name, your email, the plan
               you chose and, if you fill it in, what you write under &quot;Tell us a bit&quot;. We also store the
-              language and the page you sent it from and, if you came from a campaign, the <code>utm</code> parameters
-              in the link.
+              language, the page you sent it from, the first page you opened, the site you came from and, if it was a
+              campaign, the <code>utm</code> parameters in the link.
             </li>
             <li>
               <strong>Calendly call.</strong> If you book a call, you do it on Calendly, an external service with its
@@ -68,7 +68,11 @@ export default function PrivacyPage() {
 
           <h2>4. Analytics and cookies.</h2>
           <p>
-            This website doesn&apos;t use analytics tools or tracking cookies. Fonts are served from the site itself.
+            We measure visits with PostHog, an external service with servers in the European Union: which pages are
+            opened, which site visitors come from, which buttons they use and what type of device they are on. It
+            doesn&apos;t use cookies or store anything on your device. To count visits, it calculates an anonymous
+            identifier from technical connection data, such as the IP address and browser, which changes every day. We
+            don&apos;t send it your name, your email or what you write in the form. Fonts are served from the site itself.
           </p>
 
           <h2>5. What we use it for.</h2>

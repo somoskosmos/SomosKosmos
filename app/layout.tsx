@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import { Analytics } from '@/components/Analytics';
 import { JsonLd } from '@/components/JsonLd';
 import { SITE } from '@/lib/site';
 import { organizationSchema, professionalServiceSchema, websiteSchema } from '@/lib/schema';
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <Analytics />
       </body>
     </html>
   );

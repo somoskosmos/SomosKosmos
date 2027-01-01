@@ -8,6 +8,7 @@
 //   con hreflang, y así la persona ve lo mismo que leyó en el resultado.
 // - No redirige a buscadores ni a herramientas automáticas (cada versión tiene su URL y su hreflang). Google rastrea
 //   desde Estados Unidos: si lo redirigiéramos, dejaría de ver la home en español.
+// - Al redirigir, el navegador olvida de qué sitio venía la visita: se pasa en ks_o (lib/origin.ts lo lee y lo borra).
 const ES_ZONES = [
   // España
   'Europe/Madrid', 'Atlantic/Canary', 'Africa/Ceuta',
@@ -34,8 +35,10 @@ if(/(^|\\.)(google|bing|duckduckgo|yahoo|ecosia|yandex|brave|qwant|startpage)\\.
 var want=ls.getItem(K)||ss.getItem(V);
 if(want!=='es'&&want!=='en'){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
 var Z=${JSON.stringify(ES_ZONES)};want=(Z.indexOf(tz)>=0||tz.indexOf('America/Argentina/')===0)?'es':'en';}
-if(want==='en'&&!isEn)location.replace('/en'+(p==='/'?'/':p)+location.search+location.hash);
-else if(want==='es'&&isEn)location.replace((p.replace(/^\\/en/,'')||'/')+location.search+location.hash);
+var q=location.search,to=want==='en'&&!isEn?'/en'+(p==='/'?'/':p):want==='es'&&isEn?(p.replace(/^\\/en/,'')||'/'):'';
+if(!to)return;
+if(h!==location.hostname&&q.indexOf('ks_o=')<0)q+=(q?'&':'?')+'ks_o='+encodeURIComponent('x=1&r='+encodeURIComponent(h||'directo')+'&l='+encodeURIComponent(to));
+location.replace(to+q+location.hash);
 }catch(e){}})();`;
 
 export function LangAuto() {
