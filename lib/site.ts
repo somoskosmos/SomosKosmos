@@ -19,8 +19,9 @@ export const SITE = {
   // Áreas de servicio (para los datos estructurados).
   areaServed: ['Europa', 'Latinoamérica'],
 
-  // Perfiles sociales: vacío hasta tener los links reales.
-  sameAs: [] as string[],
+  // Instagram del estudio: enlace del pie y perfil oficial en los datos estructurados.
+  instagramUrl: 'https://www.instagram.com/kosmos.somos',
+  sameAs: ['https://www.instagram.com/kosmos.somos'] as string[],
 } as const;
 
 export type SiteConfig = typeof SITE;
