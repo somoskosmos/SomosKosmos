@@ -261,10 +261,8 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 .ks-mono-p { font-size: 17px; line-height: 1.55; }
 .ks-steps { margin: 14px 0 18px; }
 .ks-steps li { border-bottom: 1px solid var(--ks-line); }
-.ks-steps a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 12px; align-items: center; min-height: 44px; font-size: 16px; }
-.ks-steps a > :last-child { transition: transform 0.3s; }
+.ks-steps a { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 9px 0; font-size: 16px; }
 .ks-steps a:focus-visible { outline: 2px solid var(--ks-ink); outline-offset: 3px; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .ks-steps a:hover > :last-child { transform: translateX(4px); } }
 
 /* ——— Pie / contacto: tinta, con la grilla de caracteres, rastro del mouse y la palabra que se arma ——— */
 .ks-foot { position: relative; overflow: hidden; background: #0e0e0e; color: #f2f2f0; padding: 120px var(--pad) 28px; }
@@ -482,7 +480,7 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
   .ks .ks-label-solo { display: flex; margin-bottom: 16px; }
   .ks .ks-cols { margin-top: 24px; gap: 40px var(--gut); }
   .ks .ks-steps { margin: 12px 0 24px; }
-  .ks .ks-steps a { grid-template-columns: 32px minmax(0, 1fr) auto; min-height: 48px; }
+  .ks .ks-steps a { grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 12px 0; }
   .ks .ks-steps a > span:first-child { color: var(--ks-grey); font-size: var(--t-small); align-self: center; }
 }
 /* logo (opción 15): 3 px por píxel en escritorio, 2 px en mobile para dejar aire a "Saltar intro" */

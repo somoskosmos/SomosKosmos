@@ -372,7 +372,6 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
                           {s.title}
                           {rest.length ? <span className="ks-muted"> · {rest.join(' · ')}</span> : null}
                         </span>
-                        <span aria-hidden="true">→</span>
                       </a>
                     </li>
                   );

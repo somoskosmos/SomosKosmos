@@ -69,7 +69,7 @@ export default function BriefPage() {
               <h2 id="traer-h" className="kc-big" data-reveal="">Nos ayuda arrancar con esto resuelto.</h2>
               <p className="kp-note" data-reveal="">
                 No es obligatorio. Si no tenés las respuestas, lo resolvemos juntos en la llamada.
-                Si ya las tenés, tocá cada pregunta para contestarla en el formulario y vamos directo al alcance.
+                Si ya las tenés, sumalas en &quot;Contanos un poco&quot; y vamos directo al alcance.
               </p>
               <ol className="kp-list">
                 {QUESTIONS.map((q, i) => (
@@ -78,7 +78,6 @@ export default function BriefPage() {
                     <a href={i === 0 ? '#brief-plan' : '#brief-message'} data-ask={i === 0 ? undefined : q.split(' (')[0]}>
                       <span>0{i + 1}</span>
                       <span>{q}</span>
-                      <span aria-hidden="true">↑</span>
                     </a>
                   </li>
                 ))}
