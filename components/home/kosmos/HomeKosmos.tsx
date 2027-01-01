@@ -360,16 +360,20 @@ export function HomeKosmos({ c }: { c: KosmosHomeContent }) {
             <div data-reveal="" style={{ '--d': 2 } as React.CSSProperties}>
               <p className="ks-mono-p ks-muted">{c.process.label}</p>
               <ol className="ks-steps">
-                {c.process.steps.map((s) => {
+                {c.process.steps.map((s, i) => {
                   // "04 · lanzamiento": el número va solo en su columna y la fase acompaña al nombre
                   const [num, ...rest] = s.label.split(' · ');
                   return (
                     <li key={s.label}>
-                      <span>{num}</span>
-                      <span>
-                        {s.title}
-                        {rest.length ? <span className="ks-muted"> · {rest.join(' · ')}</span> : null}
-                      </span>
+                      {/* el brief lleva al formulario; los demás pasos, a "Cómo trabajamos" de diseño web */}
+                      <a href={i === 0 ? briefHref(c.locale) : `${pathFor(c.locale, ['services', 'websites'])}#how`}>
+                        <span>{num}</span>
+                        <span>
+                          {s.title}
+                          {rest.length ? <span className="ks-muted"> · {rest.join(' · ')}</span> : null}
+                        </span>
+                        <span aria-hidden="true">→</span>
+                      </a>
                     </li>
                   );
                 })}

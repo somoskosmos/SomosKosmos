@@ -69,13 +69,17 @@ export default function BriefPage() {
               <h2 id="traer-h" className="kc-big" data-reveal="">It helps to start with these answers.</h2>
               <p className="kp-note" data-reveal="">
                 It&apos;s optional. If you don&apos;t have the answers, we&apos;ll work them out together on the call.
-                If you do, add them under &quot;Tell us a bit&quot; and we&apos;ll go straight to scope.
+                If you do, tap each question to answer it in the form and we&apos;ll go straight to scope.
               </p>
               <ol className="kp-list">
                 {QUESTIONS.map((q, i) => (
                   <li key={q} data-reveal="">
-                    <span>0{i + 1}</span>
-                    <span>{q}</span>
+                    {/* la primera lleva al selector del formulario; las demás se suman al mensaje (BriefForm) */}
+                    <a href={i === 0 ? '#brief-plan' : '#brief-message'} data-ask={i === 0 ? undefined : q.split(' (')[0]}>
+                      <span>0{i + 1}</span>
+                      <span>{q}</span>
+                      <span aria-hidden="true">↑</span>
+                    </a>
                   </li>
                 ))}
               </ol>

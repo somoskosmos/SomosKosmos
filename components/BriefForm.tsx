@@ -10,6 +10,7 @@ import { getPlanOptions } from '@/content/plans';
 // abre el cliente de correo con el brief prellenado (mailto:). Honeypot "company" contra bots.
 // Los CTA de planes (<a data-plan="completo" href="#contacto">) preseleccionan el plan.
 // /brief/?plan=completo también lo preselecciona.
+// Las preguntas de /brief/ (<a data-ask="…" href="#brief-message">) se suman al mensaje para contestarlas ahí.
 
 const WEBHOOK = process.env.NEXT_PUBLIC_BRIEF_WEBHOOK_URL || '';
 
@@ -67,6 +68,20 @@ export function BriefForm({ locale, idPrefix = 'brief', sendLabel }: { locale: L
       const a = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-plan]');
       const v = a?.dataset.plan;
       if (valid(v)) setPlan(v!);
+      // pregunta guía: la escribe en el mensaje (una sola vez) y deja el cursor al final de su renglón
+      const ask = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-ask]')?.dataset.ask;
+      const box = formRef.current?.elements.namedItem('message');
+      if (!ask || !(box instanceof HTMLTextAreaElement)) return;
+      e.preventDefault();
+      if (!box.value.includes(ask)) box.value = `${box.value.trimEnd()}${box.value.trim() ? '\n' : ''}${ask} `;
+      const at = box.value.indexOf(ask) + ask.length;
+      const eol = box.value.indexOf('\n', at);
+      const end = eol < 0 ? box.value.length : eol;
+      box.style.height = 'auto';
+      box.style.height = `${box.scrollHeight}px`;
+      box.focus({ preventScroll: true });
+      box.setSelectionRange(end, end);
+      box.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
@@ -166,7 +181,7 @@ export function BriefForm({ locale, idPrefix = 'brief', sendLabel }: { locale: L
       </label>
       <label className="brief-label">
         {c.need}
-        <select className="brief-input" name="plan" value={plan} onChange={(e) => setPlan(e.target.value)}>
+        <select id={`${idPrefix}-plan`} className="brief-input" name="plan" value={plan} onChange={(e) => setPlan(e.target.value)}>
           {options.map((o) => (
             <option key={o.value} value={o.value}>{o.label}</option>
           ))}
@@ -176,7 +191,7 @@ export function BriefForm({ locale, idPrefix = 'brief', sendLabel }: { locale: L
         <span>{c.msg} <span className="brief-opt">{c.optional}</span></span>
         {/* v5.1: la ayuda va como texto visible (antes era el placeholder; se borraba al escribir) */}
         <span className="brief-hint">{c.msgPh}</span>
-        <textarea className="brief-input" name="message" rows={3} />
+        <textarea id={`${idPrefix}-message`} className="brief-input" name="message" rows={3} />
       </label>
       {/* Honeypot: oculto para personas y lectores de pantalla. */}
       <div className="brief-hp" aria-hidden="true">
