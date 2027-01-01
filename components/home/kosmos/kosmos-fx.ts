@@ -647,10 +647,10 @@ export function initPageFx(root: HTMLElement): Cleanup {
     root.querySelectorAll('[data-reveal]').forEach((el) => rio!.observe(el));
   }
 
-  // menú del celular: se cierra al elegir una opción o con Escape
+  // menú del celular: se cierra al elegir una opción, al tocar otro enlace del header (logo, saltar intro, idioma) o con Escape
   const menu = root.querySelector<HTMLDetailsElement>('.ks-menu');
   const closeMenu = () => { if (menu) menu.open = false; };
-  root.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', closeMenu));
+  root.querySelectorAll('.ks-hdr a').forEach((a) => a.addEventListener('click', closeMenu));
   // desplegable de servicios: Escape lo cierra; vuelve a abrirse al salir y entrar de nuevo
   const drop = root.querySelector<HTMLElement>('.ks-nav-drop');
   const reopen = () => drop?.classList.remove('is-shut');
