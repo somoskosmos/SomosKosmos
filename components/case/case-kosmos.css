@@ -162,7 +162,7 @@ html.kc-hold .kc.ks-rv .kc-hero [data-reveal]:not(.kc-name).in { opacity: 0; tra
 .kc-next-lead { grid-column: 1; font-size: 17px; color: var(--ks-grey); max-width: 36ch; }
 .kc-next-img { grid-column: 2; grid-row: 1 / span 3; overflow: hidden; aspect-ratio: 4 / 3; background: #e6e6e4; }
 .kc-next-img img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); transition: filter 0.5s, transform 0.8s cubic-bezier(.2, .75, .2, 1); }
-.kc-next-link:hover .kc-next-img img, .kc-next-link:focus-visible .kc-next-img img { filter: none; transform: scale(1.03); }
+.kc-next-link:hover .kc-next-img img, .kc-next-link.in-view .kc-next-img img, .kc-next-link:focus-visible .kc-next-img img { filter: none; transform: scale(1.03); }
 .kc-next-link:hover .kc-next-name span { display: inline-block; transform: translateX(8px); transition: transform 0.3s; }
 
 /* ——— Celular ——— */

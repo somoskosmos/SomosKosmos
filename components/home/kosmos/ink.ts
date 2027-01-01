@@ -1,4 +1,4 @@
-// Estela de color del cursor, compartida entre el texto (initInk) y las ilustraciones (drawFrame).
+// Estela de color del cursor (o del dedo, en pantallas táctiles), compartida entre el texto (initInk) y las ilustraciones (drawFrame).
 // Puntos en coordenadas de pantalla (clientX/Y) con su hora; viven LIFE ms.
 export const INK_LIFE = 900;
 export const inkPts: { x: number; y: number; t: number }[] = [];

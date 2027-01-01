@@ -80,10 +80,14 @@
 .ks-nav-sub a::before { content: ''; width: 5px; height: 5px; background: currentColor; opacity: 0; transition: opacity 0.2s; }
 .ks-nav-sub a:hover, .ks-nav-sub a:focus-visible, .ks-nav-sub a:hover::before, .ks-nav-sub a:focus-visible::before { opacity: 1; }
 .ks-menu { display: none; }
-.ks-menu-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+/* "Menú" y la cruz comparten lugar: al abrir se cambia uno por otro y el header no se mueve */
+.ks-menu-btn { list-style: none; cursor: pointer; display: inline-grid; align-items: center; min-width: 44px; min-height: 44px; }
+.ks-menu-label, .ks-menu-x { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; }
+.ks-menu-x { justify-self: end; visibility: hidden; }
+.ks-menu[open] .ks-menu-label { visibility: hidden; }
+.ks-menu[open] .ks-menu-x { visibility: visible; }
 .ks-menu-btn::-webkit-details-marker { display: none; }
-.ks-menu-btn::before { content: ''; width: 8px; height: 8px; background: currentColor; transition: transform 0.3s; }
-.ks-menu[open] .ks-menu-btn::before { transform: rotate(45deg) scale(0.8); }
+.ks-menu-label::before { content: ''; width: 8px; height: 8px; background: currentColor; }
 .ks-menu-panel {
   position: fixed; left: 0; right: 0; top: var(--hdr); bottom: 0; z-index: 49;
   background: #0e0e0e; color: #f2f2f0; padding: 32px var(--pad) 40px;
@@ -401,6 +405,7 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 .ks-hlink { min-width: 44px; justify-content: center; }
 .ks-foot-col a { display: inline-flex; align-items: center; min-height: 44px; }
 .ks-foot-nav a { min-height: 44px; }
+.ks-foot-col a.ks-foot-mail { flex-direction: column; align-items: flex-start; align-self: flex-start; gap: 18px; }
 @media (max-width: 767px) {
   .ks-ctas { flex-direction: column; align-items: stretch; gap: 8px; }
   .ks-ctas .ks-btn { justify-content: center; min-height: 52px; }
@@ -485,6 +490,13 @@ html.motion .ks-line > span { animation: ks-rise 1s cubic-bezier(.2,.75,.2,1) bo
 .ks .ks-ink { text-shadow: none; }
 .ks .ks-t .ks-ink { filter: drop-shadow(0 0 10px rgba(14, 14, 14, 0.95)) drop-shadow(0 0 4px rgba(14, 14, 14, 0.9)); }
 .ks .ks-ink-fill { background-repeat: no-repeat; }
+/* menú abierto: la cruz se tiñe igual que las letras (el botón se recorta con la forma de la cruz) */
+.ks .ks-menu[open] .ks-menu-btn.ks-ink {
+  --x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1z'/%3E%3C/svg%3E");
+  -webkit-background-clip: border-box; background-clip: border-box;
+  -webkit-mask: var(--x) right center / 21px 21px no-repeat; mask: var(--x) right center / 21px 21px no-repeat;
+}
+.ks .ks-menu[open] .ks-menu-btn.ks-ink .ks-menu-x { opacity: 0; }
 
 /* ——— Loader de entrada: un píxel se multiplica y arma el logo ——— */
 .ks-loader { display: none; --lu: 8px; --lg: 1px; }

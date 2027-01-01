@@ -90,6 +90,15 @@ export function Square() {
   return <span className="ks-sq" aria-hidden="true" />;
 }
 
+// Cruz de píxeles para cerrar el menú del celular: 7 × 7 cuadrados.
+function PixelClose() {
+  return (
+    <svg width={21} height={21} viewBox="0 0 7 7" shapeRendering="crispEdges" fill="currentColor" aria-hidden="true">
+      {[0, 1, 2, 3, 4, 5, 6].flatMap((i) => (i === 3 ? [i] : [i, 6 - i]).map((x) => <rect key={`${x}-${i}`} x={x} y={i} width={1} height={1} />))}
+    </svg>
+  );
+}
+
 const briefHref = (locale: 'es' | 'en') => pathFor(locale, ['brief']);
 
 export function KosmosHeader({ c, home = '#top', alt, skip = false }: { c: KosmosHomeContent; home?: string; alt?: string; skip?: boolean }) {
@@ -142,7 +151,13 @@ export function KosmosHeader({ c, home = '#top', alt, skip = false }: { c: Kosmo
         </a>
         {/* celular: menú desplegable (funciona sin JS) */}
         <details className="ks-menu">
-          <summary className="ks-menu-btn">{c.header.menu}</summary>
+          <summary className="ks-menu-btn">
+            <span className="ks-menu-label">{c.header.menu}</span>
+            <span className="ks-menu-x">
+              <PixelClose />
+              <span className="sr-only">{c.locale === 'es' ? 'Cerrar menú' : 'Close menu'}</span>
+            </span>
+          </summary>
           <nav aria-label={c.header.navAria} className="ks-menu-panel">
             {links.map(([id, label], i) => (
               <div key={id} className="ks-menu-item">
@@ -396,10 +411,11 @@ export function KosmosFooter({ c, home = '', top = '#top', contact = true }: { c
         ) : <Wordmark />}
       </div>
       <div className="ks-foot-col ks-mono-p" data-reveal="" style={{ '--d': 1 } as React.CSSProperties}>
-        <p>{c.footer.talk}</p>
-        <p>
-          <a href={`mailto:${SITE.email}`} data-cta="email" data-event="email_click">{SITE.email}</a>
-        </p>
+        {/* "Hablemos" y la dirección son un solo enlace de correo */}
+        <a href={`mailto:${SITE.email}`} data-cta="email" data-event="email_click" className="ks-foot-mail">
+          <span>{c.footer.talk}</span>{' '}
+          <span>{SITE.email}</span>
+        </a>
       </div>
       <nav aria-label={c.locale === 'es' ? 'Enlaces del pie' : 'Footer links'} className="ks-foot-col ks-mono-p ks-foot-nav" data-reveal="" style={{ '--d': 2 } as React.CSSProperties}>
         {c.footer.serviceLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}

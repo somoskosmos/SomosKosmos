@@ -331,9 +331,9 @@ export function initStage(story: HTMLElement): Cleanup {
     if (!reduced && time - lastFlicker > 90) { flicker(backdrop, 0.012, rand); lastFlicker = time; }
     placeTexts(cam.pos);
     if (cam.pos < 1.05) updateCollab(time);
-    // la estela de color del cursor también tiñe los píxeles de la ilustración
+    // la estela de color del cursor (o del dedo) también tiñe los píxeles de la ilustración
     let tint: ((x: number, y: number) => string | null) | undefined;
-    if (!reduced && !touch) {
+    if (!reduced) {
       const now = performance.now();
       const ink = inkSample(now);
       if (ink.length) {
@@ -647,10 +647,10 @@ export function initPageFx(root: HTMLElement): Cleanup {
     root.querySelectorAll('[data-reveal]').forEach((el) => rio!.observe(el));
   }
 
-  // menú del celular: se cierra al elegir una opción o con Escape
+  // menú del celular: se cierra al elegir una opción, al tocar otro enlace del header (logo, saltar intro, idioma) o con Escape
   const menu = root.querySelector<HTMLDetailsElement>('.ks-menu');
   const closeMenu = () => { if (menu) menu.open = false; };
-  root.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', closeMenu));
+  root.querySelectorAll('.ks-hdr a').forEach((a) => a.addEventListener('click', closeMenu));
   // desplegable de servicios: Escape lo cierra; vuelve a abrirse al salir y entrar de nuevo
   const drop = root.querySelector<HTMLElement>('.ks-nav-drop');
   const reopen = () => drop?.classList.remove('is-shut');
@@ -730,7 +730,7 @@ export function initPageFx(root: HTMLElement): Cleanup {
     caseIo = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting));
     }, { rootMargin: '-35% 0px -35% 0px' });
-    root.querySelectorAll('.ks-case').forEach((el) => caseIo!.observe(el));
+    root.querySelectorAll('.ks-case, .kc-next-link').forEach((el) => caseIo!.observe(el));
   }
 
   return () => {
@@ -756,7 +756,9 @@ function a_inPage(a: HTMLAnchorElement) {
  * Tinta de color: el cursor deja una estela de color que solo se ve a través del texto
  * (intro, navbar, botones y links). Implementación propia: cada texto pinta su fondo con
  * gradientes en la posición de la estela y lo recorta a las letras (background-clip: text).
- * Solo con mouse y sin movimiento reducido; sin JS el texto queda igual que siempre.
+ * En pantallas táctiles la estela sale del dedo y, al soltar, sigue mientras la página se desliza;
+ * ahí los botones no toman color al pasar, solo si se los presiona (pedido de Coti).
+ * Solo sin movimiento reducido; sin JS el texto queda igual que siempre.
  */
 const INK_SEL = [
   '.ks-hdr .ks-nav-a', '.ks-nav-sub a', '.ks-hdr .ks-hlink', '.ks-hdr .ks-hcta', '.ks-hdr .ks-hskip', '.ks-menu-btn',
@@ -769,8 +771,10 @@ const INK_SEL = [
   '.kc-lead', '.kc-big', '.kc-body p', '.kc-block-body p', '.kc-items li', '.kc-meta', '.kc-tag', '.kc-result-text',
   '.kc-next-lead', '.kc-next-name', '.kc-visit', '.kc-nav a',
 ].join(',');
+/** Botones (y links que funcionan como botón): en pantallas táctiles solo se tiñen al presionarlos. */
+const PRESS_SEL = '.ks-btn, .ks-totop, .ks-tlink, .ks-skip, .ks-menu-btn, .ks-hdr .ks-hlink, .ks-hdr .ks-hcta, .ks-hdr .ks-hskip';
 export function initInk(root: HTMLElement): Cleanup {
-  if (reducedNow() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {};
+  if (reducedNow()) return () => {};
   const els = Array.from(root.querySelectorAll<HTMLElement>(INK_SEL));
   if (!els.length) return () => {};
   const pts = inkPts;
@@ -800,22 +804,51 @@ export function initInk(root: HTMLElement): Cleanup {
     el.classList.remove('ks-ink', 'ks-ink-fill');
     el.style.removeProperty('background-image');
   };
-  const onMove = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') return;
-    hx = e.clientX; hy = e.clientY;
+  const add = (x: number, y: number) => {
+    hx = x; hy = y;
     const now = performance.now();
     const last = pts[pts.length - 1];
     if (!last || Math.hypot(last.x - hx, last.y - hy) > 6 || now - last.t > 40) pts.push({ x: hx, y: hy, t: now });
     if (!raf) raf = requestAnimationFrame(frame);
   };
+  const onMove = (e: PointerEvent) => { if (e.pointerType === 'mouse') { byTouch = false; add(e.clientX, e.clientY); } };
+  // dedo: con touchmove (al scrollear, el navegador corta los pointermove)
+  let glide = 0; // hora del último movimiento por inercia; 0 = no se está deslizando
+  let byTouch = false, held = false, sx = 0, sy = 0;
+  let pressed: Element | null = null; // botón presionado; si el dedo se corre, era un scroll y se suelta
+  const onTouch = (e: TouchEvent) => {
+    glide = 0;
+    byTouch = true;
+    const t = e.touches[0];
+    if (!t || e.touches.length !== 1) { pressed = null; return; }
+    if (e.type === 'touchstart') {
+      sx = t.clientX; sy = t.clientY;
+      pressed = e.target instanceof Element ? e.target.closest(PRESS_SEL) : null;
+      held = !!pressed;
+    } else if (Math.hypot(t.clientX - sx, t.clientY - sy) > 10) pressed = null;
+    add(t.clientX, t.clientY);
+  };
+  const onTouchEnd = (e: TouchEvent) => { if (!e.touches.length) { held = false; glide = performance.now(); } };
+  // al soltar, la página sigue sola: la estela va al centro ondulando y pinta lo que pasa por ahí
+  const onGlide = () => {
+    if (!glide) return;
+    const now = performance.now();
+    if (now - glide > 200) { glide = 0; return; }
+    glide = now;
+    pressed = null;
+    const tx = window.innerWidth * (0.5 + 0.28 * Math.sin(window.scrollY / 160));
+    add(hx + (tx - hx) * 0.12, hy + (window.innerHeight * 0.5 - hy) * 0.08);
+  };
   const frame = () => {
     raf = 0;
+    if (held && pressed) add(hx, hy); // mientras se mantiene apretado, el botón sigue con color
     const now = performance.now();
     const sample = inkSample(now); // hasta 9 muestras, de la más vieja a la más nueva
     const hue = inkHue(now);
     // lecturas primero, escrituras después
     const jobs: [HTMLElement, string | null][] = [];
     visible.forEach((el) => {
+      if (byTouch && el !== pressed && el.matches(PRESS_SEL)) { jobs.push([el, null]); return; }
       const r = el.getBoundingClientRect();
       const near = sample.some((p) => p.x > r.left - 140 && p.x < r.right + 140 && p.y > r.top - 140 && p.y < r.bottom + 140);
       if (!near) { jobs.push([el, null]); return; }
@@ -836,12 +869,23 @@ export function initInk(root: HTMLElement): Cleanup {
       el.style.backgroundImage = bg;
       if (!painted.has(el)) { painted.add(el); el.classList.add(isFill(el) ? 'ks-ink-fill' : 'ks-ink'); }
     });
-    if (pts.length) raf = requestAnimationFrame(frame);
+    if (pts.length) { if (!raf) raf = requestAnimationFrame(frame); } // add() ya pudo pedir el cuadro
     else painted.forEach(clear);
   };
-  window.addEventListener('pointermove', onMove, { passive: true });
+  const passive = { passive: true };
+  window.addEventListener('pointermove', onMove, passive);
+  window.addEventListener('touchstart', onTouch, passive);
+  window.addEventListener('touchmove', onTouch, passive);
+  window.addEventListener('touchend', onTouchEnd, passive);
+  window.addEventListener('touchcancel', onTouchEnd, passive);
+  window.addEventListener('scroll', onGlide, passive);
   return () => {
     window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('touchstart', onTouch);
+    window.removeEventListener('touchmove', onTouch);
+    window.removeEventListener('touchend', onTouchEnd);
+    window.removeEventListener('touchcancel', onTouchEnd);
+    window.removeEventListener('scroll', onGlide);
     cancelAnimationFrame(raf);
     io.disconnect();
     Array.from(painted).forEach(clear);
