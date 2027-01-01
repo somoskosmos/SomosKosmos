@@ -767,7 +767,7 @@ const INK_SEL = [
   '.kc-hero h1', '.kc-hero p',
   // fuera de la intro: secciones claras, casos y pie
   '.ks-label', '.ks-svc-num', '.ks-svc-name', '.ks-svc-meta > span', '.ks-case-name', '.ks-case-meta',
-  '.ks-fill .w', '.ks-steps li > span', '.ks-mono-p', '.ks-marquee-track', '.ks-foot-big', '.ks-foot-col > p',
+  '.ks-fill .w', '.ks-steps a > span', '.ks-mono-p', '.ks-marquee-track', '.ks-foot-big', '.ks-foot-col > p',
   '.kc-lead', '.kc-big', '.kc-body p', '.kc-block-body p', '.kc-items li', '.kc-meta', '.kc-tag', '.kc-result-text',
   '.kc-next-lead', '.kc-next-name', '.kc-visit', '.kc-nav a',
 ].join(',');

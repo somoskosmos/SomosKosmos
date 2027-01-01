@@ -15,6 +15,7 @@
 /* ——— Formulario: panel claro de esquinas rectas ——— */
 .kp-form { grid-column: 7 / 13; background: var(--ks-bg); color: var(--ks-ink); padding: 40px; }
 .kp .brief-form { gap: 22px; }
+.kp .brief-form [id] { scroll-margin-top: calc(var(--hdr) + 64px); } /* el título del campo queda a la vista bajo el header */
 .kp .brief-label { font-size: 15px; font-weight: 450; color: var(--ks-ink); gap: 8px; }
 .kp .brief-hint { font-size: 14px; color: var(--ks-grey); margin-top: -4px; }
 .kp .brief-input { background-color: #fff; border: 1px solid #8a8a8a; border-radius: 0; padding: 14px 16px; min-height: 52px; color: var(--ks-ink); }
@@ -33,9 +34,11 @@
 .kp-label { margin-bottom: 48px !important; }
 .kp-note { margin-top: 20px !important; font-size: 17px; line-height: 1.55; color: var(--ks-grey); max-width: 60ch; }
 .kp-list { margin-top: 56px !important; border-top: 1px solid var(--ks-line); }
-.kp-list li { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gut); align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--ks-line); font-size: 19px; line-height: 1.4; }
-.kp-list li > :first-child { font-size: 13px; color: var(--ks-grey); }
-.kp-list li > :last-child { grid-column: 2 / 10; }
+.kp-list a { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gut); align-items: baseline; padding: 22px 0; font-size: 19px; line-height: 1.4; }
+.kp-list li { border-bottom: 1px solid var(--ks-line); }
+.kp-list a:focus-visible { outline: 2px solid var(--ks-ink); outline-offset: 3px; }
+.kp-list a > :first-child { font-size: 13px; color: var(--ks-grey); }
+.kp-list a > :last-child { grid-column: 2 / 10; }
 
 /* texto largo (privacidad): en las columnas 4 a 10 */
 .kp-text { padding: 100px var(--pad) 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); font-size: 17px; line-height: 1.6; }
@@ -63,8 +66,8 @@
   .kp .kp-first { padding-top: 48px; }
   .kp-label { margin-bottom: 32px !important; }
   .kp-list { margin-top: 32px !important; }
-  .kp-list li { grid-template-columns: 32px minmax(0, 1fr); column-gap: 0; padding: 16px 0; font-size: var(--t-body); }
-  .kp-list li > :last-child { grid-column: 2; }
+  .kp-list a { grid-template-columns: 32px minmax(0, 1fr); column-gap: 0; padding: 16px 0; font-size: var(--t-body); }
+  .kp-list a > :last-child { grid-column: 2; }
   .kp-text { padding-top: 48px; font-size: var(--t-body); }
   .kp-text h2 { margin-top: 40px; font-size: var(--t-h3); }
 }

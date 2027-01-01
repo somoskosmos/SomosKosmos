@@ -74,8 +74,11 @@ export default function BriefPage() {
               <ol className="kp-list">
                 {QUESTIONS.map((q, i) => (
                   <li key={q} data-reveal="">
-                    <span>0{i + 1}</span>
-                    <span>{q}</span>
+                    {/* la primera lleva al selector del formulario; las demás se suman al mensaje (BriefForm) */}
+                    <a href={i === 0 ? '#brief-plan' : '#brief-message'} data-ask={i === 0 ? undefined : q.split(' (')[0]}>
+                      <span>0{i + 1}</span>
+                      <span>{q}</span>
+                    </a>
                   </li>
                 ))}
               </ol>
