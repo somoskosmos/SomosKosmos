@@ -42,13 +42,14 @@ export default function PrivacyPage() {
           </p>
 
           <h2>2. Qué datos recibimos.</h2>
-          <p>Solo recibimos lo que vos nos mandás por alguno de estos canales:</p>
+          <p>Tus datos de contacto los recibimos solo si vos nos los mandás por alguno de estos canales:</p>
           <ul>
             <li>
               <strong>Formulario de brief</strong> (en <a href="/brief/">/brief/</a>).
               Tu nombre, tu email, el plan que elegiste y, si lo completás, lo que escribas en
-              &quot;Contanos un poco&quot;. También guardamos el idioma y la página desde donde lo mandaste y, si
-              llegaste desde una campaña, los parámetros <code>utm</code> del enlace.
+              &quot;Contanos un poco&quot;. También guardamos el idioma, la página desde donde lo mandaste, la primera
+              página que abriste, el sitio desde el que llegaste y, si fue por una campaña, los
+              parámetros <code>utm</code> del enlace.
             </li>
             <li>
               <strong>Llamada por Calendly.</strong> Si agendás una llamada, lo hacés en Calendly, un
@@ -70,8 +71,12 @@ export default function PrivacyPage() {
 
           <h2>4. Analítica y cookies.</h2>
           <p>
-            Esta web no usa herramientas de analítica ni cookies de seguimiento. Las fuentes
-            tipográficas se sirven desde el mismo sitio.
+            Medimos las visitas con PostHog, un servicio externo con servidores en la Unión Europea:
+            qué páginas se abren, desde qué sitio se llega, qué botones se tocan y qué tipo de dispositivo
+            se usa. No usa cookies ni guarda nada en tu dispositivo. Para contar visitas calcula un
+            identificador anónimo a partir de datos técnicos de la conexión, como la dirección IP y el
+            navegador, que cambia todos los días. No le mandamos tu nombre, tu email ni lo que escribís en
+            el formulario. Las fuentes tipográficas se sirven desde el mismo sitio.
           </p>
 
           <h2>5. Para qué los usamos.</h2>

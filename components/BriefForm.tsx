@@ -4,6 +4,8 @@ import './brief-form.css';
 import { useEffect, useRef, useState } from 'react';
 import { SITE, type Locale } from '@/lib/site';
 import { getPlanOptions } from '@/content/plans';
+import { track } from '@/lib/analytics';
+import { getOrigin, originNote } from '@/lib/origin';
 
 // Formulario de brief (home y /brief/). POST JSON a la función de Netlify kosmos-avisos
 // (NEXT_PUBLIC_BRIEF_WEBHOOK_URL, se inyecta en el build). Si la variable no está o el POST falla,
@@ -46,10 +48,6 @@ const COPY = {
 } as const;
 
 type Status = 'idle' | 'sending' | 'ok' | 'mail';
-
-declare global {
-  interface Window { gtag?: (...args: unknown[]) => void }
-}
 
 export function BriefForm({ locale, idPrefix = 'brief', sendLabel }: { locale: Locale; idPrefix?: string; sendLabel?: string }) {
   const c = COPY[locale];
@@ -94,17 +92,19 @@ export function BriefForm({ locale, idPrefix = 'brief', sendLabel }: { locale: L
     const fd = new FormData(e.currentTarget);
     // Honeypot: un bot lo completa; respondemos "ok" sin mandar nada.
     if (String(fd.get('company') || '').trim()) { setStatus('ok'); return; }
-    const params = new URLSearchParams(window.location.search);
-    const utm: Record<string, string> = {};
-    params.forEach((v, k) => { if (k.startsWith('utm_')) utm[k] = v; });
+    const origin = getOrigin();
+    const message = String(fd.get('message') || '').trim();
     const payload = {
       name: String(fd.get('name') || '').trim(),
       email: String(fd.get('email') || '').trim(),
       plan: String(fd.get('plan') || ''),
-      message: String(fd.get('message') || '').trim(),
+      // El origen va al final del mensaje porque es lo que la función ya guarda en el CRM y manda en el aviso.
+      message: [message, originNote()].filter(Boolean).join('\n\n'),
       locale,
       page: window.location.pathname,
-      ...utm,
+      referrer: origin?.from,
+      landing: origin?.landing,
+      ...origin?.utm,
     };
     const planLabel = options.find((o) => o.value === payload.plan)?.label ?? payload.plan;
 
@@ -113,7 +113,7 @@ export function BriefForm({ locale, idPrefix = 'brief', sendLabel }: { locale: L
         `${c.name}: ${payload.name}`,
         `${c.email}: ${payload.email}`,
         `${c.plan}: ${planLabel}`,
-        payload.message ? `${c.message}: ${payload.message}` : '',
+        message ? `${c.message}: ${message}` : '',
         `${c.from}: ${payload.page}`,
       ].filter(Boolean).join('\n');
       window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(c.subject)}&body=${encodeURIComponent(body)}`;
@@ -130,7 +130,7 @@ export function BriefForm({ locale, idPrefix = 'brief', sendLabel }: { locale: L
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus('ok');
-      try { window.gtag?.('event', 'generate_lead', { form: 'brief', plan: payload.plan, locale }); } catch { /* noop */ }
+      track('generate_lead', { form: 'brief', plan: payload.plan, locale, from: origin?.from, landing: origin?.landing });
       formRef.current?.reset();
     } catch {
       fallback();
